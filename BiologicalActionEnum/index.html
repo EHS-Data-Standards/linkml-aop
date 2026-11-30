@@ -397,7 +397,7 @@
 </tr>
 <tr>
 <td>decreased</td>
-<td>None</td>
+<td>PATO:0102004</td>
 <td>A decrease in a quality of a biological object or process, such as its amount...</td>
 </tr>
 <tr>
@@ -407,22 +407,22 @@
 </tr>
 <tr>
 <td>abnormal</td>
-<td>None</td>
+<td>PATO:0000460</td>
 <td>A deviation from normal in a biological object or process, where the kind of ...</td>
 </tr>
 <tr>
 <td>pathological</td>
-<td>None</td>
-<td>A change in a biological object or process that is associated with disease</td>
+<td>PATO:0001869</td>
+<td>A change in a biological object or process that is abnormal and has a destruc...</td>
 </tr>
 <tr>
 <td>occurrence</td>
-<td>None</td>
+<td>PATO:0000057</td>
 <td>The occurrence of a biological process or state, or a change in when or how o...</td>
 </tr>
 <tr>
 <td>disrupted</td>
-<td>None</td>
+<td>PATO:0001507</td>
 <td>A disruption of a biological object or process, so that it is no longer organ...</td>
 </tr>
 <tr>
@@ -432,18 +432,18 @@
 </tr>
 <tr>
 <td>arrested</td>
-<td>None</td>
+<td>PATO:0000297</td>
 <td>A biological process that has stopped before its completion</td>
 </tr>
 <tr>
 <td>delayed</td>
-<td>None</td>
-<td>A biological process that starts or completes later than normal</td>
+<td>PATO:0000502</td>
+<td>A biological process that starts later than normal</td>
 </tr>
 <tr>
 <td>premature</td>
-<td>None</td>
-<td>A biological process that starts or completes earlier than normal</td>
+<td>PATO:0000694</td>
+<td>A biological process that starts earlier than normal</td>
 </tr>
 <tr>
 <td>no change</td>
@@ -494,9 +494,9 @@ permissible_values:
     text: decreased
     description: A decrease in a quality of a biological object or process, such as
       its amount, concentration, rate, speed, or thickness.
+    meaning: PATO:0102004
     related_mappings:
     - PATO:0002302
-    - PATO:0002301
     - PATO:0002303
     - PATO:0001163
     - PATO:0001696
@@ -516,30 +516,24 @@ permissible_values:
     text: abnormal
     description: A deviation from normal in a biological object or process, where
       the kind of deviation is not further specified.
-    exact_mappings:
-    - PATO:0000460
-    related_mappings:
-    - PATO:0000069
+    meaning: PATO:0000460
   pathological:
     text: pathological
-    description: A change in a biological object or process that is associated with
-      disease.
-    exact_mappings:
-    - PATO:0001869
+    description: A change in a biological object or process that is abnormal and has
+      a destructive effect on living tissue.
+    meaning: PATO:0001869
   occurrence:
     text: occurrence
     description: The occurrence of a biological process or state, or a change in when
       or how often it occurs.
-    exact_mappings:
-    - PATO:0000057
+    meaning: PATO:0000057
     related_mappings:
     - PATO:0002323
   disrupted:
     text: disrupted
     description: A disruption of a biological object or process, so that it is no
       longer organised or does not proceed as normal.
-    exact_mappings:
-    - PATO:0001507
+    meaning: PATO:0001507
   morphological change:
     text: morphological change
     description: A change in the form or structure of a biological object, such as
@@ -551,16 +545,15 @@ permissible_values:
   arrested:
     text: arrested
     description: A biological process that has stopped before its completion.
-    exact_mappings:
-    - PATO:0000297
+    meaning: PATO:0000297
   delayed:
     text: delayed
-    description: A biological process that starts or completes later than normal.
-    exact_mappings:
-    - PATO:0000502
+    description: A biological process that starts later than normal.
+    meaning: PATO:0000502
   premature:
     text: premature
-    description: A biological process that starts or completes earlier than normal.
+    description: A biological process that starts earlier than normal.
+    meaning: PATO:0000694
     related_mappings:
     - PATO:0001028
   no change:
