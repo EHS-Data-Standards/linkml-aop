@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-11-29T21:15:47
+# Generation date: 2026-11-29T21:15:52
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod

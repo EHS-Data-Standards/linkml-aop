@@ -509,10 +509,133 @@ CLASS_DESCRIPTIONS = {
 
 
 
+# Evidence, modulating factor and quantitative understanding fields are defined from the
+# AOP Developers' Handbook, sections "Evidence Supporting this KER", "KER Known Modulating
+# Factors" and "Quantitative Understanding" of the KER description.
 relationship_definitions = {
+    "biological_plausibility": (
+        "The biological rationale for a connection between the upstream and downstream Key "
+        "Events: the structural or functional relationship between them, such as the "
+        "functional relationship between an enzyme's activity and the product of the reaction "
+        "it catalyses. The rationale is generally based on understanding of normal biological "
+        "function, rather than response to a specific stressor, and is supported by contextual "
+        "citations; review articles or text books may be cited where the relationship is "
+        "canonical knowledge. The description can also hold mechanistic detail on the steps "
+        "between the two Key Events that is not practical to represent as separate Key Events, "
+        "to the extent that it enhances the predictive utility of the AOP for regulatory "
+        "application, for example in considering differences across taxonomic groups."
+    ),
+    "empirical_support": (
+        "A narrative summary of the evidence that a change in the upstream Key Event leads "
+        "to, or is associated with, a predictable subsequent change in the downstream Key "
+        "Event, in particular direct evidence that stressors that perturb the upstream Key "
+        "Event also perturb the downstream Key Event. The individual lines of evidence, and "
+        "whether each shows dose, temporal, or incidence concordance, are recorded as "
+        "EmpiricalEvidence records that reference this relationship, not in this text. Empirical "
+        "support is anchored to the stressor: it asks whether the two Key Events, each "
+        "compared against the dose, duration, or incidence of exposure, follow the patterns "
+        "expected if the relationship is causal. It answers whether the relationship holds, "
+        "not how much; the size of the downstream change for a given upstream change is "
+        "quantitative_understanding."
+    ),
+    "uncertainties": (
+        "The inconsistencies and uncertainties in the relationship that have a direct bearing "
+        "on confidence in it and on its use for inference or extrapolation in a regulatory "
+        "setting. These include empirical evidence of changes in the upstream Key Event that "
+        "did not elicit changes in the downstream Key Event, gaps in biological understanding "
+        "of the structural or functional relationship between the two Key Events, and "
+        "experimental details that may explain apparent deviations from the expected patterns "
+        "of concordance, such as a method for measuring the upstream Key Event that is less "
+        "sensitive than the method for the downstream Key Event. Uncertainties that would have "
+        "little impact on regulatory application do not need to be described."
+    ),
+    "quantitative_understanding": (
+        "A brief account, with supporting literature, of what is known about the quantitative "
+        "relationship between the two Key Events: how much change in the upstream Key Event, "
+        "and/or for how long, is needed to elicit a detectable and defined change in the "
+        "downstream Key Event. Where empirical support addresses whether the data are "
+        "consistent with the upstream event causing the downstream event, quantitative "
+        "understanding defines the precision with which the state of the downstream Key Event "
+        "can be predicted from the state of the upstream Key Event. The stressor is taken out "
+        "of the comparison: the downstream Key Event is expressed as a function of the "
+        "upstream Key Event, not of the stressor's dose. The relationship may be "
+        "expressed as a correlation, a response-response relationship, a dose-dependent "
+        "transition or a point of departure (a threshold of change in the upstream Key Event "
+        "needed to elicit a change in the downstream Key Event), and may take the form of a "
+        "simple mathematical equation or a biologically-based computational model that "
+        "considers modulating factors. The toxicological and biological context in which the "
+        "relationship was defined should be stated. The details are recorded in "
+        "response_relationship, time_scale and known_loops."
+    ),
+    "response_relationship": (
+        "The sources of data that define the response-response relationship between the two "
+        "Key Events. A response-response relationship is a mathematical function that "
+        "describes the magnitude, probability, or severity of change in the downstream Key "
+        "Event as a function of the measured or predicted state of the upstream Key Event. "
+        "The function relates the two Key Events directly to each other and the dose of the "
+        "stressor is not a variable in it, which distinguishes it from dose concordance on "
+        "EmpiricalEvidence, where each Key Event is compared against the dose of the stressor. "
+        "Records the general form of the relationship (e.g., linear, exponential, sigmoidal, "
+        "threshold) where known, any specific mathematical functions or computational models "
+        "that have been defined, and the approximate range of certainty with which the state "
+        "of the downstream Key Event can be predicted from the measured state of the upstream "
+        "Key Event (e.g., within a factor of two, or within three orders of magnitude). Limits "
+        "on where the relationship has been tested, such as a single species or steady state "
+        "exposure conditions only, should be noted as uncertainties."
+    ),
+    "time_scale": (
+        "The approximate time-scale of changes in the downstream Key Event relative to changes "
+        "in the upstream Key Event, i.e., whether effects on the downstream Key Event lag those "
+        "on the upstream Key Event by seconds, minutes, hours, or days. This is the size of the "
+        "lag between the two Key Events themselves; whether a given study observed the "
+        "upstream Key Event before the downstream Key Event during exposure is temporal "
+        "concordance on EmpiricalEvidence. This supports modelling "
+        "of the relationship, identification of the critical or dominant paths through an AOP "
+        "network, and assessment of temporal concordance: measuring both Key Events at a time "
+        "point shorter than the time-scale of the transition can lead to incorrect conclusions "
+        "about dose-response or temporal concordance."
+    ),
+    "modulating_factors": (
+        "The modulating factors or variables known to alter quantitative aspects of the "
+        "response-response function that describes the relationship between the two Key "
+        "Events, such as age, genotype, diet, disease state, or previous exposure. For "
+        "example, an iodine deficient diet may increase the sensitivity of the downstream Key "
+        "Event to changes in the upstream Key Event, altering the slope of the relationship. "
+        "Only modulating factors supported by solid evidence, with relevant data and "
+        "literature, are listed, not all possible or plausible ones. A table is recommended, "
+        "giving for each factor what it is, the details of the factor relevant to this "
+        "relationship (e.g., over 55 years old, iodine deficient), its known effect on the "
+        "relationship (e.g., increases the magnitude of effect on the downstream Key Event "
+        "two-fold, delays onset of the downstream Key Event by 12-18 h), and the supporting "
+        "references."
+    ),
+    "known_loops": (
+        "The known positive (feedforward) or negative feedback loops that influence this "
+        "relationship, and what is understood about their time-course and homeostatic limits. "
+        "Recorded here are loops that act as compensatory or adaptive mechanisms, shaping the "
+        "response-response relationship and time-course between the two Key Events and "
+        "dictating how severely the upstream Key Event must be impacted to affect the "
+        "downstream Key Event, without playing a direct causal role in the AOP. A feedback "
+        "process that is measurable and causally linked to the adverse outcome is represented "
+        "as a Key Event instead."
+    ),
     "assays": (
         "Assays that measure both the upstream and the downstream Event of this relationship "
         "in the same test system, so that one assay can inform the relationship as a single module."
+    ),
+}
+
+aop_relationship_definitions = {
+    "quantitative_understanding_id": (
+        "The classification of the extent of quantitative understanding of the Key Event "
+        "Relationship as low, moderate, or high, made to aid assessment of whether the AOP is "
+        "fit-for-purpose for various applications. The classification takes into account the "
+        "accuracy and precision with which a change in the downstream Key Event can be "
+        "predicted from the upstream Key Event, the precision with which uncertainty in that "
+        "prediction can be quantified, the extent to which known modulating factors or "
+        "feedback mechanisms are accounted for, and the extent to which the relationships "
+        "described can be reliably generalised across the biological applicability domain of "
+        "the relationship."
     ),
 }
 
@@ -564,6 +687,7 @@ concordance_enum_list = {
 ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
     "events": event_definitions,
     "evidences": evidence_definitions,
+    "aop_relationships": aop_relationship_definitions,
     "relationships": relationship_definitions,
     "test_guidelines": test_guideline_definitions,
 }
