@@ -29,6 +29,8 @@ What this script does:
          (shared slots → slots: list, id range → integer, bare range: string stripped).
      ADDED_ATTRIBUTES are appended to their class before this conversion; they are
      attributes the EMOD database has no column for.
+     ATTRIBUTE_SUBSETS tags attributes with in_subset:, and SUBSET_DEFINITIONS is
+     written as the subsets: section before classes:.
   5. CLASS_RENAMES substitutions are applied to class headers and range: values
      throughout the output. All rename definitions live in CLASS_RENAMES as the
      single source of truth.
@@ -42,6 +44,8 @@ from pathlib import Path
 
 from linkml_aop.curation_helpers.aop_definitions_and_enums import (
     ATTRIBUTE_DESCRIPTIONS,
+    ATTRIBUTE_SUBSETS,
+    SUBSET_DEFINITIONS,
     ENUM_DEFINITIONS,
     CLASS_DESCRIPTIONS,
     CLASS_TO_ENUM,
@@ -279,6 +283,7 @@ def convert_class_block(
     class_description: str | None = None,
     optional_id: bool = False,
     by_id_attrs: set[str] | None = None,
+    subsets: dict[str, str] | None = None,
 ) -> list[str]:
     """Convert a schemauto-generated class block to the hand-curated style.
 
@@ -294,12 +299,14 @@ def convert_class_block(
         unless the attribute is in by_id_attrs, which makes it a reference by
         identifier
       - descriptions values are injected as description: lines
+      - subsets values are added as in_subset: lists
 
     Pass 2 — inserts the slots: block immediately before attributes:.
     """
     dropped_attrs = dropped_attrs or []
     descriptions = descriptions or {}
     by_id_attrs = by_id_attrs or set()
+    subsets = subsets or {}
     found_slots: list[str] = []
 
     # Inject class-level description after the class header line (first line).
@@ -381,6 +388,9 @@ def convert_class_block(
             desc = descriptions.get(attr_name)
             if desc and not any("description:" in al for al in new_block):
                 new_block[1:1] = description_lines(desc, indent=8)
+            subset = subsets.get(attr_name)
+            if subset:
+                new_block.extend(["        in_subset:\n", f"          - {subset}\n"])
             result.extend(new_block)
             i = j
             continue
@@ -399,6 +409,15 @@ def convert_class_block(
             final.extend(slots_block)
         final.append(line)
     return final
+
+
+def build_subsets_yaml(subset_definitions: dict[str, str]) -> str:
+    """Generate the subsets: YAML section from SUBSET_DEFINITIONS."""
+    lines = ["subsets:\n"]
+    for name, description in subset_definitions.items():
+        lines.append(f"  {name}:\n")
+        lines.extend(description_lines(description, indent=4))
+    return "".join(lines) + "\n"
 
 
 def build_enums_yaml(enum_definitions: dict) -> str:
@@ -536,6 +555,7 @@ def build_classes_yaml(
             ATTRIBUTE_DESCRIPTIONS.get(sql_name), CLASS_DESCRIPTIONS.get(sql_name),
             optional_id=sql_name in OPTIONAL_ID_TABLES,
             by_id_attrs=REFERENCED_BY_ID.get(sql_name),
+            subsets=ATTRIBUTE_SUBSETS.get(sql_name),
         )
         converted = apply_class_renames(converted, CLASS_RENAMES)
         if sql_name in extra_attrs:
@@ -593,7 +613,13 @@ def main() -> None:
     ordered_classes = resolve_class_order(sql_based_classes, collapsed_join_tables)
     classes_yaml = build_classes_yaml(ordered_classes, sql_based_blocks, extra_attrs)
 
-    output = apply_pascal_case_to_classes(SCHEMA_HEADER + "classes:\n" + classes_yaml)
+    # The subsets: section goes before the header's closing "# Class definitions" comment.
+    class_comment = "# Class definitions\n"
+    header = SCHEMA_HEADER.removesuffix(class_comment)
+    subsets_yaml = "# Subsets that group attributes across classes\n" + build_subsets_yaml(SUBSET_DEFINITIONS)
+    output = apply_pascal_case_to_classes(
+        header + subsets_yaml + class_comment + "classes:\n" + classes_yaml
+    )
     output += build_enums_yaml(ENUM_DEFINITIONS)
     output_path.write_text(output)
     print(f"Written to {output_path}")

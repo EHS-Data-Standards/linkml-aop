@@ -718,6 +718,41 @@ response_relationship_type_enum_list = {
     ),
 }
 
+# Subsets group attributes that answer the same question about a Key Event Relationship,
+# across the classes that hold them. Rationale: definition_rationale.md.
+SUBSET_DEFINITIONS: dict[str, str] = {
+    "EmpiricalSupport": (
+        "Attributes that record whether the data are consistent with the upstream Key Event "
+        "causing the downstream Key Event. They are anchored to the stressor: each Key Event "
+        "is compared against the dose, time-course, or incidence of response under exposure."
+    ),
+    "QuantitativeUnderstanding": (
+        "Attributes that record how precisely the state of the downstream Key Event can be "
+        "predicted from the state of the upstream Key Event. The stressor is taken out of "
+        "the comparison: one Key Event is expressed as a function of the other."
+    ),
+}
+
+# Subset membership keyed by sql-based class name -> attr name -> subset name.
+ATTRIBUTE_SUBSETS: dict[str, dict[str, str]] = {
+    "relationships": {
+        "empirical_support": "EmpiricalSupport",
+        "quantitative_understanding": "QuantitativeUnderstanding",
+        "response_relationship": "QuantitativeUnderstanding",
+        "response_relationship_type": "QuantitativeUnderstanding",
+        "time_scale": "QuantitativeUnderstanding",
+        "known_loops": "QuantitativeUnderstanding",
+    },
+    "evidences": {
+        "dose_concordance": "EmpiricalSupport",
+        "temporal_concordance": "EmpiricalSupport",
+        "incidence_concordance": "EmpiricalSupport",
+    },
+    "aop_relationships": {
+        "quantitative_understanding_id": "QuantitativeUnderstanding",
+    },
+}
+
 # Attribute descriptions keyed by sql-based class name -> attr name -> description string.
 ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
     "events": event_definitions,

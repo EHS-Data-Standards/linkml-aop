@@ -385,7 +385,7 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
   uncertainties. The class holds only the second of these, paired observations from a
   study, so it takes the handbook's narrower term. "Evidence" names the records and
   "support" the assessment drawn from them, hence `EmpiricalEvidence` beside
-  `KeRelationship.empirical_support`.
+  `KeRelationship.empirical_support` and the `EmpiricalSupport` subset.
 - *Where it is recorded.* EMOD records concordance for Key Event Relationships on
   the `EmpiricalEvidence` class. A line of `EmpiricalEvidence` supports a KER by pairing an upstream and a
   downstream `Observation`. `KeRelationship.empirical_support` stays as a narrative summary.
@@ -421,7 +421,7 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
 **Source:** AOP Developers' Handbook, "Evidence Supporting this KER", subsection
 "Empirical Evidence".
 
-## ResponseRelationshipTypeEnum
+## ResponseRelationshipTypeEnum and the two subsets
 
 - *A typed form.* The handbook asks that "the general form of the relationship (e.g.,
   linear, exponential, sigmoidal, threshold, etc.) should be captured if possible". EMOD adds
@@ -433,6 +433,11 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
   takes one value, and `threshold` is defined as the value to use where the threshold is
   the defining feature. This is a simplification, open to revision.
 - *No "not specified" value.* An unknown form is recorded by omitting the attribute.
+- *Subsets.* `EmpiricalSupport` and `QuantitativeUnderstanding` tag the attributes that
+  answer each question, across `KeRelationship`, `EmpiricalEvidence`, and `AopToKeRelationship`,
+  so the grouping can be read from the schema and not only from the descriptions.
+  `modulating_factors` is in neither: the handbook gives it its own section, although it
+  describes factors that alter the response-response function.
 
 ## TestGuideline
 
