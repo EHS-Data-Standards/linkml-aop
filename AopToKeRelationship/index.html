@@ -368,7 +368,7 @@
 <tr>
 <td><a href="../quantitative_understanding_id/">quantitative_understanding_id</a></td>
 <td>0..1 <br/> <a href="../ConfidenceLevel/">ConfidenceLevel</a></td>
-<td></td>
+<td>The classification of the extent of quantitative understanding of the Key Eve...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -459,10 +459,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -513,7 +514,7 @@ attributes:
     name: relationship_id
     from_schema: http://example.org/aopwiki-emod
     domain_of:
-    - Evidence
+    - EmpiricalEvidence
     - AopToKeRelationship
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
@@ -538,6 +539,17 @@ attributes:
     inlined: true
   quantitative_understanding_id:
     name: quantitative_understanding_id
+    description: The classification of the extent of quantitative understanding of
+      the Key Event Relationship as low, moderate, or high, made to aid assessment
+      of whether the AOP is fit-for-purpose for various applications. The classification
+      takes into account the accuracy and precision with which a change in the downstream
+      Key Event can be predicted from the upstream Key Event, the precision with which
+      uncertainty in that prediction can be quantified, the extent to which known
+      modulating factors or feedback mechanisms are accounted for, and the extent
+      to which the relationships described can be reliably generalised across the
+      biological applicability domain of the relationship.
+    in_subset:
+    - QuantitativeUnderstanding
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
@@ -584,10 +596,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -642,7 +655,7 @@ attributes:
     alias: relationship_id
     owner: AopToKeRelationship
     domain_of:
-    - Evidence
+    - EmpiricalEvidence
     - AopToKeRelationship
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
@@ -669,6 +682,17 @@ attributes:
     inlined: true
   quantitative_understanding_id:
     name: quantitative_understanding_id
+    description: The classification of the extent of quantitative understanding of
+      the Key Event Relationship as low, moderate, or high, made to aid assessment
+      of whether the AOP is fit-for-purpose for various applications. The classification
+      takes into account the accuracy and precision with which a change in the downstream
+      Key Event can be predicted from the upstream Key Event, the precision with which
+      uncertainty in that prediction can be quantified, the extent to which known
+      modulating factors or feedback mechanisms are accounted for, and the extent
+      to which the relationships described can be reliably generalised across the
+      biological applicability domain of the relationship.
+    in_subset:
+    - QuantitativeUnderstanding
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: quantitative_understanding_id
@@ -718,10 +742,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -769,10 +794,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization

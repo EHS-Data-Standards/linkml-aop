@@ -416,17 +416,7 @@ Alias: relationship_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../KeRelationshipToSex/">KeRelationshipToSex</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../KeRelationshipToTaxon/">KeRelationshipToTaxon</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -436,7 +426,17 @@ Alias: relationship_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Evidence/">Evidence</a></td>
+<td><a href="../EmpiricalEvidence/">EmpiricalEvidence</a></td>
+<td>One line of empirical evidence for a Key Event Relationship: a pair of Observ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../KeRelationshipToSex/">KeRelationshipToSex</a></td>
+<td></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -458,7 +458,7 @@ Alias: relationship_id</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Evidence/">Evidence</a>, <a href="../AopToKeRelationship/">AopToKeRelationship</a>, <a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a>, <a href="../KeRelationshipToSex/">KeRelationshipToSex</a>, <a href="../KeRelationshipToTaxon/">KeRelationshipToTaxon</a></td>
+<td><a href="../EmpiricalEvidence/">EmpiricalEvidence</a>, <a href="../AopToKeRelationship/">AopToKeRelationship</a>, <a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a>, <a href="../KeRelationshipToSex/">KeRelationshipToSex</a>, <a href="../KeRelationshipToTaxon/">KeRelationshipToTaxon</a></td>
 </tr>
 </tbody>
 </table>
@@ -503,7 +503,7 @@ Alias: relationship_id</p>
 <pre><code class="language-yaml">name: relationship_id
 alias: relationship_id
 domain_of:
-- Evidence
+- EmpiricalEvidence
 - AopToKeRelationship
 - KeRelationshipToLifeStage
 - KeRelationshipToSex

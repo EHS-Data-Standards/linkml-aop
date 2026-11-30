@@ -416,11 +416,6 @@ Alias: life_stage_term_id</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../EventToLifeStage/">EventToLifeStage</a></td>
 <td></td>
 <td>no</td>
@@ -431,8 +426,13 @@ Alias: life_stage_term_id</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Evidence/">Evidence</a></td>
+<td><a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a></td>
 <td></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../EmpiricalEvidence/">EmpiricalEvidence</a></td>
+<td>One line of empirical evidence for a Key Event Relationship: a pair of Observ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -453,7 +453,7 @@ Alias: life_stage_term_id</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Evidence/">Evidence</a>, <a href="../AopToLifeStage/">AopToLifeStage</a>, <a href="../EventToLifeStage/">EventToLifeStage</a>, <a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a></td>
+<td><a href="../EmpiricalEvidence/">EmpiricalEvidence</a>, <a href="../AopToLifeStage/">AopToLifeStage</a>, <a href="../EventToLifeStage/">EventToLifeStage</a>, <a href="../KeRelationshipToLifeStage/">KeRelationshipToLifeStage</a></td>
 </tr>
 </tbody>
 </table>
@@ -498,7 +498,7 @@ Alias: life_stage_term_id</p>
 <pre><code class="language-yaml">name: life_stage_term_id
 alias: life_stage_term_id
 domain_of:
-- Evidence
+- EmpiricalEvidence
 - AopToLifeStage
 - EventToLifeStage
 - KeRelationshipToLifeStage

@@ -348,6 +348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -418,6 +429,7 @@
 
 
 <h1 id="slot-known_loops">Slot: known_loops</h1>
+<p><em>The known positive (feedforward) or negative feedback loops that influence this relationship, and what is understood about their time-course and homeostatic limits. Recorded here are loops that act as compensatory or adaptive mechanisms, shaping the response-response relationship and time-course between the two Key Events and dictating how severely the upstream Key Event must be impacted to affect the downstream Key Event, without playing a direct causal role in the AOP. A feedback process that is measurable and causally linked to the adverse outcome is represented as a Key Event instead.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/known_loops">http://example.org/aopwiki-emod/known_loops</a>
 Alias: known_loops</p>
 <!-- no inheritance hierarchy -->
@@ -488,6 +500,10 @@ Alias: known_loops</p>
 </tr>
 </tbody>
 </table>
+<h2 id="in-subsets">In Subsets</h2>
+<ul>
+<li><a href="../QuantitativeUnderstanding/">QuantitativeUnderstanding</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -516,6 +532,16 @@ Alias: known_loops</p>
 <details>
 
 <pre><code class="language-yaml">name: known_loops
+description: The known positive (feedforward) or negative feedback loops that influence
+  this relationship, and what is understood about their time-course and homeostatic
+  limits. Recorded here are loops that act as compensatory or adaptive mechanisms,
+  shaping the response-response relationship and time-course between the two Key Events
+  and dictating how severely the upstream Key Event must be impacted to affect the
+  downstream Key Event, without playing a direct causal role in the AOP. A feedback
+  process that is measurable and causally linked to the adverse outcome is represented
+  as a Key Event instead.
+in_subset:
+- QuantitativeUnderstanding
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: known_loops

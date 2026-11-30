@@ -348,6 +348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -418,6 +429,7 @@
 
 
 <h1 id="slot-response_relationship">Slot: response_relationship</h1>
+<p><em>The sources of data that define the response-response relationship between the two Key Events. A response-response relationship is a mathematical function that describes the magnitude, probability, or severity of change in the downstream Key Event as a function of the measured or predicted state of the upstream Key Event. The function relates the two Key Events directly to each other and the dose of the stressor is not a variable in it, which distinguishes it from dose concordance on EmpiricalEvidence, where each Key Event is compared against the dose of the stressor. Records the general form of the relationship (e.g., linear, exponential, sigmoidal, threshold) where known, any specific mathematical functions or computational models that have been defined, and the approximate range of certainty with which the state of the downstream Key Event can be predicted from the measured state of the upstream Key Event (e.g., within a factor of two, or within three orders of magnitude). Limits on where the relationship has been tested, such as a single species or steady state exposure conditions only, should be noted as uncertainties.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/response_relationship">http://example.org/aopwiki-emod/response_relationship</a>
 Alias: response_relationship</p>
 <!-- no inheritance hierarchy -->
@@ -488,6 +500,10 @@ Alias: response_relationship</p>
 </tr>
 </tbody>
 </table>
+<h2 id="in-subsets">In Subsets</h2>
+<ul>
+<li><a href="../QuantitativeUnderstanding/">QuantitativeUnderstanding</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -516,6 +532,22 @@ Alias: response_relationship</p>
 <details>
 
 <pre><code class="language-yaml">name: response_relationship
+description: The sources of data that define the response-response relationship between
+  the two Key Events. A response-response relationship is a mathematical function
+  that describes the magnitude, probability, or severity of change in the downstream
+  Key Event as a function of the measured or predicted state of the upstream Key Event.
+  The function relates the two Key Events directly to each other and the dose of the
+  stressor is not a variable in it, which distinguishes it from dose concordance on
+  EmpiricalEvidence, where each Key Event is compared against the dose of the stressor.
+  Records the general form of the relationship (e.g., linear, exponential, sigmoidal,
+  threshold) where known, any specific mathematical functions or computational models
+  that have been defined, and the approximate range of certainty with which the state
+  of the downstream Key Event can be predicted from the measured state of the upstream
+  Key Event (e.g., within a factor of two, or within three orders of magnitude). Limits
+  on where the relationship has been tested, such as a single species or steady state
+  exposure conditions only, should be noted as uncertainties.
+in_subset:
+- QuantitativeUnderstanding
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: response_relationship

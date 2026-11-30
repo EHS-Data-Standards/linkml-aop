@@ -416,12 +416,7 @@ Alias: term</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../SexTerm/">SexTerm</a></td>
-<td>A term stating the sex of the organisms to which a biological observation or ...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Directness/">Directness</a></td>
+<td><a href="../BiologicalObject/">BiologicalObject</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -431,22 +426,7 @@ Alias: term</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CellTerm/">CellTerm</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../BiologicalProcess/">BiologicalProcess</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../OrganTerm/">OrganTerm</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../BiologicalObject/">BiologicalObject</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -456,7 +436,17 @@ Alias: term</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../ConfidenceLevel/">ConfidenceLevel</a></td>
+<td><a href="../BiologicalProcess/">BiologicalProcess</a></td>
+<td></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SexTerm/">SexTerm</a></td>
+<td>A term stating the sex of the organisms to which a biological observation or ...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CellTerm/">CellTerm</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -468,6 +458,21 @@ Alias: term</p>
 <tr>
 <td><a href="../TaxonTerm/">TaxonTerm</a></td>
 <td>A taxon used to state the organisms to which a biological observation, method...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../EventComponentBiologicalAction/">EventComponentBiologicalAction</a></td>
+<td>A biological action as used in a component of an Event: a kind of change in a...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ConfidenceLevel/">ConfidenceLevel</a></td>
+<td></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Directness/">Directness</a></td>
+<td></td>
 <td>no</td>
 </tr>
 </tbody>
@@ -488,7 +493,7 @@ Alias: term</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../BiologicalAction/">BiologicalAction</a>, <a href="../BiologicalObject/">BiologicalObject</a>, <a href="../BiologicalProcess/">BiologicalProcess</a>, <a href="../LevelOfBiologicalOrganization/">LevelOfBiologicalOrganization</a>, <a href="../CellTerm/">CellTerm</a>, <a href="../ConfidenceLevel/">ConfidenceLevel</a>, <a href="../Directness/">Directness</a>, <a href="../LifeStageTerm/">LifeStageTerm</a>, <a href="../OrganTerm/">OrganTerm</a>, <a href="../SexTerm/">SexTerm</a>, <a href="../TaxonTerm/">TaxonTerm</a></td>
+<td><a href="../BiologicalAction/">BiologicalAction</a>, <a href="../EventComponentBiologicalAction/">EventComponentBiologicalAction</a>, <a href="../BiologicalObject/">BiologicalObject</a>, <a href="../BiologicalProcess/">BiologicalProcess</a>, <a href="../LevelOfBiologicalOrganization/">LevelOfBiologicalOrganization</a>, <a href="../CellTerm/">CellTerm</a>, <a href="../ConfidenceLevel/">ConfidenceLevel</a>, <a href="../Directness/">Directness</a>, <a href="../LifeStageTerm/">LifeStageTerm</a>, <a href="../OrganTerm/">OrganTerm</a>, <a href="../SexTerm/">SexTerm</a>, <a href="../TaxonTerm/">TaxonTerm</a></td>
 </tr>
 </tbody>
 </table>
@@ -534,6 +539,7 @@ Alias: term</p>
 alias: term
 domain_of:
 - BiologicalAction
+- EventComponentBiologicalAction
 - BiologicalObject
 - BiologicalProcess
 - LevelOfBiologicalOrganization

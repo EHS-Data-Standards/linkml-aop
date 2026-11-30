@@ -383,7 +383,7 @@
 <tr>
 <td><a href="../biological_action_id/">biological_action_id</a></td>
 <td>0..1 <br/> <a href="../BiologicalAction/">BiologicalAction</a></td>
-<td></td>
+<td>The effect observed in the experiment: the direction or kind of change measur...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -460,13 +460,13 @@
 <td><a href="./">Observation</a></td>
 </tr>
 <tr>
-<td><a href="../Evidence/">Evidence</a></td>
+<td><a href="../EmpiricalEvidence/">EmpiricalEvidence</a></td>
 <td><a href="../upstream_observation_id/">upstream_observation_id</a></td>
 <td>range</td>
 <td><a href="./">Observation</a></td>
 </tr>
 <tr>
-<td><a href="../Evidence/">Evidence</a></td>
+<td><a href="../EmpiricalEvidence/">EmpiricalEvidence</a></td>
 <td><a href="../downstream_observation_id/">downstream_observation_id</a></td>
 <td>range</td>
 <td><a href="./">Observation</a></td>
@@ -523,10 +523,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -565,6 +566,11 @@ attributes:
     required: true
   biological_action_id:
     name: biological_action_id
+    description: 'The effect observed in the experiment: the direction or kind of
+      change measured in the biological object or process, such as increased or decreased.
+      The value no change records that the object or process was measured and did
+      not change, which is evidence too: an upstream Key Event that changed while
+      the downstream Key Event did not is what makes a line of EmpiricalEvidence discordant.'
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Assay
@@ -668,10 +674,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -710,6 +717,11 @@ attributes:
     required: true
   biological_action_id:
     name: biological_action_id
+    description: 'The effect observed in the experiment: the direction or kind of
+      change measured in the biological object or process, such as increased or decreased.
+      The value no change records that the object or process was measured and did
+      not change, which is evidence too: an upstream Key Event that changed while
+      the downstream Key Event did not is what makes a line of EmpiricalEvidence discordant.'
     from_schema: http://example.org/aopwiki-emod
     alias: biological_action_id
     owner: Observation
@@ -828,10 +840,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -879,10 +892,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization

@@ -348,6 +348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -418,6 +429,7 @@
 
 
 <h1 id="slot-time_scale">Slot: time_scale</h1>
+<p><em>The approximate time-scale of changes in the downstream Key Event relative to changes in the upstream Key Event, i.e., whether effects on the downstream Key Event lag those on the upstream Key Event by seconds, minutes, hours, or days. This is the size of the lag between the two Key Events themselves; whether a given study observed the upstream Key Event before the downstream Key Event during exposure is temporal concordance on EmpiricalEvidence. This supports modelling of the relationship, identification of the critical or dominant paths through an AOP network, and assessment of temporal concordance: measuring both Key Events at a time point shorter than the time-scale of the transition can lead to incorrect conclusions about dose-response or temporal concordance.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/time_scale">http://example.org/aopwiki-emod/time_scale</a>
 Alias: time_scale</p>
 <!-- no inheritance hierarchy -->
@@ -488,6 +500,10 @@ Alias: time_scale</p>
 </tr>
 </tbody>
 </table>
+<h2 id="in-subsets">In Subsets</h2>
+<ul>
+<li><a href="../QuantitativeUnderstanding/">QuantitativeUnderstanding</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -516,6 +532,18 @@ Alias: time_scale</p>
 <details>
 
 <pre><code class="language-yaml">name: time_scale
+description: 'The approximate time-scale of changes in the downstream Key Event relative
+  to changes in the upstream Key Event, i.e., whether effects on the downstream Key
+  Event lag those on the upstream Key Event by seconds, minutes, hours, or days. This
+  is the size of the lag between the two Key Events themselves; whether a given study
+  observed the upstream Key Event before the downstream Key Event during exposure
+  is temporal concordance on EmpiricalEvidence. This supports modelling of the relationship,
+  identification of the critical or dominant paths through an AOP network, and assessment
+  of temporal concordance: measuring both Key Events at a time point shorter than
+  the time-scale of the transition can lead to incorrect conclusions about dose-response
+  or temporal concordance.'
+in_subset:
+- QuantitativeUnderstanding
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: time_scale

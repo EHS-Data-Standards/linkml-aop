@@ -348,6 +348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -418,6 +429,7 @@
 
 
 <h1 id="slot-empirical_support">Slot: empirical_support</h1>
+<p><em>A narrative summary of the evidence that a change in the upstream Key Event leads to, or is associated with, a predictable subsequent change in the downstream Key Event, in particular direct evidence that stressors that perturb the upstream Key Event also perturb the downstream Key Event. The individual lines of evidence, and whether each shows dose, temporal, or incidence concordance, are recorded as EmpiricalEvidence records that reference this relationship, not in this text. Empirical support is anchored to the stressor: it asks whether the two Key Events, each compared against the dose, duration, or incidence of exposure, follow the patterns expected if the relationship is causal. It answers whether the relationship holds, not how much; the size of the downstream change for a given upstream change is quantitative_understanding.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/empirical_support">http://example.org/aopwiki-emod/empirical_support</a>
 Alias: empirical_support</p>
 <!-- no inheritance hierarchy -->
@@ -488,6 +500,10 @@ Alias: empirical_support</p>
 </tr>
 </tbody>
 </table>
+<h2 id="in-subsets">In Subsets</h2>
+<ul>
+<li><a href="../EmpiricalSupport/">EmpiricalSupport</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -516,6 +532,18 @@ Alias: empirical_support</p>
 <details>
 
 <pre><code class="language-yaml">name: empirical_support
+description: 'A narrative summary of the evidence that a change in the upstream Key
+  Event leads to, or is associated with, a predictable subsequent change in the downstream
+  Key Event, in particular direct evidence that stressors that perturb the upstream
+  Key Event also perturb the downstream Key Event. The individual lines of evidence,
+  and whether each shows dose, temporal, or incidence concordance, are recorded as
+  EmpiricalEvidence records that reference this relationship, not in this text. Empirical
+  support is anchored to the stressor: it asks whether the two Key Events, each compared
+  against the dose, duration, or incidence of exposure, follow the patterns expected
+  if the relationship is causal. It answers whether the relationship holds, not how
+  much; the size of the downstream change for a given upstream change is quantitative_understanding.'
+in_subset:
+- EmpiricalSupport
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: empirical_support

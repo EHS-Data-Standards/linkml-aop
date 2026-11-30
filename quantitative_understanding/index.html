@@ -348,6 +348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -418,6 +429,7 @@
 
 
 <h1 id="slot-quantitative_understanding">Slot: quantitative_understanding</h1>
+<p><em>A brief account, with supporting literature, of what is known about the quantitative relationship between the two Key Events: how much change in the upstream Key Event, and/or for how long, is needed to elicit a detectable and defined change in the downstream Key Event. Where empirical support addresses whether the data are consistent with the upstream event causing the downstream event, quantitative understanding defines the precision with which the state of the downstream Key Event can be predicted from the state of the upstream Key Event. The stressor is taken out of the comparison: the downstream Key Event is expressed as a function of the upstream Key Event, not of the stressor's dose. The relationship may be expressed as a correlation, a response-response relationship, a dose-dependent transition or a point of departure (a threshold of change in the upstream Key Event needed to elicit a change in the downstream Key Event), and may take the form of a simple mathematical equation or a biologically-based computational model that considers modulating factors. The toxicological and biological context in which the relationship was defined should be stated. The details are recorded in response_relationship, time_scale and known_loops.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/quantitative_understanding">http://example.org/aopwiki-emod/quantitative_understanding</a>
 Alias: quantitative_understanding</p>
 <!-- no inheritance hierarchy -->
@@ -488,6 +500,10 @@ Alias: quantitative_understanding</p>
 </tr>
 </tbody>
 </table>
+<h2 id="in-subsets">In Subsets</h2>
+<ul>
+<li><a href="../QuantitativeUnderstanding/">QuantitativeUnderstanding</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -516,6 +532,24 @@ Alias: quantitative_understanding</p>
 <details>
 
 <pre><code class="language-yaml">name: quantitative_understanding
+description: 'A brief account, with supporting literature, of what is known about
+  the quantitative relationship between the two Key Events: how much change in the
+  upstream Key Event, and/or for how long, is needed to elicit a detectable and defined
+  change in the downstream Key Event. Where empirical support addresses whether the
+  data are consistent with the upstream event causing the downstream event, quantitative
+  understanding defines the precision with which the state of the downstream Key Event
+  can be predicted from the state of the upstream Key Event. The stressor is taken
+  out of the comparison: the downstream Key Event is expressed as a function of the
+  upstream Key Event, not of the stressor''s dose. The relationship may be expressed
+  as a correlation, a response-response relationship, a dose-dependent transition
+  or a point of departure (a threshold of change in the upstream Key Event needed
+  to elicit a change in the downstream Key Event), and may take the form of a simple
+  mathematical equation or a biologically-based computational model that considers
+  modulating factors. The toxicological and biological context in which the relationship
+  was defined should be stated. The details are recorded in response_relationship,
+  time_scale and known_loops.'
+in_subset:
+- QuantitativeUnderstanding
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: quantitative_understanding

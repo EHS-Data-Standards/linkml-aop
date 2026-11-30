@@ -257,8 +257,8 @@
 
 
 
-        EventComponent --&gt; "0..1" BiologicalAction : biological_action_id
-        click BiologicalAction href "../BiologicalAction/"
+        EventComponent --&gt; "0..1" EventComponentBiologicalAction : biological_action_id
+        click EventComponentBiologicalAction href "../EventComponentBiologicalAction/"
 
 
 
@@ -324,7 +324,7 @@
 </tr>
 <tr>
 <td><a href="../biological_action_id/">biological_action_id</a></td>
-<td>0..1 <br/> <a href="../BiologicalAction/">BiologicalAction</a></td>
+<td>0..1 <br/> <a href="../EventComponentBiologicalAction/">EventComponentBiologicalAction</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -412,10 +412,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -459,7 +460,7 @@ attributes:
     - Assay
     - Observation
     - EventComponent
-    range: BiologicalAction
+    range: EventComponentBiologicalAction
     inlined: true
   biological_object_id:
     name: biological_object_id
@@ -504,10 +505,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -553,7 +555,7 @@ attributes:
     - Assay
     - Observation
     - EventComponent
-    range: BiologicalAction
+    range: EventComponentBiologicalAction
     inlined: true
   biological_object_id:
     name: biological_object_id
@@ -588,10 +590,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
@@ -639,10 +642,11 @@ attributes:
     - KeRelationship
     - Assay
     - Observation
-    - Evidence
+    - EmpiricalEvidence
     - Stressor
     - Citation
     - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
     - LevelOfBiologicalOrganization
