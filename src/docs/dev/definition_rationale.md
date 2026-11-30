@@ -421,6 +421,19 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
 **Source:** AOP Developers' Handbook, "Evidence Supporting this KER", subsection
 "Empirical Evidence".
 
+## ResponseRelationshipTypeEnum
+
+- *A typed form.* The handbook asks that "the general form of the relationship (e.g.,
+  linear, exponential, sigmoidal, threshold, etc.) should be captured if possible". EMOD adds
+  `KeRelationship.response_relationship_type` so that the quantitative side has a typed
+  value, as `EmpiricalEvidence` has for concordance. It is added through `ADDED_ATTRIBUTES`.
+- *The values.* The four the handbook names, plus `other` for its "etc.". The handbook
+  does not define them; the definitions were written for EMOD.
+- *Single-valued.* A relationship can have a threshold and a form above it. The attribute
+  takes one value, and `threshold` is defined as the value to use where the threshold is
+  the defining feature. This is a simplification, open to revision.
+- *No "not specified" value.* An unknown form is recorded by omitting the attribute.
+
 ## TestGuideline
 
 **Definition** (`CLASS_DESCRIPTIONS["test_guidelines"]`, adopted 2026-09-18):

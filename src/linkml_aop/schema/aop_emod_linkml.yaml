@@ -282,6 +282,10 @@ classes:
         range: float
       has_tabulated_evidence:
         range: boolean
+      response_relationship_type:
+        description: >-
+          The general form of the response-response relationship: the shape of the function that gives the change in the downstream Key Event for a change in the upstream Key Event. The sources, the equations or models, and the certainty of prediction are recorded in response_relationship. Omitted where the form is not known.
+        range: ResponseRelationshipTypeEnum
       assays:
         description: >-
           Assays that measure both the upstream and the downstream Event of this relationship in the same test system, so that one assay can inform the relationship as a single module.
@@ -1260,6 +1264,23 @@ enums:
       not assessed:
         description: >-
           The evidence does not allow this pattern to be assessed, or it has not been assessed. For example, a study at a single time point cannot show temporal concordance.
+  ResponseRelationshipTypeEnum:
+    permissible_values:
+      linear:
+        description: >-
+          The downstream Key Event changes in direct proportion to the upstream Key Event across the range studied.
+      exponential:
+        description: >-
+          The downstream Key Event changes by a constant factor for each unit of change in the upstream Key Event, so the response steepens across the range studied.
+      sigmoidal:
+        description: >-
+          The downstream Key Event changes little at low levels of change in the upstream Key Event, steeply across a middle range, and levels off at a maximum, as in a Hill or logistic function.
+      threshold:
+        description: >-
+          The downstream Key Event does not change until the change in the upstream Key Event exceeds a threshold, the point of departure. Use this value where the threshold is the defining feature of the relationship, whatever the form above it.
+      other:
+        description: >-
+          A form not listed here, such as a non-monotonic relationship. The form is described in response_relationship.
   DirectnessEnum:
     permissible_values:
       adjacent:

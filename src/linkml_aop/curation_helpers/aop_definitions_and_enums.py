@@ -583,6 +583,13 @@ relationship_definitions = {
         "on where the relationship has been tested, such as a single species or steady state "
         "exposure conditions only, should be noted as uncertainties."
     ),
+    "response_relationship_type": (
+        "The general form of the response-response relationship: the shape of the function "
+        "that gives the change in the downstream Key Event for a change in the upstream Key "
+        "Event. The sources, the equations or models, and the certainty of prediction are "
+        "recorded in response_relationship. "
+        "Omitted where the form is not known."
+    ),
     "time_scale": (
         "The approximate time-scale of changes in the downstream Key Event relative to changes "
         "in the upstream Key Event, i.e., whether effects on the downstream Key Event lag those "
@@ -683,6 +690,34 @@ concordance_enum_list = {
     ),
 }
 
+# The general form of a response-response relationship. The AOP Developers' Handbook lists
+# "linear, exponential, sigmoidal, threshold, etc." without defining them; the definitions
+# were written for EMOD. Rationale: definition_rationale.md.
+response_relationship_type_enum_list = {
+    "linear": (
+        "The downstream Key Event changes in direct proportion to the upstream Key Event "
+        "across the range studied."
+    ),
+    "exponential": (
+        "The downstream Key Event changes by a constant factor for each unit of change in "
+        "the upstream Key Event, so the response steepens across the range studied."
+    ),
+    "sigmoidal": (
+        "The downstream Key Event changes little at low levels of change in the upstream "
+        "Key Event, steeply across a middle range, and levels off at a maximum, as in a "
+        "Hill or logistic function."
+    ),
+    "threshold": (
+        "The downstream Key Event does not change until the change in the upstream Key "
+        "Event exceeds a threshold, the point of departure. Use this value where the "
+        "threshold is the defining feature of the relationship, whatever the form above it."
+    ),
+    "other": (
+        "A form not listed here, such as a non-monotonic relationship. The form is "
+        "described in response_relationship."
+    ),
+}
+
 # Attribute descriptions keyed by sql-based class name -> attr name -> description string.
 ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
     "events": event_definitions,
@@ -705,6 +740,7 @@ ENUM_DEFINITIONS: dict[str, list | dict] = {
     "taxon_term_class_enum":         taxon_term_classes_enum_list,
     "confidence_level_enum":         confidence_levels_enum_list,
     "concordance_enum":              concordance_enum_list,
+    "response_relationship_type_enum": response_relationship_type_enum_list,
     "directness_enum":               directnesses_enum_list,
     "oecd_status_enum":              oecd_status_enum_list,
     "key_event_type_enum":           key_event_type_enum_list,

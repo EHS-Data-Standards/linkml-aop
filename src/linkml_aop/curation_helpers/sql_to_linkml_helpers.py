@@ -157,6 +157,9 @@ ADDED_ATTRIBUTES: dict[str, dict[str, str]] = {
         "temporal_concordance": "concordance_enum",
         "incidence_concordance": "concordance_enum",
     },
+    "relationships": {
+        "response_relationship_type": "response_relationship_type_enum",
+    },
 }
 
 # Join tables that stay as top-level classes; both class_a and class_b get a

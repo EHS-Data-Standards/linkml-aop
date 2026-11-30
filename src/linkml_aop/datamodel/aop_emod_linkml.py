@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-11-29T21:15:52
+# Generation date: 2026-11-29T21:15:57
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -567,6 +567,7 @@ class KeRelationship(YAMLRoot):
     references: Optional[str] = None
     completion_score: Optional[float] = None
     has_tabulated_evidence: Optional[Union[bool, Bool]] = None
+    response_relationship_type: Optional[Union[str, "ResponseRelationshipTypeEnum"]] = None
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
     aops: Optional[Union[Union[dict, "AopToKeRelationship"], list[Union[dict, "AopToKeRelationship"]]]] = empty_list()
     taxons: Optional[Union[dict[Union[int, KeRelationshipToTaxonId], Union[dict, "KeRelationshipToTaxon"]], list[Union[dict, "KeRelationshipToTaxon"]]]] = empty_dict()
@@ -635,6 +636,9 @@ class KeRelationship(YAMLRoot):
 
         if self.has_tabulated_evidence is not None and not isinstance(self.has_tabulated_evidence, Bool):
             self.has_tabulated_evidence = Bool(self.has_tabulated_evidence)
+
+        if self.response_relationship_type is not None and not isinstance(self.response_relationship_type, ResponseRelationshipTypeEnum):
+            self.response_relationship_type = ResponseRelationshipTypeEnum(self.response_relationship_type)
 
         if not isinstance(self.assays, list):
             self.assays = [self.assays] if self.assays is not None else []
@@ -2889,6 +2893,28 @@ class ConcordanceEnum(EnumDefinitionImpl):
                 text="not assessed",
                 description="""The evidence does not allow this pattern to be assessed, or it has not been assessed. For example, a study at a single time point cannot show temporal concordance."""))
 
+class ResponseRelationshipTypeEnum(EnumDefinitionImpl):
+
+    linear = PermissibleValue(
+        text="linear",
+        description="""The downstream Key Event changes in direct proportion to the upstream Key Event across the range studied.""")
+    exponential = PermissibleValue(
+        text="exponential",
+        description="""The downstream Key Event changes by a constant factor for each unit of change in the upstream Key Event, so the response steepens across the range studied.""")
+    sigmoidal = PermissibleValue(
+        text="sigmoidal",
+        description="""The downstream Key Event changes little at low levels of change in the upstream Key Event, steeply across a middle range, and levels off at a maximum, as in a Hill or logistic function.""")
+    threshold = PermissibleValue(
+        text="threshold",
+        description="""The downstream Key Event does not change until the change in the upstream Key Event exceeds a threshold, the point of departure. Use this value where the threshold is the defining feature of the relationship, whatever the form above it.""")
+    other = PermissibleValue(
+        text="other",
+        description="""A form not listed here, such as a non-monotonic relationship. The form is described in response_relationship.""")
+
+    _defn = EnumDefinition(
+        name="ResponseRelationshipTypeEnum",
+    )
+
 class DirectnessEnum(EnumDefinitionImpl):
 
     adjacent = PermissibleValue(text="adjacent")
@@ -3193,6 +3219,9 @@ slots.keRelationship__completion_score = Slot(uri=DEFAULT_.completion_score, nam
 
 slots.keRelationship__has_tabulated_evidence = Slot(uri=DEFAULT_.has_tabulated_evidence, name="keRelationship__has_tabulated_evidence", curie=DEFAULT_.curie('has_tabulated_evidence'),
                    model_uri=DEFAULT_.keRelationship__has_tabulated_evidence, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.keRelationship__response_relationship_type = Slot(uri=DEFAULT_.response_relationship_type, name="keRelationship__response_relationship_type", curie=DEFAULT_.curie('response_relationship_type'),
+                   model_uri=DEFAULT_.keRelationship__response_relationship_type, domain=None, range=Optional[Union[str, "ResponseRelationshipTypeEnum"]])
 
 slots.keRelationship__assays = Slot(uri=DEFAULT_.assays, name="keRelationship__assays", curie=DEFAULT_.curie('assays'),
                    model_uri=DEFAULT_.keRelationship__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
