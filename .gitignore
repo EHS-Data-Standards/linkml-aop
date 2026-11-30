@@ -134,3 +134,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Lock file written by linkml-term-validator next to the cached labels
+term_cache/**/*.lock

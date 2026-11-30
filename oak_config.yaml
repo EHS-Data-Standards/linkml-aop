@@ -1,0 +1,6 @@
+# Where linkml-term-validator looks up the ontology terms that enum values name with
+# `meaning`. PATO is read from the Ontology Lookup Service because the validator's default
+# source (a prebuilt PATO database) lagged the PATO release on 2026-11-29 and did not
+# contain PATO:0102004. Used by `just refresh-term-cache`.
+ontology_adapters:
+  PATO: "ols:pato"

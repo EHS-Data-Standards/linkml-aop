@@ -50,9 +50,11 @@ CLASS_TO_ENUM = {
 # components of an Event, which is a change by definition. Each action groups one or
 # more PATO terms, from the table "List of action terms derived from PATO" in
 # doi:10.1089/aivt.2017.0017. The source gives the PATO terms but no definitions of the
-# actions; the descriptions were written for EMOD from those terms. A PATO term with the
-# same label as the action is an exact mapping, the others are related mappings.
-# Rationale: definition_rationale.md.
+# actions; the descriptions were written for EMOD from those terms and from PATO's
+# definitions. A PATO term with the same label as the action is the action's meaning,
+# which linkml-term-validator checks in `just test`; the others are related mappings.
+# The identifiers were checked against the PATO release of 2026-10-01, and three entries
+# depart from the source table for that reason: see definition_rationale.md.
 event_component_biological_action_enum_list = {
     "increased": {
         "description": (
@@ -65,7 +67,7 @@ event_component_biological_action_enum_list = {
             "PATO:0000470",  # increased amount
             "PATO:0001162",  # increased concentration
             "PATO:0000498",  # increased duration
-            "PATO:0000760",  # increased behavioral activity
+            "PATO:0000760",  # increased behavioural activity
         ],
     },
     "decreased": {
@@ -73,9 +75,10 @@ event_component_biological_action_enum_list = {
             "A decrease in a quality of a biological object or process, such as its "
             "amount, concentration, rate, speed, or thickness."
         ),
+        # Replaces the source's PATO:0002301 (decreased quality), which PATO made obsolete.
+        "meaning": "PATO:0102004",  # decreased
         "related_mappings": [
             "PATO:0002302",  # decreased process quality
-            "PATO:0002301",  # decreased quality
             "PATO:0002303",  # decreased object quality
             "PATO:0001163",  # decreased concentration
             "PATO:0001696",  # decreased fecundity
@@ -101,21 +104,23 @@ event_component_biological_action_enum_list = {
             "A deviation from normal in a biological object or process, where the kind of "
             "deviation is not further specified."
         ),
-        "exact_mappings": ["PATO:0000460"],    # abnormal
-        "related_mappings": ["PATO:0000069"],  # deviation(from_normal)
+        # The source also lists PATO:0000069 (deviation from normal), which PATO made
+        # obsolete and replaced with this term.
+        "meaning": "PATO:0000460",  # abnormal
     },
     "pathological": {
         "description": (
-            "A change in a biological object or process that is associated with disease."
+            "A change in a biological object or process that is abnormal and has a "
+            "destructive effect on living tissue."
         ),
-        "exact_mappings": ["PATO:0001869"],  # pathological
+        "meaning": "PATO:0001869",  # pathological
     },
     "occurrence": {
         "description": (
             "The occurrence of a biological process or state, or a change in when or how "
             "often it occurs."
         ),
-        "exact_mappings": ["PATO:0000057"],    # occurrence
+        "meaning": "PATO:0000057",             # occurrence
         "related_mappings": ["PATO:0002323"],  # temporal distribution quality
     },
     "disrupted": {
@@ -123,7 +128,7 @@ event_component_biological_action_enum_list = {
             "A disruption of a biological object or process, so that it is no longer "
             "organised or does not proceed as normal."
         ),
-        "exact_mappings": ["PATO:0001507"],  # disrupted
+        "meaning": "PATO:0001507",  # disrupted
     },
     "morphological change": {
         "description": (
@@ -138,14 +143,17 @@ event_component_biological_action_enum_list = {
     },
     "arrested": {
         "description": "A biological process that has stopped before its completion.",
-        "exact_mappings": ["PATO:0000297"],  # arrested
+        "meaning": "PATO:0000297",  # arrested
     },
     "delayed": {
-        "description": "A biological process that starts or completes later than normal.",
-        "exact_mappings": ["PATO:0000502"],  # delayed
+        "description": "A biological process that starts later than normal.",
+        "meaning": "PATO:0000502",  # delayed
     },
     "premature": {
-        "description": "A biological process that starts or completes earlier than normal.",
+        "description": "A biological process that starts earlier than normal.",
+        # The source lists only PATO:0001028 (acceleration), which PATO defines as a rate
+        # of change of velocity. PATO has a term for premature itself.
+        "meaning": "PATO:0000694",             # premature
         "related_mappings": ["PATO:0001028"],  # acceleration
     },
 }
@@ -886,8 +894,8 @@ ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
 # Enum definitions used to generate the enums: section of the output YAML.
 # Keys are snake_case enum names (converted to PascalCase in output).
 # Values are either a list (no descriptions) or a dict {value: description}. In the dict
-# form a description may instead be a dict with "description" and any of
-# "exact_mappings" and "related_mappings" (lists of CURIEs).
+# form a description may instead be a dict with "description" and any of "meaning" (one
+# CURIE) and "exact_mappings" and "related_mappings" (lists of CURIEs).
 ENUM_DEFINITIONS: dict[str, list | dict] = {
     "biological_action_enum":        biological_action_enum_list,
     "event_component_biological_action_enum": event_component_biological_action_enum_list,

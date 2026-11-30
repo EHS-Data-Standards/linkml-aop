@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-11-29T21:16:07
+# Generation date: 2026-11-29T23:16:58
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -2598,28 +2598,36 @@ class BiologicalActionEnum(EnumDefinitionImpl):
         description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""")
     decreased = PermissibleValue(
         text="decreased",
-        description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""")
+        description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""",
+        meaning=PATO["0102004"])
     abnormal = PermissibleValue(
         text="abnormal",
-        description="""A deviation from normal in a biological object or process, where the kind of deviation is not further specified.""")
+        description="""A deviation from normal in a biological object or process, where the kind of deviation is not further specified.""",
+        meaning=PATO["0000460"])
     pathological = PermissibleValue(
         text="pathological",
-        description="A change in a biological object or process that is associated with disease.")
+        description="""A change in a biological object or process that is abnormal and has a destructive effect on living tissue.""",
+        meaning=PATO["0001869"])
     occurrence = PermissibleValue(
         text="occurrence",
-        description="The occurrence of a biological process or state, or a change in when or how often it occurs.")
+        description="The occurrence of a biological process or state, or a change in when or how often it occurs.",
+        meaning=PATO["0000057"])
     disrupted = PermissibleValue(
         text="disrupted",
-        description="""A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.""")
+        description="""A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.""",
+        meaning=PATO["0001507"])
     arrested = PermissibleValue(
         text="arrested",
-        description="A biological process that has stopped before its completion.")
+        description="A biological process that has stopped before its completion.",
+        meaning=PATO["0000297"])
     delayed = PermissibleValue(
         text="delayed",
-        description="A biological process that starts or completes later than normal.")
+        description="A biological process that starts later than normal.",
+        meaning=PATO["0000502"])
     premature = PermissibleValue(
         text="premature",
-        description="A biological process that starts or completes earlier than normal.")
+        description="A biological process that starts earlier than normal.",
+        meaning=PATO["0000694"])
 
     _defn = EnumDefinition(
         name="BiologicalActionEnum",
@@ -2647,28 +2655,36 @@ class EventComponentBiologicalActionEnum(EnumDefinitionImpl):
         description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""")
     decreased = PermissibleValue(
         text="decreased",
-        description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""")
+        description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""",
+        meaning=PATO["0102004"])
     abnormal = PermissibleValue(
         text="abnormal",
-        description="""A deviation from normal in a biological object or process, where the kind of deviation is not further specified.""")
+        description="""A deviation from normal in a biological object or process, where the kind of deviation is not further specified.""",
+        meaning=PATO["0000460"])
     pathological = PermissibleValue(
         text="pathological",
-        description="A change in a biological object or process that is associated with disease.")
+        description="""A change in a biological object or process that is abnormal and has a destructive effect on living tissue.""",
+        meaning=PATO["0001869"])
     occurrence = PermissibleValue(
         text="occurrence",
-        description="The occurrence of a biological process or state, or a change in when or how often it occurs.")
+        description="The occurrence of a biological process or state, or a change in when or how often it occurs.",
+        meaning=PATO["0000057"])
     disrupted = PermissibleValue(
         text="disrupted",
-        description="""A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.""")
+        description="""A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.""",
+        meaning=PATO["0001507"])
     arrested = PermissibleValue(
         text="arrested",
-        description="A biological process that has stopped before its completion.")
+        description="A biological process that has stopped before its completion.",
+        meaning=PATO["0000297"])
     delayed = PermissibleValue(
         text="delayed",
-        description="A biological process that starts or completes later than normal.")
+        description="A biological process that starts later than normal.",
+        meaning=PATO["0000502"])
     premature = PermissibleValue(
         text="premature",
-        description="A biological process that starts or completes earlier than normal.")
+        description="A biological process that starts earlier than normal.",
+        meaning=PATO["0000694"])
 
     _defn = EnumDefinition(
         name="EventComponentBiologicalActionEnum",

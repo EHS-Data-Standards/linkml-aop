@@ -435,6 +435,8 @@ def build_enums_yaml(enum_definitions: dict) -> str:
                     lines.extend(description_lines(v, indent=8))
                     continue
                 lines.extend(description_lines(v["description"], indent=8))
+                if v.get("meaning"):
+                    lines.append(f"        meaning: {v['meaning']}\n")
                 for mapping_slot in ("exact_mappings", "related_mappings"):
                     if v.get(mapping_slot):
                         lines.append(f"        {mapping_slot}:\n")

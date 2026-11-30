@@ -50,6 +50,8 @@ To add or revise schema definitions and enumerations:
    ```
 
 3. Review the changes in [`src/linkml_aop/schema/aop_emod_linkml.yaml`](src/linkml_aop/schema/aop_emod_linkml.yaml).
+4. If you added or changed the `meaning` of an enum value (an ontology term), run `just refresh-term-cache`
+   so that `just test` can check it. This needs network access.
 
 ## To Do's
 

@@ -1078,9 +1078,9 @@ enums:
       decreased:
         description: >-
           A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.
+        meaning: PATO:0102004
         related_mappings:
           - PATO:0002302
-          - PATO:0002301
           - PATO:0002303
           - PATO:0001163
           - PATO:0001696
@@ -1098,27 +1098,21 @@ enums:
       abnormal:
         description: >-
           A deviation from normal in a biological object or process, where the kind of deviation is not further specified.
-        exact_mappings:
-          - PATO:0000460
-        related_mappings:
-          - PATO:0000069
+        meaning: PATO:0000460
       pathological:
         description: >-
-          A change in a biological object or process that is associated with disease.
-        exact_mappings:
-          - PATO:0001869
+          A change in a biological object or process that is abnormal and has a destructive effect on living tissue.
+        meaning: PATO:0001869
       occurrence:
         description: >-
           The occurrence of a biological process or state, or a change in when or how often it occurs.
-        exact_mappings:
-          - PATO:0000057
+        meaning: PATO:0000057
         related_mappings:
           - PATO:0002323
       disrupted:
         description: >-
           A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.
-        exact_mappings:
-          - PATO:0001507
+        meaning: PATO:0001507
       morphological change:
         description: >-
           A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation.
@@ -1129,16 +1123,15 @@ enums:
       arrested:
         description: >-
           A biological process that has stopped before its completion.
-        exact_mappings:
-          - PATO:0000297
+        meaning: PATO:0000297
       delayed:
         description: >-
-          A biological process that starts or completes later than normal.
-        exact_mappings:
-          - PATO:0000502
+          A biological process that starts later than normal.
+        meaning: PATO:0000502
       premature:
         description: >-
-          A biological process that starts or completes earlier than normal.
+          A biological process that starts earlier than normal.
+        meaning: PATO:0000694
         related_mappings:
           - PATO:0001028
       no change:
@@ -1159,9 +1152,9 @@ enums:
       decreased:
         description: >-
           A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.
+        meaning: PATO:0102004
         related_mappings:
           - PATO:0002302
-          - PATO:0002301
           - PATO:0002303
           - PATO:0001163
           - PATO:0001696
@@ -1179,27 +1172,21 @@ enums:
       abnormal:
         description: >-
           A deviation from normal in a biological object or process, where the kind of deviation is not further specified.
-        exact_mappings:
-          - PATO:0000460
-        related_mappings:
-          - PATO:0000069
+        meaning: PATO:0000460
       pathological:
         description: >-
-          A change in a biological object or process that is associated with disease.
-        exact_mappings:
-          - PATO:0001869
+          A change in a biological object or process that is abnormal and has a destructive effect on living tissue.
+        meaning: PATO:0001869
       occurrence:
         description: >-
           The occurrence of a biological process or state, or a change in when or how often it occurs.
-        exact_mappings:
-          - PATO:0000057
+        meaning: PATO:0000057
         related_mappings:
           - PATO:0002323
       disrupted:
         description: >-
           A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.
-        exact_mappings:
-          - PATO:0001507
+        meaning: PATO:0001507
       morphological change:
         description: >-
           A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation.
@@ -1210,16 +1197,15 @@ enums:
       arrested:
         description: >-
           A biological process that has stopped before its completion.
-        exact_mappings:
-          - PATO:0000297
+        meaning: PATO:0000297
       delayed:
         description: >-
-          A biological process that starts or completes later than normal.
-        exact_mappings:
-          - PATO:0000502
+          A biological process that starts later than normal.
+        meaning: PATO:0000502
       premature:
         description: >-
-          A biological process that starts or completes earlier than normal.
+          A biological process that starts earlier than normal.
+        meaning: PATO:0000694
         related_mappings:
           - PATO:0001028
   BiologicalOrganizationEnum:

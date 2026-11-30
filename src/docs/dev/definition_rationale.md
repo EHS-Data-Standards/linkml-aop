@@ -431,14 +431,36 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
 - *Descriptions.* Neither that source nor the AOP Developers' Handbook defines the
   actions. The descriptions were written for EMOD from the labels of the PATO terms each
   action groups. They are not PATO's own definitions.
-- *Mappings.* Each value carries its PATO terms. A PATO term with the same label as the
-  action is an `exact_mappings` entry (`abnormal`, `pathological`, `occurrence`,
-  `disrupted`, `arrested`, `delayed`). The others are `related_mappings`: the source says
+- *Meaning and mappings.* A PATO term with the same label as the action is the action's
+  `meaning` (`abnormal`, `pathological`, `occurrence`, `disrupted`, `arrested`, `delayed`,
+  `premature`, `decreased`). The other PATO terms are `related_mappings`: the source says
   the actions are "derived from" these terms without stating the relation, so the weaker
-  predicate was chosen. `premature` has no PATO term of its own; its one term is
-  "acceleration".
-- *No `meaning`.* A permissible value can have one `meaning`, and most actions group
-  several PATO terms, so mappings are used throughout.
+  predicate was chosen. A permissible value can have only one `meaning`, so the actions
+  that group several differently-labelled terms (`increased`, `morphological change`,
+  `functional change`) have mappings only.
+- *Checked against PATO.* The 30 identifiers in the source table were compared with the
+  PATO release of 2026-10-01. All exist and carry the labels the table gives. Three
+  entries depart from the table as a result:
+  - `decreased`: the table's PATO:0002301 "decreased quality" is obsolete. PATO replaces
+    it with PATO:0102004 "decreased", which is now the action's `meaning`.
+  - `abnormal`: the table's PATO:0000069 "deviation(from_normal)" is obsolete. PATO
+    replaces it with PATO:0000460 "abnormal", which the action already had, so the
+    obsolete term is dropped.
+  - `premature`: the table gives only PATO:0001028 "acceleration", which PATO defines as
+    a rate of change of velocity. PATO has a term for the concept, PATO:0000694
+    "premature" ("A quality of a process which starts earlier than the natural start
+    time or the reference process"), which is now the `meaning`. "acceleration" stays as
+    a related mapping because the table lists it.
+- *`increased` has no `meaning`.* PATO has a matching term, PATO:0102003 "increased", but
+  the source table lists no term that leads to it, so it was not added.
+- *Descriptions follow PATO where there is a `meaning`.* `pathological`, `delayed`, and
+  `premature` were reworded to agree with PATO's definitions.
+- *Kept in check.* `just test` runs linkml-term-validator, which confirms that each
+  `meaning` names an existing term whose label equals the value's name. It reads the
+  labels from `term_cache/`, so it needs no network; `just refresh-term-cache` looks them
+  up again through the Ontology Lookup Service (see `oak_config.yaml`). The validator
+  does not check mappings and does not report obsolete terms, so the mapped identifiers
+  are covered only by the one-off comparison above.
 
 **Source:** [doi:10.1089/aivt.2017.0017](https://doi.org/10.1089/aivt.2017.0017), table
 "List of action terms derived from PATO".
