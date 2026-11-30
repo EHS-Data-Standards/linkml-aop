@@ -376,7 +376,9 @@ classes:
       citations:
         multivalued: true
         range: Citation
-  Evidence:
+  EmpiricalEvidence:
+    description: >-
+      One line of empirical evidence for a Key Event Relationship: a pair of Observations from one study, one of the upstream Key Event and one of the downstream Key Event, with the taxon, sex, and life stage in which they were made. Empirical evidence is anchored to the stressor. Each Key Event is compared against the dose, the time-course, or the incidence of response under exposure to the stressor, and the concordance attributes record whether the pair follows the pattern expected if the upstream Key Event causes the downstream Key Event. It therefore bears on whether the relationship holds. It does not state how much the downstream Key Event changes for a given change in the upstream Key Event: that function, which relates the two Key Events directly to each other without the stressor as a variable, is the response-response relationship recorded on the KeRelationship.
     slots:
       - created_at
       - updated_at
@@ -404,6 +406,18 @@ classes:
         range: KeRelationship
       experimental_design:
       notes:
+      dose_concordance:
+        description: >-
+          Whether this line of evidence shows dose concordance: the upstream Key Event is impacted at doses, concentrations, or stressor severities equal to or lower than those that impact the downstream Key Event. The comparison is between the two Key Events, at a defined level of response, not the dose-dependence of either one alone. Both Key Events are placed on the stressor's dose axis; the function relating one Key Event to the other is KeRelationship.response_relationship.
+        range: ConcordanceEnum
+      temporal_concordance:
+        description: >-
+          Whether this line of evidence shows temporal concordance: at a given dose of the stressor, the upstream Key Event is impacted earlier in the time-course of exposure than the downstream Key Event. Both Key Events are placed on the time axis of the exposure; the size of the lag between them is KeRelationship.time_scale.
+        range: ConcordanceEnum
+      incidence_concordance:
+        description: >-
+          Whether this line of evidence shows incidence concordance: at a given dose and duration of exposure to the stressor, the upstream Key Event is observed in an equal or greater proportion of the sample population than the downstream Key Event. Both Key Events are counted in the same exposed population at the same dose and time.
+        range: ConcordanceEnum
   Stressor:
     description: >-
       An external or internal factor that induces a perturbation to a biological system, potentially initiating a molecular initiating event (MIE) but could also impact a biological process represented by a key event. Stressors may include chemical, physical, or biological agents capable of eliciting measurable changes in the biological system relevant to the AOP.
@@ -1217,6 +1231,17 @@ enums:
       moderate:
       low:
       not specified:
+  ConcordanceEnum:
+    permissible_values:
+      concordant:
+        description: >-
+          The evidence follows the expected pattern, which supports the upstream Key Event causing the downstream Key Event.
+      discordant:
+        description: >-
+          The evidence deviates from the expected pattern. A deviation may reflect the experimental design or the relative sensitivity of the methods used to measure the two Key Events, and not only the absence of a causal relationship.
+      not assessed:
+        description: >-
+          The evidence does not allow this pattern to be assessed, or it has not been assessed. For example, a study at a single time point cannot show temporal concordance.
   DirectnessEnum:
     permissible_values:
       adjacent:

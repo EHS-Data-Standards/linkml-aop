@@ -400,7 +400,20 @@ CLASS_DESCRIPTIONS = {
         " capable of eliciting measurable changes in the biological system relevant to the AOP."
     ),
     "citations": (),
-    "evidences": (),
+    # Keyed by the database table name; CLASS_RENAMES outputs it as EmpiricalEvidence.
+    "evidences": (
+        "One line of empirical evidence for a Key Event Relationship: a pair of Observations "
+        "from one study, one of the upstream Key Event and one of the downstream Key Event, "
+        "with the taxon, sex, and life stage in which they were made. Empirical evidence is anchored to "
+        "the stressor. Each Key Event is compared against the dose, the time-course, or the "
+        "incidence of response under exposure to the stressor, and the concordance attributes "
+        "record whether the pair follows the pattern expected if the upstream Key Event causes "
+        "the downstream Key Event. It therefore bears on whether the relationship holds. "
+        "It does not state how much the downstream Key Event changes for a given change in the "
+        "upstream Key Event: that function, which relates the two Key Events directly to each "
+        "other without the stressor as a variable, is the response-response relationship "
+        "recorded on the KeRelationship."
+    ),
     "observations": (),
     "assays": (
         "A defined experimental method for measuring a biological change, structured so "
@@ -503,9 +516,54 @@ relationship_definitions = {
     ),
 }
 
+# Concordance fields are EMOD additions. The patterns are defined from the AOP Developers'
+# Handbook, section "Empirical Evidence". Rationale: definition_rationale.md.
+evidence_definitions = {
+    "dose_concordance": (
+        "Whether this line of evidence shows dose concordance: the upstream Key Event is "
+        "impacted at doses, concentrations, or stressor severities equal to or lower than "
+        "those that impact the downstream Key Event. The comparison is between the two Key "
+        "Events, at a defined level of response, not the dose-dependence of either one alone. "
+        "Both Key Events are placed on the stressor's dose axis; the function relating one Key "
+        "Event to the other is KeRelationship.response_relationship."
+    ),
+    "temporal_concordance": (
+        "Whether this line of evidence shows temporal concordance: at a given dose of the "
+        "stressor, the upstream Key Event is impacted earlier in the time-course of exposure "
+        "than the downstream Key Event. Both Key Events are placed on the time axis of the "
+        "exposure; the size of the lag between them is KeRelationship.time_scale."
+    ),
+    "incidence_concordance": (
+        "Whether this line of evidence shows incidence concordance: at a given dose and "
+        "duration of exposure to the stressor, the upstream Key Event is observed in an equal "
+        "or greater proportion of the sample population than the downstream Key Event. Both "
+        "Key Events are counted in the same exposed population at the same dose and time."
+    ),
+}
+
+# The result of assessing one line of EmpiricalEvidence against one expected pattern of
+# concordance. Written for EMOD. Rationale: definition_rationale.md.
+concordance_enum_list = {
+    "concordant": (
+        "The evidence follows the expected pattern, which supports the upstream Key Event "
+        "causing the downstream Key Event."
+    ),
+    "discordant": (
+        "The evidence deviates from the expected pattern. A deviation may reflect the "
+        "experimental design or the relative sensitivity of the methods used to measure the "
+        "two Key Events, and not only the absence of a causal relationship."
+    ),
+    "not assessed": (
+        "The evidence does not allow this pattern to be assessed, or it has not been "
+        "assessed. For example, a study at a single time point cannot show temporal "
+        "concordance."
+    ),
+}
+
 # Attribute descriptions keyed by sql-based class name -> attr name -> description string.
 ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
     "events": event_definitions,
+    "evidences": evidence_definitions,
     "relationships": relationship_definitions,
     "test_guidelines": test_guideline_definitions,
 }
@@ -522,6 +580,7 @@ ENUM_DEFINITIONS: dict[str, list | dict] = {
     "life_stage_term_enum":          life_stage_terms_enum_list,
     "taxon_term_class_enum":         taxon_term_classes_enum_list,
     "confidence_level_enum":         confidence_levels_enum_list,
+    "concordance_enum":              concordance_enum_list,
     "directness_enum":               directnesses_enum_list,
     "oecd_status_enum":              oecd_status_enum_list,
     "key_event_type_enum":           key_event_type_enum_list,

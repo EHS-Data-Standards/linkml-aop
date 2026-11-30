@@ -1,6 +1,6 @@
 # AOP-EMOD Schema Elements
 
-The six core classes of the AOP-Wiki data model with EMOD, as a tree: the pathway (`Aop`), its parts (`Event`, `KeRelationship`), and the evidence model that supports them (`Assay`, `Observation`, `Evidence`). Only the slots that link the classes, plus the few that define each one, are shown. The full schema is [aop_emod_linkml.yaml](https://github.com/EHS-Data-Standards/linkml-aop/blob/main/src/linkml_aop/schema/aop_emod_linkml.yaml).
+The six core classes of the AOP-Wiki data model with EMOD, as a tree: the pathway (`Aop`), its parts (`Event`, `KeRelationship`), and the evidence model that supports them (`Assay`, `Observation`, `EmpiricalEvidence`). Only the slots that link the classes, plus the few that define each one, are shown. The full schema is [aop_emod_linkml.yaml](https://github.com/EHS-Data-Standards/linkml-aop/blob/main/src/linkml_aop/schema/aop_emod_linkml.yaml).
 
 An Assay can link to Events and to Key Event Relationships. `KeRelationship.assays` holds assays that measure both the upstream and the downstream Event of the relationship in the same test system, so that one assay can inform the relationship as a single module. The EMOD database has no table for this link; the curation script adds it.
 
@@ -49,10 +49,11 @@ Observation ◄─────────────────────�
 ├── events: [Event] ───────────────────────────┘  │     │  the Events it is a measurement of
 └── citations: [Citation]                         │     │
                                                   │     │
-Evidence                                          │     │  a pair of Observations bearing on one KER
+EmpiricalEvidence                                 │     │  a pair of Observations bearing on one KER
 ├── id                                            │     │  integer
 ├── relationship_id ──────────────────────────────┘     │  KeRelationship
 ├── upstream_observation_id ────────────────────────────┤  Observation
 ├── downstream_observation_id ──────────────────────────┘  Observation
-└── citation_id                                            Citation
+├── citation_id                                            Citation
+└── dose / temporal / incidence_concordance                ConcordanceEnum; does the pair follow the expected pattern
 ```

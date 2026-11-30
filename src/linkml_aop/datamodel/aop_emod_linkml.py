@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-10-31T18:45:24
+# Generation date: 2026-11-29T21:15:47
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -95,7 +95,7 @@ class ObservationId(extended_int):
     pass
 
 
-class EvidenceId(extended_int):
+class EmpiricalEvidenceId(extended_int):
     pass
 
 
@@ -829,15 +829,25 @@ class Observation(YAMLRoot):
 
 
 @dataclass(repr=False)
-class Evidence(YAMLRoot):
+class EmpiricalEvidence(YAMLRoot):
+    """
+    One line of empirical evidence for a Key Event Relationship: a pair of Observations from one study, one of the
+    upstream Key Event and one of the downstream Key Event, with the taxon, sex, and life stage in which they were
+    made. Empirical evidence is anchored to the stressor. Each Key Event is compared against the dose, the
+    time-course, or the incidence of response under exposure to the stressor, and the concordance attributes record
+    whether the pair follows the pattern expected if the upstream Key Event causes the downstream Key Event. It
+    therefore bears on whether the relationship holds. It does not state how much the downstream Key Event changes for
+    a given change in the upstream Key Event: that function, which relates the two Key Events directly to each other
+    without the stressor as a variable, is the response-response relationship recorded on the KeRelationship.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/Evidence")
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EmpiricalEvidence")
     class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "Evidence"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/Evidence")
+    class_name: ClassVar[str] = "EmpiricalEvidence"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EmpiricalEvidence")
 
-    id: Union[int, EvidenceId] = None
+    id: Union[int, EmpiricalEvidenceId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
     upstream_observation_id: Optional[Union[int, ObservationId]] = None
@@ -849,12 +859,15 @@ class Evidence(YAMLRoot):
     relationship_id: Optional[Union[int, KeRelationshipId]] = None
     experimental_design: Optional[str] = None
     notes: Optional[str] = None
+    dose_concordance: Optional[Union[str, "ConcordanceEnum"]] = None
+    temporal_concordance: Optional[Union[str, "ConcordanceEnum"]] = None
+    incidence_concordance: Optional[Union[str, "ConcordanceEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
-        if not isinstance(self.id, EvidenceId):
-            self.id = EvidenceId(self.id)
+        if not isinstance(self.id, EmpiricalEvidenceId):
+            self.id = EmpiricalEvidenceId(self.id)
 
         if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
             self.created_at = XSDDateTime(self.created_at)
@@ -888,6 +901,15 @@ class Evidence(YAMLRoot):
 
         if self.notes is not None and not isinstance(self.notes, str):
             self.notes = str(self.notes)
+
+        if self.dose_concordance is not None and not isinstance(self.dose_concordance, ConcordanceEnum):
+            self.dose_concordance = ConcordanceEnum(self.dose_concordance)
+
+        if self.temporal_concordance is not None and not isinstance(self.temporal_concordance, ConcordanceEnum):
+            self.temporal_concordance = ConcordanceEnum(self.temporal_concordance)
+
+        if self.incidence_concordance is not None and not isinstance(self.incidence_concordance, ConcordanceEnum):
+            self.incidence_concordance = ConcordanceEnum(self.incidence_concordance)
 
         super().__post_init__(**kwargs)
 
@@ -2847,6 +2869,26 @@ class ConfidenceLevelEnum(EnumDefinitionImpl):
         setattr(cls, "not specified",
             PermissibleValue(text="not specified"))
 
+class ConcordanceEnum(EnumDefinitionImpl):
+
+    concordant = PermissibleValue(
+        text="concordant",
+        description="""The evidence follows the expected pattern, which supports the upstream Key Event causing the downstream Key Event.""")
+    discordant = PermissibleValue(
+        text="discordant",
+        description="""The evidence deviates from the expected pattern. A deviation may reflect the experimental design or the relative sensitivity of the methods used to measure the two Key Events, and not only the absence of a causal relationship.""")
+
+    _defn = EnumDefinition(
+        name="ConcordanceEnum",
+    )
+
+    @classmethod
+    def _addvals(cls):
+        setattr(cls, "not assessed",
+            PermissibleValue(
+                text="not assessed",
+                description="""The evidence does not allow this pattern to be assessed, or it has not been assessed. For example, a study at a single time point cannot show temporal concordance."""))
+
 class DirectnessEnum(EnumDefinitionImpl):
 
     adjacent = PermissibleValue(text="adjacent")
@@ -3248,35 +3290,44 @@ slots.observation__events = Slot(uri=DEFAULT_.events, name="observation__events"
 slots.observation__citations = Slot(uri=DEFAULT_.citations, name="observation__citations", curie=DEFAULT_.curie('citations'),
                    model_uri=DEFAULT_.observation__citations, domain=None, range=Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]])
 
-slots.evidence__id = Slot(uri=DEFAULT_.id, name="evidence__id", curie=DEFAULT_.curie('id'),
-                   model_uri=DEFAULT_.evidence__id, domain=None, range=URIRef)
+slots.empiricalEvidence__id = Slot(uri=DEFAULT_.id, name="empiricalEvidence__id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.empiricalEvidence__id, domain=None, range=URIRef)
 
-slots.evidence__upstream_observation_id = Slot(uri=DEFAULT_.upstream_observation_id, name="evidence__upstream_observation_id", curie=DEFAULT_.curie('upstream_observation_id'),
-                   model_uri=DEFAULT_.evidence__upstream_observation_id, domain=None, range=Optional[Union[int, ObservationId]])
+slots.empiricalEvidence__upstream_observation_id = Slot(uri=DEFAULT_.upstream_observation_id, name="empiricalEvidence__upstream_observation_id", curie=DEFAULT_.curie('upstream_observation_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__upstream_observation_id, domain=None, range=Optional[Union[int, ObservationId]])
 
-slots.evidence__downstream_observation_id = Slot(uri=DEFAULT_.downstream_observation_id, name="evidence__downstream_observation_id", curie=DEFAULT_.curie('downstream_observation_id'),
-                   model_uri=DEFAULT_.evidence__downstream_observation_id, domain=None, range=Optional[Union[int, ObservationId]])
+slots.empiricalEvidence__downstream_observation_id = Slot(uri=DEFAULT_.downstream_observation_id, name="empiricalEvidence__downstream_observation_id", curie=DEFAULT_.curie('downstream_observation_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__downstream_observation_id, domain=None, range=Optional[Union[int, ObservationId]])
 
-slots.evidence__citation_id = Slot(uri=DEFAULT_.citation_id, name="evidence__citation_id", curie=DEFAULT_.curie('citation_id'),
-                   model_uri=DEFAULT_.evidence__citation_id, domain=None, range=Optional[Union[dict, Citation]])
+slots.empiricalEvidence__citation_id = Slot(uri=DEFAULT_.citation_id, name="empiricalEvidence__citation_id", curie=DEFAULT_.curie('citation_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__citation_id, domain=None, range=Optional[Union[dict, Citation]])
 
-slots.evidence__taxon_term_id = Slot(uri=DEFAULT_.taxon_term_id, name="evidence__taxon_term_id", curie=DEFAULT_.curie('taxon_term_id'),
-                   model_uri=DEFAULT_.evidence__taxon_term_id, domain=None, range=Optional[Union[dict, TaxonTerm]])
+slots.empiricalEvidence__taxon_term_id = Slot(uri=DEFAULT_.taxon_term_id, name="empiricalEvidence__taxon_term_id", curie=DEFAULT_.curie('taxon_term_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__taxon_term_id, domain=None, range=Optional[Union[dict, TaxonTerm]])
 
-slots.evidence__sex_term_id = Slot(uri=DEFAULT_.sex_term_id, name="evidence__sex_term_id", curie=DEFAULT_.curie('sex_term_id'),
-                   model_uri=DEFAULT_.evidence__sex_term_id, domain=None, range=Optional[Union[dict, SexTerm]])
+slots.empiricalEvidence__sex_term_id = Slot(uri=DEFAULT_.sex_term_id, name="empiricalEvidence__sex_term_id", curie=DEFAULT_.curie('sex_term_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__sex_term_id, domain=None, range=Optional[Union[dict, SexTerm]])
 
-slots.evidence__life_stage_term_id = Slot(uri=DEFAULT_.life_stage_term_id, name="evidence__life_stage_term_id", curie=DEFAULT_.curie('life_stage_term_id'),
-                   model_uri=DEFAULT_.evidence__life_stage_term_id, domain=None, range=Optional[Union[dict, LifeStageTerm]])
+slots.empiricalEvidence__life_stage_term_id = Slot(uri=DEFAULT_.life_stage_term_id, name="empiricalEvidence__life_stage_term_id", curie=DEFAULT_.curie('life_stage_term_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__life_stage_term_id, domain=None, range=Optional[Union[dict, LifeStageTerm]])
 
-slots.evidence__relationship_id = Slot(uri=DEFAULT_.relationship_id, name="evidence__relationship_id", curie=DEFAULT_.curie('relationship_id'),
-                   model_uri=DEFAULT_.evidence__relationship_id, domain=None, range=Optional[Union[int, KeRelationshipId]])
+slots.empiricalEvidence__relationship_id = Slot(uri=DEFAULT_.relationship_id, name="empiricalEvidence__relationship_id", curie=DEFAULT_.curie('relationship_id'),
+                   model_uri=DEFAULT_.empiricalEvidence__relationship_id, domain=None, range=Optional[Union[int, KeRelationshipId]])
 
-slots.evidence__experimental_design = Slot(uri=DEFAULT_.experimental_design, name="evidence__experimental_design", curie=DEFAULT_.curie('experimental_design'),
-                   model_uri=DEFAULT_.evidence__experimental_design, domain=None, range=Optional[str])
+slots.empiricalEvidence__experimental_design = Slot(uri=DEFAULT_.experimental_design, name="empiricalEvidence__experimental_design", curie=DEFAULT_.curie('experimental_design'),
+                   model_uri=DEFAULT_.empiricalEvidence__experimental_design, domain=None, range=Optional[str])
 
-slots.evidence__notes = Slot(uri=DEFAULT_.notes, name="evidence__notes", curie=DEFAULT_.curie('notes'),
-                   model_uri=DEFAULT_.evidence__notes, domain=None, range=Optional[str])
+slots.empiricalEvidence__notes = Slot(uri=DEFAULT_.notes, name="empiricalEvidence__notes", curie=DEFAULT_.curie('notes'),
+                   model_uri=DEFAULT_.empiricalEvidence__notes, domain=None, range=Optional[str])
+
+slots.empiricalEvidence__dose_concordance = Slot(uri=DEFAULT_.dose_concordance, name="empiricalEvidence__dose_concordance", curie=DEFAULT_.curie('dose_concordance'),
+                   model_uri=DEFAULT_.empiricalEvidence__dose_concordance, domain=None, range=Optional[Union[str, "ConcordanceEnum"]])
+
+slots.empiricalEvidence__temporal_concordance = Slot(uri=DEFAULT_.temporal_concordance, name="empiricalEvidence__temporal_concordance", curie=DEFAULT_.curie('temporal_concordance'),
+                   model_uri=DEFAULT_.empiricalEvidence__temporal_concordance, domain=None, range=Optional[Union[str, "ConcordanceEnum"]])
+
+slots.empiricalEvidence__incidence_concordance = Slot(uri=DEFAULT_.incidence_concordance, name="empiricalEvidence__incidence_concordance", curie=DEFAULT_.curie('incidence_concordance'),
+                   model_uri=DEFAULT_.empiricalEvidence__incidence_concordance, domain=None, range=Optional[Union[str, "ConcordanceEnum"]])
 
 slots.stressor__id = Slot(uri=DEFAULT_.id, name="stressor__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.stressor__id, domain=None, range=URIRef)

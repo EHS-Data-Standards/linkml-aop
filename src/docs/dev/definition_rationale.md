@@ -4,6 +4,10 @@ Background, sources, and reasoning for the class and attribute definitions in
 [`aop_definitions_and_enums.py`](../../linkml_aop/curation_helpers/aop_definitions_and_enums.py). The Python file holds the
 text that goes into the schema; this file records why that text says what it says.
 
+A general aim of the schema is to give structure to what the AOP-Wiki holds as free text.
+Where EMOD adds a typed attribute or an enum for something the AOP-Wiki records in prose,
+that aim is the reason, and the sections below do not repeat it.
+
 ## Aop, KeRelationship, and Stressor
 
 These descriptions came with the `join-classes` work. Aop and KeRelationship are quoted;
@@ -284,11 +288,11 @@ attached, and how an applicability statement may come about.
   biologically plausible domain; an AOP takes the most restrictive of its parts). That
   flattened a distinction the handbook makes, since a term is chosen for a KE, carried to
   a KER by the same process, and derived for the AOP, and it over-emphasized those
-  entities. In the schema each term is referenced equally by `Evidence`, by the three
+  entities. In the schema each term is referenced equally by `EmpiricalEvidence`, by the three
   applicability join tables, and for taxa by `Assay`, so the definition names those
   attachment points as a list ("can be attached to ...") and no more. The handbook's
   applicability rules belong to the AOP and KER definitions, if anywhere.
-- *EMOD's evidence link.* A line of `Evidence` carries its own taxon, sex, and life-stage
+- *EMOD's evidence link.* A line of `EmpiricalEvidence` carries its own taxon, sex, and life-stage
   terms, so an entity's applicability can be derived from cited Observations. EMOD is
   meant to address limitations of the handbook's model here, and the final sentence
   records that traceability.
@@ -369,6 +373,53 @@ used yet, as with Asexual and Third Gender in `SexTermEnum`.
   schema keeps one spelling per stage; AOP-Wiki data carrying the other spelling (in the
   2026-09-15 export: Foetal 41, Adults 62, Larval development 2) is a conformance
   question for a validator applied separately, not something the schema should persist.
+
+## EmpiricalEvidence, concordance, and ConcordanceEnum
+
+The AOP Developers' Handbook asks authors to assess the empirical support for a Key Event
+Relationship against three expected patterns: dose, temporal, and incidence concordance.
+
+- *The class name.* The EMOD database table is `evidences`; the schema renames the class
+  to `EmpiricalEvidence`. The handbook uses "evidence" broadly: its section "Evidence
+  Supporting this KER" covers biological plausibility, empirical evidence, and
+  uncertainties. The class holds only the second of these, paired observations from a
+  study, so it takes the handbook's narrower term. "Evidence" names the records and
+  "support" the assessment drawn from them, hence `EmpiricalEvidence` beside
+  `KeRelationship.empirical_support`.
+- *Where it is recorded.* EMOD records concordance for Key Event Relationships on
+  the `EmpiricalEvidence` class. A line of `EmpiricalEvidence` supports a KER by pairing an upstream and a
+  downstream `Observation`. `KeRelationship.empirical_support` stays as a narrative summary.
+- *Three attributes, not one list.* One line of evidence can show more than one pattern;
+  the handbook's Table 3 cites a single row for both temporal and dose concordance. Each
+  pattern therefore has its own attribute.
+- *Why "discordant" is a value.* The handbook asks authors to identify deviations from the
+  expected patterns, and notes they "may be due to factors such as experimental design,
+  the relative sensitivity of methods for measuring KEs, and other factors". Recording a
+  deviation is as useful as recording support, and the description of `discordant`
+  carries that caution.
+- *A curator's judgement.* `Observation` holds no dose, time point, or incidence values,
+  so the concordance values cannot be computed from the data; they record the curator's
+  reading of the study. Quantitative detail for an `Observation` is deferred until it can
+  be modelled on an ontology: ECTO (the Environmental Conditions, Treatments and
+  Exposures Ontology) is the intended template for describing the exposure.
+- *Concordance is not the response-response relationship.* The two are easy to blur
+  because they usually draw on the same studies. The difference is the axis. Concordance
+  places each Key Event in the KER against the stressor: its dose, the time-course of
+  exposure, or the incidence in the exposed population. A response-response relationship takes the
+  stressor out and expresses the downstream Key Event as a function of the upstream one.
+  Concordance answers whether the relationship holds; the response-response relationship
+  answers how much. The schema keeps them on different classes for this reason
+  (concordance on `EmpiricalEvidence`; `response_relationship` and `time_scale` on
+  `KeRelationship`), and each description names its counterpart: `dose_concordance`
+  points to `response_relationship`, and `temporal_concordance` to `time_scale`. The
+  `EmpiricalEvidence` class description states the distinction.
+- *Other evidence.* The handbook's optional "Other Evidence" subsection has no attribute:
+  it is a line of `EmpiricalEvidence` on which none of the three patterns is assessed.
+- These attributes have no column in the EMOD database. They are added through
+  `ADDED_ATTRIBUTES` in `sql_to_linkml_helpers.py`.
+
+**Source:** AOP Developers' Handbook, "Evidence Supporting this KER", subsection
+"Empirical Evidence".
 
 ## TestGuideline
 

@@ -20,7 +20,7 @@ inferred from it.
 
 Both purposes rest on the same requirement - what evidence supports must be
 distinguishable from what has been inferred - which is why `Assay`, `Observation`, and
-`Evidence` are separate classes rather than fields on an Event, and why the definition of
+`EmpiricalEvidence` are separate classes rather than fields on an Event, and why the definition of
 `Event` is explicit that a Key Event is an abstraction rather than something that happened.
 
 ## Source of the schema

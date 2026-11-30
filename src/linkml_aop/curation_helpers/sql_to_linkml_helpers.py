@@ -8,6 +8,7 @@ __all__ = [
     "PURE_PIVOT_UNIDIRECTIONAL",
     "BIDIRECTIONAL_INVERSE",
     "ADDED_INVERSE_LINKS",
+    "ADDED_ATTRIBUTES",
     "JOIN_TABLES_TO_BIDIRECTIONAL_RELS",
     "JOIN_TABLES_TO_UNIDIRECTIONAL_RELS",
     "CURATED_RANGES",
@@ -143,6 +144,19 @@ BIDIRECTIONAL_INVERSE: dict[str, tuple[str, str, str, str]] = {
 # applied, since the join table they name is not in the input.
 ADDED_INVERSE_LINKS: dict[str, tuple[str, str, str, str]] = {
     "relationship_assays": ("relationships", "assays", "assays", "ke_relationships"),
+}
+
+# Attributes that the EMOD database has no column for, added here so the schema can
+# record them. Each is appended to its class after the columns from the input and then
+# treated like any generated attribute: descriptions come from ATTRIBUTE_DESCRIPTIONS.
+# Format: sql-based class name -> {attr_name: range}; a range ending in _enum names an
+# enum in ENUM_DEFINITIONS.
+ADDED_ATTRIBUTES: dict[str, dict[str, str]] = {
+    "evidences": {
+        "dose_concordance": "concordance_enum",
+        "temporal_concordance": "concordance_enum",
+        "incidence_concordance": "concordance_enum",
+    },
 }
 
 # Join tables that stay as top-level classes; both class_a and class_b get a
@@ -419,6 +433,7 @@ CLASS_RENAMES = {
     "relationships":                        "ke_relationship",
     "sub_events":                           "event_component",
     "biological_organizations":             "level_of_biological_organization",
+    "evidences":                            "empirical_evidence",
     # Join table renames
     "aop_stressors":                        "aop_to_prototypical_stressor",
     "aop_events":                           "aop_to_event",

@@ -27,6 +27,8 @@ What this script does:
        - CURATED_RANGES attribute-level range: references are grafted onto the
          generated attributes, then the slots pattern conversion is applied
          (shared slots → slots: list, id range → integer, bare range: string stripped).
+     ADDED_ATTRIBUTES are appended to their class before this conversion; they are
+     attributes the EMOD database has no column for.
   5. CLASS_RENAMES substitutions are applied to class headers and range: values
      throughout the output. All rename definitions live in CLASS_RENAMES as the
      single source of truth.
@@ -523,6 +525,11 @@ def build_classes_yaml(
         raw_lines = sql_based_blocks.get(sql_name)
         if raw_lines is None:
             continue
+        raw_lines = raw_lines + [
+            line
+            for attr_name, attr_range in ADDED_ATTRIBUTES.get(sql_name, {}).items()
+            for line in (f"      {attr_name}:\n", f"        range: {attr_range}\n")
+        ]
         converted = convert_class_block(
             raw_lines, CURATED_RANGES.get(sql_name, {}),
             DROPPED_ATTRS.get(sql_name, []) + DROPPED_ATTRS_ALL_CLASSES,

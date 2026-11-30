@@ -61,6 +61,8 @@ To add or revise schema definitions and enumerations:
   that pair the **source** entity with a **harmonized** entity
 * [ ] Move all classes based on join tables to the end of the ordering
 * [ ] Add a `AopCollection` class to align with work happening for AOP-Wiki v2.8
+* [ ] Add quantitative detail to `Observation` (dose, time point), modelled on ECTO, so that the concordance
+  recorded on `EmpiricalEvidence` can be checked against the data
 
 Experiment Types values used in EMOD 2.0:
 
