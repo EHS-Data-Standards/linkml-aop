@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-11-29T21:16:02
+# Generation date: 2026-11-29T21:16:07
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -63,6 +63,7 @@ metamodel_version = "1.7.0"
 version = None
 
 # Namespaces
+PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
 DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
 FOAF = CurieNamespace('foaf', 'http://xmlns.com/foaf/0.1/')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
@@ -1054,6 +1055,49 @@ class BiologicalAction(YAMLRoot):
 
         if self.term is not None and not isinstance(self.term, BiologicalActionEnum):
             self.term = BiologicalActionEnum(self.term)
+
+        if self.source is not None and not isinstance(self.source, str):
+            self.source = str(self.source)
+
+        if self.source_id is not None and not isinstance(self.source_id, str):
+            self.source_id = str(self.source_id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class EventComponentBiologicalAction(YAMLRoot):
+    """
+    A biological action as used in a component of an Event: a kind of change in a biological object or process. It has
+    the attributes of a BiologicalAction, but its term excludes the value no change, because an Event is a change by
+    definition.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EventComponentBiologicalAction")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "EventComponentBiologicalAction"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EventComponentBiologicalAction")
+
+    created_at: Optional[Union[str, XSDDateTime]] = None
+    updated_at: Optional[Union[str, XSDDateTime]] = None
+    id: Optional[int] = None
+    term: Optional[Union[str, "EventComponentBiologicalActionEnum"]] = None
+    source: Optional[str] = None
+    source_id: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
+            self.created_at = XSDDateTime(self.created_at)
+
+        if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
+            self.updated_at = XSDDateTime(self.updated_at)
+
+        if self.id is not None and not isinstance(self.id, int):
+            self.id = int(self.id)
+
+        if self.term is not None and not isinstance(self.term, EventComponentBiologicalActionEnum):
+            self.term = EventComponentBiologicalActionEnum(self.term)
 
         if self.source is not None and not isinstance(self.source, str):
             self.source = str(self.source)
@@ -2380,7 +2424,7 @@ class EventComponent(YAMLRoot):
     id: Union[int, EventComponentId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    biological_action_id: Optional[Union[dict, BiologicalAction]] = None
+    biological_action_id: Optional[Union[dict, EventComponentBiologicalAction]] = None
     biological_object_id: Optional[Union[dict, BiologicalObject]] = None
     biological_process_id: Optional[Union[dict, BiologicalProcess]] = None
 
@@ -2396,8 +2440,8 @@ class EventComponent(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.biological_action_id is not None and not isinstance(self.biological_action_id, BiologicalAction):
-            self.biological_action_id = BiologicalAction(**as_dict(self.biological_action_id))
+        if self.biological_action_id is not None and not isinstance(self.biological_action_id, EventComponentBiologicalAction):
+            self.biological_action_id = EventComponentBiologicalAction(**as_dict(self.biological_action_id))
 
         if self.biological_object_id is not None and not isinstance(self.biological_object_id, BiologicalObject):
             self.biological_object_id = BiologicalObject(**as_dict(self.biological_object_id))
@@ -2549,15 +2593,33 @@ class User(YAMLRoot):
 # Enumerations
 class BiologicalActionEnum(EnumDefinitionImpl):
 
-    increased = PermissibleValue(text="increased")
-    decreased = PermissibleValue(text="decreased")
-    abnormal = PermissibleValue(text="abnormal")
-    pathological = PermissibleValue(text="pathological")
-    occurrence = PermissibleValue(text="occurrence")
-    disrupted = PermissibleValue(text="disrupted")
-    arrested = PermissibleValue(text="arrested")
-    delayed = PermissibleValue(text="delayed")
-    premature = PermissibleValue(text="premature")
+    increased = PermissibleValue(
+        text="increased",
+        description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""")
+    decreased = PermissibleValue(
+        text="decreased",
+        description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""")
+    abnormal = PermissibleValue(
+        text="abnormal",
+        description="""A deviation from normal in a biological object or process, where the kind of deviation is not further specified.""")
+    pathological = PermissibleValue(
+        text="pathological",
+        description="A change in a biological object or process that is associated with disease.")
+    occurrence = PermissibleValue(
+        text="occurrence",
+        description="The occurrence of a biological process or state, or a change in when or how often it occurs.")
+    disrupted = PermissibleValue(
+        text="disrupted",
+        description="""A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.""")
+    arrested = PermissibleValue(
+        text="arrested",
+        description="A biological process that has stopped before its completion.")
+    delayed = PermissibleValue(
+        text="delayed",
+        description="A biological process that starts or completes later than normal.")
+    premature = PermissibleValue(
+        text="premature",
+        description="A biological process that starts or completes earlier than normal.")
 
     _defn = EnumDefinition(
         name="BiologicalActionEnum",
@@ -2566,9 +2628,62 @@ class BiologicalActionEnum(EnumDefinitionImpl):
     @classmethod
     def _addvals(cls):
         setattr(cls, "functional change",
-            PermissibleValue(text="functional change"))
+            PermissibleValue(
+                text="functional change",
+                description="""A change in the function of a biological object or process, such as insufficient function, loss of function, or damage."""))
         setattr(cls, "morphological change",
-            PermissibleValue(text="morphological change"))
+            PermissibleValue(
+                text="morphological change",
+                description="""A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation."""))
+        setattr(cls, "no change",
+            PermissibleValue(
+                text="no change",
+                description="""The biological object or process was measured and did not change. Used for an Observation, not for a component of an Event."""))
+
+class EventComponentBiologicalActionEnum(EnumDefinitionImpl):
+
+    increased = PermissibleValue(
+        text="increased",
+        description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""")
+    decreased = PermissibleValue(
+        text="decreased",
+        description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""")
+    abnormal = PermissibleValue(
+        text="abnormal",
+        description="""A deviation from normal in a biological object or process, where the kind of deviation is not further specified.""")
+    pathological = PermissibleValue(
+        text="pathological",
+        description="A change in a biological object or process that is associated with disease.")
+    occurrence = PermissibleValue(
+        text="occurrence",
+        description="The occurrence of a biological process or state, or a change in when or how often it occurs.")
+    disrupted = PermissibleValue(
+        text="disrupted",
+        description="""A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.""")
+    arrested = PermissibleValue(
+        text="arrested",
+        description="A biological process that has stopped before its completion.")
+    delayed = PermissibleValue(
+        text="delayed",
+        description="A biological process that starts or completes later than normal.")
+    premature = PermissibleValue(
+        text="premature",
+        description="A biological process that starts or completes earlier than normal.")
+
+    _defn = EnumDefinition(
+        name="EventComponentBiologicalActionEnum",
+    )
+
+    @classmethod
+    def _addvals(cls):
+        setattr(cls, "functional change",
+            PermissibleValue(
+                text="functional change",
+                description="""A change in the function of a biological object or process, such as insufficient function, loss of function, or damage."""))
+        setattr(cls, "morphological change",
+            PermissibleValue(
+                text="morphological change",
+                description="""A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation."""))
 
 class BiologicalOrganizationEnum(EnumDefinitionImpl):
 
@@ -3409,6 +3524,18 @@ slots.biologicalAction__source = Slot(uri=DEFAULT_.source, name="biologicalActio
 slots.biologicalAction__source_id = Slot(uri=DEFAULT_.source_id, name="biologicalAction__source_id", curie=DEFAULT_.curie('source_id'),
                    model_uri=DEFAULT_.biologicalAction__source_id, domain=None, range=Optional[str])
 
+slots.eventComponentBiologicalAction__id = Slot(uri=DEFAULT_.id, name="eventComponentBiologicalAction__id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.eventComponentBiologicalAction__id, domain=None, range=Optional[int])
+
+slots.eventComponentBiologicalAction__term = Slot(uri=DEFAULT_.term, name="eventComponentBiologicalAction__term", curie=DEFAULT_.curie('term'),
+                   model_uri=DEFAULT_.eventComponentBiologicalAction__term, domain=None, range=Optional[Union[str, "EventComponentBiologicalActionEnum"]])
+
+slots.eventComponentBiologicalAction__source = Slot(uri=DEFAULT_.source, name="eventComponentBiologicalAction__source", curie=DEFAULT_.curie('source'),
+                   model_uri=DEFAULT_.eventComponentBiologicalAction__source, domain=None, range=Optional[str])
+
+slots.eventComponentBiologicalAction__source_id = Slot(uri=DEFAULT_.source_id, name="eventComponentBiologicalAction__source_id", curie=DEFAULT_.curie('source_id'),
+                   model_uri=DEFAULT_.eventComponentBiologicalAction__source_id, domain=None, range=Optional[str])
+
 slots.biologicalObject__id = Slot(uri=DEFAULT_.id, name="biologicalObject__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.biologicalObject__id, domain=None, range=Optional[int])
 
@@ -3836,7 +3963,7 @@ slots.eventComponent__id = Slot(uri=DEFAULT_.id, name="eventComponent__id", curi
                    model_uri=DEFAULT_.eventComponent__id, domain=None, range=URIRef)
 
 slots.eventComponent__biological_action_id = Slot(uri=DEFAULT_.biological_action_id, name="eventComponent__biological_action_id", curie=DEFAULT_.curie('biological_action_id'),
-                   model_uri=DEFAULT_.eventComponent__biological_action_id, domain=None, range=Optional[Union[dict, BiologicalAction]])
+                   model_uri=DEFAULT_.eventComponent__biological_action_id, domain=None, range=Optional[Union[dict, EventComponentBiologicalAction]])
 
 slots.eventComponent__biological_object_id = Slot(uri=DEFAULT_.biological_object_id, name="eventComponent__biological_object_id", curie=DEFAULT_.curie('biological_object_id'),
                    model_uri=DEFAULT_.eventComponent__biological_object_id, domain=None, range=Optional[Union[dict, BiologicalObject]])

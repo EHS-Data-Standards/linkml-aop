@@ -46,19 +46,124 @@ CLASS_TO_ENUM = {
     "OecdStatuses":            ("name",       "OecdStatusEnum"),
 }
 
-biological_action_enum_list = [
-    "increased",
-    "decreased",
-    "functional change",
-    "abnormal",
-    "pathological",
-    "occurrence",
-    "disrupted",
-    "morphological change",
-    "arrested",
-    "delayed",
-    "premature",
-]
+# The AOP-Wiki list of biological actions: kinds of change. Used as it stands for the
+# components of an Event, which is a change by definition. Each action groups one or
+# more PATO terms, from the table "List of action terms derived from PATO" in
+# doi:10.1089/aivt.2017.0017. The source gives the PATO terms but no definitions of the
+# actions; the descriptions were written for EMOD from those terms. A PATO term with the
+# same label as the action is an exact mapping, the others are related mappings.
+# Rationale: definition_rationale.md.
+event_component_biological_action_enum_list = {
+    "increased": {
+        "description": (
+            "An increase in a quality of a biological object or process, such as its "
+            "amount, concentration, duration, or activity."
+        ),
+        "related_mappings": [
+            "PATO:0002304",  # increased process quality
+            "PATO:0002305",  # increased object quality
+            "PATO:0000470",  # increased amount
+            "PATO:0001162",  # increased concentration
+            "PATO:0000498",  # increased duration
+            "PATO:0000760",  # increased behavioral activity
+        ],
+    },
+    "decreased": {
+        "description": (
+            "A decrease in a quality of a biological object or process, such as its "
+            "amount, concentration, rate, speed, or thickness."
+        ),
+        "related_mappings": [
+            "PATO:0002302",  # decreased process quality
+            "PATO:0002301",  # decreased quality
+            "PATO:0002303",  # decreased object quality
+            "PATO:0001163",  # decreased concentration
+            "PATO:0001696",  # decreased fecundity
+            "PATO:0001997",  # decreased amount
+            "PATO:0000911",  # decreased rate
+            "PATO:0000592",  # decreased thickness
+            "PATO:0000304",  # decreased speed
+        ],
+    },
+    "functional change": {
+        "description": (
+            "A change in the function of a biological object or process, such as "
+            "insufficient function, loss of function, or damage."
+        ),
+        "related_mappings": [
+            "PATO:0001628",  # insufficient
+            "PATO:0001511",  # non-functional
+            "PATO:0001020",  # damage
+        ],
+    },
+    "abnormal": {
+        "description": (
+            "A deviation from normal in a biological object or process, where the kind of "
+            "deviation is not further specified."
+        ),
+        "exact_mappings": ["PATO:0000460"],    # abnormal
+        "related_mappings": ["PATO:0000069"],  # deviation(from_normal)
+    },
+    "pathological": {
+        "description": (
+            "A change in a biological object or process that is associated with disease."
+        ),
+        "exact_mappings": ["PATO:0001869"],  # pathological
+    },
+    "occurrence": {
+        "description": (
+            "The occurrence of a biological process or state, or a change in when or how "
+            "often it occurs."
+        ),
+        "exact_mappings": ["PATO:0000057"],    # occurrence
+        "related_mappings": ["PATO:0002323"],  # temporal distribution quality
+    },
+    "disrupted": {
+        "description": (
+            "A disruption of a biological object or process, so that it is no longer "
+            "organised or does not proceed as normal."
+        ),
+        "exact_mappings": ["PATO:0001507"],  # disrupted
+    },
+    "morphological change": {
+        "description": (
+            "A change in the form or structure of a biological object, such as a "
+            "deformation, a malformation, or an accumulation."
+        ),
+        "related_mappings": [
+            "PATO:0001617",  # deformed
+            "PATO:0002269",  # accumulation
+            "PATO:0000646",  # malformed
+        ],
+    },
+    "arrested": {
+        "description": "A biological process that has stopped before its completion.",
+        "exact_mappings": ["PATO:0000297"],  # arrested
+    },
+    "delayed": {
+        "description": "A biological process that starts or completes later than normal.",
+        "exact_mappings": ["PATO:0000502"],  # delayed
+    },
+    "premature": {
+        "description": "A biological process that starts or completes earlier than normal.",
+        "related_mappings": ["PATO:0001028"],  # acceleration
+    },
+}
+
+# The same values with "no change", an EMOD addition for an Observation that the measured
+# object or process did not change. It is not derived from PATO. The kinds of change are
+# taken from the list above, so they are defined once here; the schema lists them under
+# both enums, because gen-python does not apply a LinkML enum's `inherits`.
+# Rationale: definition_rationale.md.
+biological_action_enum_list = {
+    **event_component_biological_action_enum_list,
+    "no change": {
+        "description": (
+            "The biological object or process was measured and did not change. Used for "
+            "an Observation, not for a component of an Event."
+        ),
+    },
+}
 
 # Levels of biological organization. The AOP Developers' Handbook does not define these;
 # the definitions were written for EMOD. Rationale and sources: definition_rationale.md.
@@ -399,6 +504,11 @@ CLASS_DESCRIPTIONS = {
         " represented by a key event. Stressors may include chemical, physical, or biological agents"
         " capable of eliciting measurable changes in the biological system relevant to the AOP."
     ),
+    "event_component_biological_actions": (
+        "A biological action as used in a component of an Event: a kind of change in a "
+        "biological object or process. It has the attributes of a BiologicalAction, but its "
+        "term excludes the value no change, because an Event is a change by definition."
+    ),
     "citations": (),
     # Keyed by the database table name; CLASS_RENAMES outputs it as EmpiricalEvidence.
     "evidences": (
@@ -646,6 +756,16 @@ aop_relationship_definitions = {
     ),
 }
 
+observation_definitions = {
+    "biological_action_id": (
+        "The effect observed in the experiment: the direction or kind of change measured in "
+        "the biological object or process, such as increased or decreased. The value no "
+        "change records that the object or process was measured and did not change, which is "
+        "evidence too: an upstream Key Event that changed while the downstream Key Event did "
+        "not is what makes a line of EmpiricalEvidence discordant."
+    ),
+}
+
 # Concordance fields are EMOD additions. The patterns are defined from the AOP Developers'
 # Handbook, section "Empirical Evidence". Rationale: definition_rationale.md.
 evidence_definitions = {
@@ -757,6 +877,7 @@ ATTRIBUTE_SUBSETS: dict[str, dict[str, str]] = {
 ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
     "events": event_definitions,
     "evidences": evidence_definitions,
+    "observations": observation_definitions,
     "aop_relationships": aop_relationship_definitions,
     "relationships": relationship_definitions,
     "test_guidelines": test_guideline_definitions,
@@ -764,9 +885,12 @@ ATTRIBUTE_DESCRIPTIONS: dict[str, dict[str, str]] = {
 
 # Enum definitions used to generate the enums: section of the output YAML.
 # Keys are snake_case enum names (converted to PascalCase in output).
-# Values are either a list (no descriptions) or a dict {value: description}.
+# Values are either a list (no descriptions) or a dict {value: description}. In the dict
+# form a description may instead be a dict with "description" and any of
+# "exact_mappings" and "related_mappings" (lists of CURIEs).
 ENUM_DEFINITIONS: dict[str, list | dict] = {
     "biological_action_enum":        biological_action_enum_list,
+    "event_component_biological_action_enum": event_component_biological_action_enum_list,
     "biological_organization_enum":  biological_organization_enum_list,
     "biological_object_source_enum": biological_object_source_enum_list,
     "biological_process_source_enum":biological_process_source_enum_list,

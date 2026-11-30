@@ -18,6 +18,7 @@ prefixes:
   schema: http://schema.org/
   dcterms: http://purl.org/dc/terms/
   prov: http://www.w3.org/ns/prov#
+  PATO: http://purl.obolibrary.org/obo/PATO_
 default_range: string
 
 imports:
@@ -392,6 +393,8 @@ classes:
         identifier: true
         range: integer
       biological_action_id:
+        description: >-
+          The effect observed in the experiment: the direction or kind of change measured in the biological object or process, such as increased or decreased. The value no change records that the object or process was measured and did not change, which is evidence too: an upstream Key Event that changed while the downstream Key Event did not is what makes a line of EmpiricalEvidence discordant.
         range: BiologicalAction
         inlined: true
       biological_process_id:
@@ -513,6 +516,19 @@ classes:
         range: integer
       term:
         range: BiologicalActionEnum
+      source:
+      source_id:
+  EventComponentBiologicalAction:
+    description: >-
+      A biological action as used in a component of an Event: a kind of change in a biological object or process. It has the attributes of a BiologicalAction, but its term excludes the value no change, because an Event is a change by definition.
+    slots:
+      - created_at
+      - updated_at
+    attributes:
+      id:
+        range: integer
+      term:
+        range: EventComponentBiologicalActionEnum
       source:
       source_id:
   BiologicalObject:
@@ -988,7 +1004,7 @@ classes:
         identifier: true
         range: integer
       biological_action_id:
-        range: BiologicalAction
+        range: EventComponentBiologicalAction
         inlined: true
       biological_object_id:
         range: BiologicalObject
@@ -1050,16 +1066,162 @@ enums:
   BiologicalActionEnum:
     permissible_values:
       increased:
+        description: >-
+          An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.
+        related_mappings:
+          - PATO:0002304
+          - PATO:0002305
+          - PATO:0000470
+          - PATO:0001162
+          - PATO:0000498
+          - PATO:0000760
       decreased:
+        description: >-
+          A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.
+        related_mappings:
+          - PATO:0002302
+          - PATO:0002301
+          - PATO:0002303
+          - PATO:0001163
+          - PATO:0001696
+          - PATO:0001997
+          - PATO:0000911
+          - PATO:0000592
+          - PATO:0000304
       functional change:
+        description: >-
+          A change in the function of a biological object or process, such as insufficient function, loss of function, or damage.
+        related_mappings:
+          - PATO:0001628
+          - PATO:0001511
+          - PATO:0001020
       abnormal:
+        description: >-
+          A deviation from normal in a biological object or process, where the kind of deviation is not further specified.
+        exact_mappings:
+          - PATO:0000460
+        related_mappings:
+          - PATO:0000069
       pathological:
+        description: >-
+          A change in a biological object or process that is associated with disease.
+        exact_mappings:
+          - PATO:0001869
       occurrence:
+        description: >-
+          The occurrence of a biological process or state, or a change in when or how often it occurs.
+        exact_mappings:
+          - PATO:0000057
+        related_mappings:
+          - PATO:0002323
       disrupted:
+        description: >-
+          A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.
+        exact_mappings:
+          - PATO:0001507
       morphological change:
+        description: >-
+          A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation.
+        related_mappings:
+          - PATO:0001617
+          - PATO:0002269
+          - PATO:0000646
       arrested:
+        description: >-
+          A biological process that has stopped before its completion.
+        exact_mappings:
+          - PATO:0000297
       delayed:
+        description: >-
+          A biological process that starts or completes later than normal.
+        exact_mappings:
+          - PATO:0000502
       premature:
+        description: >-
+          A biological process that starts or completes earlier than normal.
+        related_mappings:
+          - PATO:0001028
+      no change:
+        description: >-
+          The biological object or process was measured and did not change. Used for an Observation, not for a component of an Event.
+  EventComponentBiologicalActionEnum:
+    permissible_values:
+      increased:
+        description: >-
+          An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.
+        related_mappings:
+          - PATO:0002304
+          - PATO:0002305
+          - PATO:0000470
+          - PATO:0001162
+          - PATO:0000498
+          - PATO:0000760
+      decreased:
+        description: >-
+          A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.
+        related_mappings:
+          - PATO:0002302
+          - PATO:0002301
+          - PATO:0002303
+          - PATO:0001163
+          - PATO:0001696
+          - PATO:0001997
+          - PATO:0000911
+          - PATO:0000592
+          - PATO:0000304
+      functional change:
+        description: >-
+          A change in the function of a biological object or process, such as insufficient function, loss of function, or damage.
+        related_mappings:
+          - PATO:0001628
+          - PATO:0001511
+          - PATO:0001020
+      abnormal:
+        description: >-
+          A deviation from normal in a biological object or process, where the kind of deviation is not further specified.
+        exact_mappings:
+          - PATO:0000460
+        related_mappings:
+          - PATO:0000069
+      pathological:
+        description: >-
+          A change in a biological object or process that is associated with disease.
+        exact_mappings:
+          - PATO:0001869
+      occurrence:
+        description: >-
+          The occurrence of a biological process or state, or a change in when or how often it occurs.
+        exact_mappings:
+          - PATO:0000057
+        related_mappings:
+          - PATO:0002323
+      disrupted:
+        description: >-
+          A disruption of a biological object or process, so that it is no longer organised or does not proceed as normal.
+        exact_mappings:
+          - PATO:0001507
+      morphological change:
+        description: >-
+          A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation.
+        related_mappings:
+          - PATO:0001617
+          - PATO:0002269
+          - PATO:0000646
+      arrested:
+        description: >-
+          A biological process that has stopped before its completion.
+        exact_mappings:
+          - PATO:0000297
+      delayed:
+        description: >-
+          A biological process that starts or completes later than normal.
+        exact_mappings:
+          - PATO:0000502
+      premature:
+        description: >-
+          A biological process that starts or completes earlier than normal.
+        related_mappings:
+          - PATO:0001028
   BiologicalOrganizationEnum:
     permissible_values:
       Molecular:

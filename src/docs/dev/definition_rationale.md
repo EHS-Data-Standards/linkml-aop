@@ -421,6 +421,55 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
 **Source:** AOP Developers' Handbook, "Evidence Supporting this KER", subsection
 "Empirical Evidence".
 
+## BiologicalActionEnum and EventComponentBiologicalActionEnum
+
+- *Source of the terms.* The AOP-Wiki's action terms are derived from PATO, the
+  Phenotype and Trait Ontology. The table "List of action terms derived from PATO" in
+  [doi:10.1089/aivt.2017.0017](https://doi.org/10.1089/aivt.2017.0017) gives, for each
+  action, the PATO terms it stands for: one for some (e.g. `delayed`), several for
+  others (`decreased` groups nine, from "decreased amount" to "decreased speed").
+- *Descriptions.* Neither that source nor the AOP Developers' Handbook defines the
+  actions. The descriptions were written for EMOD from the labels of the PATO terms each
+  action groups. They are not PATO's own definitions.
+- *Mappings.* Each value carries its PATO terms. A PATO term with the same label as the
+  action is an `exact_mappings` entry (`abnormal`, `pathological`, `occurrence`,
+  `disrupted`, `arrested`, `delayed`). The others are `related_mappings`: the source says
+  the actions are "derived from" these terms without stating the relation, so the weaker
+  predicate was chosen. `premature` has no PATO term of its own; its one term is
+  "acceleration".
+- *No `meaning`.* A permissible value can have one `meaning`, and most actions group
+  several PATO terms, so mappings are used throughout.
+
+**Source:** [doi:10.1089/aivt.2017.0017](https://doi.org/10.1089/aivt.2017.0017), table
+"List of action terms derived from PATO".
+
+## Observation.biological_action_id and "no change"
+
+- *The effect observed.* On an `Observation`, the biological action is the effect
+  observed in the experiment, and the description says so.
+- *Why "no change" was added.* The AOP-Wiki's list of biological actions describes
+  changes only (increased, decreased, and so on), because it was made for Key Events,
+  which are changes by definition. An `Observation` can also be a null result. The
+  handbook's Table 3 has an effect Y/N column for each Key Event, and a study in which
+  the upstream Key Event changed and the downstream one did not is the evidence that
+  makes a line of `EmpiricalEvidence` discordant. Without a "no change" value that
+  `Observation` could not be recorded.
+- *Not allowed on an Event component.* A Key Event is a change, so "no change" cannot be
+  the action of an `EventComponent`. `EventComponent.biological_action_id` therefore
+  takes `EventComponentBiologicalAction`, a class with the attributes of
+  `BiologicalAction` whose `term` is limited to `EventComponentBiologicalActionEnum`: the
+  AOP-Wiki list without "no change". The class has no table in the EMOD database; it is
+  added through `ADDED_CLASS_VARIANTS`.
+- *Two classes and two enums, defined once.* The natural LinkML forms would be an `is_a`
+  subclass and an enum with `inherits`. Both were tried on 2026-11-29 and both fail in
+  the generated Python datamodel, although JSON Schema validation accepts them: the
+  subclass rejects every action, and the inheriting enum rejects the inherited values.
+  The schema therefore writes the class and the enum out in full twice. The source does
+  not: the curation helpers define the attributes and the list of changes once and
+  derive the second class and enum from them.
+- *Assay.* `Assay.biological_action_id` keeps the full `BiologicalAction`, so "no change"
+  is selectable there. This was left as it is.
+
 ## ResponseRelationshipTypeEnum and the two subsets
 
 - *A typed form.* The handbook asks that "the general form of the relationship (e.g.,

@@ -31,6 +31,8 @@ What this script does:
      attributes the EMOD database has no column for.
      ATTRIBUTE_SUBSETS tags attributes with in_subset:, and SUBSET_DEFINITIONS is
      written as the subsets: section before classes:.
+     ADDED_CLASS_VARIANTS are written after the class they copy: a class with the same
+     attributes, of which the named ones take a narrower range, for one use of the class.
   5. CLASS_RENAMES substitutions are applied to class headers and range: values
      throughout the output. All rename definitions live in CLASS_RENAMES as the
      single source of truth.
@@ -429,7 +431,14 @@ def build_enums_yaml(enum_definitions: dict) -> str:
         if isinstance(values, dict):
             for k, v in values.items():
                 lines.append(f"      {k}:\n")
-                lines.extend(description_lines(v, indent=8))
+                if isinstance(v, str):
+                    lines.extend(description_lines(v, indent=8))
+                    continue
+                lines.extend(description_lines(v["description"], indent=8))
+                for mapping_slot in ("exact_mappings", "related_mappings"):
+                    if v.get(mapping_slot):
+                        lines.append(f"        {mapping_slot}:\n")
+                        lines.extend(f"          - {curie}\n" for curie in v[mapping_slot])
         else:
             for v in values:
                 lines.append(f"      {v}:\n")
@@ -561,6 +570,19 @@ def build_classes_yaml(
         if sql_name in extra_attrs:
             converted.extend(apply_class_renames(extra_attrs[sql_name], CLASS_RENAMES))
         lines.append("".join(converted))
+        for variant, (source, narrowed) in ADDED_CLASS_VARIANTS.items():
+            if source == sql_name:
+                # The same columns under the variant's name, with the narrowed ranges.
+                variant_lines = convert_class_block(
+                    [f"  {variant}:\n", *raw_lines[1:]],
+                    {**CURATED_RANGES.get(sql_name, {}), **narrowed},
+                    DROPPED_ATTRS.get(sql_name, []) + DROPPED_ATTRS_ALL_CLASSES,
+                    ATTRIBUTE_DESCRIPTIONS.get(sql_name), CLASS_DESCRIPTIONS.get(variant),
+                    optional_id=sql_name in OPTIONAL_ID_TABLES,
+                    by_id_attrs=REFERENCED_BY_ID.get(sql_name),
+                    subsets=ATTRIBUTE_SUBSETS.get(sql_name),
+                )
+                lines.append("".join(apply_class_renames(variant_lines, CLASS_RENAMES)))
     return "".join(lines)
 
 

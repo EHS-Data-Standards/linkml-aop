@@ -9,6 +9,7 @@ __all__ = [
     "BIDIRECTIONAL_INVERSE",
     "ADDED_INVERSE_LINKS",
     "ADDED_ATTRIBUTES",
+    "ADDED_CLASS_VARIANTS",
     "JOIN_TABLES_TO_BIDIRECTIONAL_RELS",
     "JOIN_TABLES_TO_UNIDIRECTIONAL_RELS",
     "CURATED_RANGES",
@@ -41,6 +42,7 @@ prefixes:
   schema: http://schema.org/
   dcterms: http://purl.org/dc/terms/
   prov: http://www.w3.org/ns/prov#
+  PATO: http://purl.obolibrary.org/obo/PATO_
 default_range: string
 
 imports:
@@ -160,6 +162,22 @@ ADDED_ATTRIBUTES: dict[str, dict[str, str]] = {
     "relationships": {
         "response_relationship_type": "response_relationship_type_enum",
     },
+}
+
+# Classes that the EMOD database has no table for, added so that one use of a class can
+# accept a narrower set of values than the class does in general. Each is written
+# directly after the class it copies, with the same attributes, of which the named ones
+# take a narrower range. It is a copy and not an is_a subclass: gen-python's subclass
+# first converts the value to the narrower enum and then hands it to the parent, which
+# fails to convert it again. Its description comes from CLASS_DESCRIPTIONS under the
+# variant's name.
+# Format: variant name (plural, like a table name) -> (sql-based name of the class it
+# copies, {attr_name: narrowed range}).
+ADDED_CLASS_VARIANTS: dict[str, tuple[str, dict[str, str]]] = {
+    "event_component_biological_actions": (
+        "biological_actions",
+        {"term": "event_component_biological_action_enum"},
+    ),
 }
 
 # Join tables that stay as top-level classes; both class_a and class_b get a
@@ -360,7 +378,7 @@ CURATED_RANGES: dict[str, dict[str, str]] = {
         "user_id": "users",
     },
     "sub_events": {
-        "biological_action_id": "biological_actions",
+        "biological_action_id": "event_component_biological_actions",  # see ADDED_CLASS_VARIANTS
         "biological_object_id": "biological_objects",
         "biological_process_id": "biological_processes",
     },
