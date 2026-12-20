@@ -7,6 +7,12 @@ measurement_method: Complex I activity is measured spectrophotometrically as the
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
 description: A decrease in the NADH:ubiquinone oxidoreductase activity of complex
   I of the mitochondrial electron transport chain, measured in mitochondria.
+cell_term:
+  id: CL:0000255
+  label: eukaryotic cell
+subcellular_term:
+  id: GO:0005739
+  label: mitochondrion
 validation:
   level_reached: EMOD
   checked_on: '2026-12-20'

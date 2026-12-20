@@ -32,11 +32,28 @@ that they can point to any stored Event, validated or not.
 The either-or requirement is a LinkML rule on `MinEvent`: if `measurement_method` is
 absent, `assays` is required.
 
+## Where an Event takes place
+
+An Event can name an organ, a cell type and a location inside the cell. Each is an
+ontology term given as an identifier and a label, with no database id:
+
+| Field | Ontology | Example |
+| --- | --- | --- |
+| `organ_term` | UBERON | `id: UBERON:0002107`, `label: liver` |
+| `cell_term` | Cell Ontology (CL) | `id: CL:0000255`, `label: eukaryotic cell` |
+| `subcellular_term` | Gene Ontology, cellular component | `id: GO:0005739`, `label: mitochondrion` |
+
+The identifier is required and must carry the prefix of the field's ontology. The schema
+also binds each field to its branch of the ontology (as the DisMech schema does), but
+`linkml-validate` checks only the prefix; whether the identifier exists in that branch,
+and whether the label matches it, needs an ontology-aware validator.
+
+None of the three is required at either level yet.
+
 The EMOD level is being built up in stages. Not yet part of it:
 
 - Tying an Event's location (organ, cell or subcellular term) to its level of
-  biological organization. This needs a subcellular term first
-  ([issue #19](https://github.com/EHS-Data-Standards/linkml-aop/issues/19)).
+  biological organization.
 - Event components.
 
 ## Checking a record
