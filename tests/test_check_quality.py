@@ -1,7 +1,7 @@
 """The quality score of an Event, from the criteria annotated in the schema."""
 from pathlib import Path
 
-from linkml_aop.checks.quality import main, quality_criteria, score_event, score_events
+from linkml_aop.checks.quality import main, quality_criteria, quality_penalties, score_event, score_events
 from linkml_aop.checks.records import load_records
 
 MINIMAL = {
@@ -16,6 +16,7 @@ FULL = {
     "assays": [1],
     "cell_term": {"id": "CL:0000182", "label": "hepatocyte"},
     "lobo_screening": {"outcome": "LEVEL_FITS"},
+    "summary_oecd_statuses": {"in_oecd_aop_program": True, "any_oecd_endorsed": True},
 }
 
 
@@ -31,6 +32,7 @@ def test_criteria_are_read_from_the_schema():
         "measurement_method": 2,
         "description": 1,
         "location": 1,
+        "summary_oecd_statuses": 3,
         "lobo_screening": 1,
         "assays": 1,
     }
@@ -40,14 +42,14 @@ def test_criteria_are_read_from_the_schema():
 
 def test_full_event_scores_100():
     result = score_event(FULL)
-    assert (result["score"], result["earned"], result["available"]) == (100.0, 8, 8)
+    assert (result["score"], result["earned"], result["available"]) == (100.0, 11, 11)
     assert result["event_id"] == 1
 
 
 def test_minimal_event_earns_only_the_minimal_criteria():
     result = score_event(MINIMAL)
     assert met(result) == ["title", "level_of_biological_organization", "measurement_method"]
-    assert (result["earned"], result["score"]) == (4, 50.0)
+    assert (result["earned"], result["score"]) == (4, 36.4)
 
 
 def test_empty_record_scores_zero():
@@ -73,6 +75,40 @@ def test_lobo_screening_counts_only_when_the_level_fits():
     assert "lobo_screening" in met(score_event({**MINIMAL, "lobo_screening": {"outcome": "LEVEL_FITS"}}))
 
 
+def test_oecd_standing_earns_2_in_the_programme_and_3_when_endorsed():
+    def oecd(summary):
+        result = score_event({**MINIMAL, "summary_oecd_statuses": summary})
+        return next(c for c in result["criteria"] if c["criterion"] == "summary_oecd_statuses")["earned"]
+
+    assert oecd({"in_oecd_aop_program": False, "any_oecd_endorsed": False}) == 0
+    assert oecd({"in_oecd_aop_program": True, "any_oecd_endorsed": False}) == 2
+    assert oecd({"in_oecd_aop_program": True, "any_oecd_endorsed": True}) == 3
+
+
+def test_only_open_for_adoption_takes_4_points_off():
+    assert quality_penalties() == (
+        {"penalty": "only_open_for_adoption", "field": "summary_licenses", "points": 4},
+    )
+    result = score_event({**FULL, "summary_licenses": {"only_open_for_adoption": True}})
+    assert (result["earned"], result["available"], result["score"]) == (7, 11, 63.6)
+    assert [p["applied"] for p in result["penalties"]] == [True]
+    other = score_event({**FULL, "summary_licenses": {"only_open_for_adoption": False, "any_open_for_adoption": True}})
+    assert other["score"] == 100.0
+
+
+def test_the_score_does_not_go_below_zero():
+    result = score_event({"id": 9, "title": "t", "summary_licenses": {"only_open_for_adoption": True}})
+    assert (result["earned"], result["score"]) == (-3, 0.0)
+
+
+def test_command_names_an_applied_penalty(tmp_path, capsys):
+    (tmp_path / "KE-9.yaml").write_text(
+        "id: 9\ntitle: t\nsummary_licenses:\n  only_open_for_adoption: true\n"
+    )
+    assert main([str(tmp_path)]) == 0
+    assert "penalty: only_open_for_adoption -4)" in capsys.readouterr().out
+
+
 def test_an_event_at_the_emod_level_scores_above_one_at_the_minimal_level():
     emod = score_event({**MINIMAL, "description": "d", "assays": [1]})
     assert emod["score"] > score_event(MINIMAL)["score"]
@@ -96,6 +132,9 @@ def test_command_prints_each_score(tmp_path, capsys):
     )
     assert main([str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "Event 1: 50.0 (4 of 8 points; not met: description, location, lobo_screening, assays)" in out
-    assert "1 Event(s) scored, mean 50.0." in out
+    assert (
+        "Event 1: 36.4 (4 of 11 points; not met: description, location, "
+        "summary_oecd_statuses, lobo_screening, assays)"
+    ) in out
+    assert "1 Event(s) scored, mean 36.4." in out
     assert main([]) == 2

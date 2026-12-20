@@ -7,5 +7,27 @@
     "id": "UBERON:0002107",
     "label": "liver"
   },
+  "aop_count": 2,
+  "aop_ids": [
+    34,
+    58
+  ],
+  "summary_oecd_statuses": {
+    "statuses": [
+      "WPHA/WNT Endorsed"
+    ],
+    "in_oecd_aop_program": true,
+    "any_oecd_endorsed": true
+  },
+  "summary_licenses": {
+    "licenses": [
+      "BY-SA",
+      "Open for adoption"
+    ],
+    "only_open_for_adoption": false,
+    "any_open_for_adoption": true,
+    "only_all_rights_reserved": false,
+    "any_all_rights_reserved": false
+  },
   "@type": "MinEvent"
 }

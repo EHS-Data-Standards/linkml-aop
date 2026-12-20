@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T20:09:16
+# Generation date: 2026-12-20T20:58:10
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -425,6 +425,10 @@ class MinEvent(YAMLRoot):
     aop_open_for_adoption_count: Optional[int] = None
     aop_oecd_program_count: Optional[int] = None
     aop_oecd_endorsed_count: Optional[int] = None
+    aop_count: Optional[int] = None
+    aop_ids: Optional[Union[int, list[int]]] = empty_list()
+    summary_oecd_statuses: Optional[Union[dict, "EventOecdStatusSummary"]] = None
+    summary_licenses: Optional[Union[dict, "EventLicenseSummary"]] = None
     validation: Optional[Union[dict, "ValidationResult"]] = None
     quality_score: Optional[float] = None
     lobo_screening: Optional[Union[dict, "KeyEventLoBOScreening"]] = None
@@ -511,6 +515,19 @@ class MinEvent(YAMLRoot):
 
         if self.aop_oecd_endorsed_count is not None and not isinstance(self.aop_oecd_endorsed_count, int):
             self.aop_oecd_endorsed_count = int(self.aop_oecd_endorsed_count)
+
+        if self.aop_count is not None and not isinstance(self.aop_count, int):
+            self.aop_count = int(self.aop_count)
+
+        if not isinstance(self.aop_ids, list):
+            self.aop_ids = [self.aop_ids] if self.aop_ids is not None else []
+        self.aop_ids = [v if isinstance(v, int) else int(v) for v in self.aop_ids]
+
+        if self.summary_oecd_statuses is not None and not isinstance(self.summary_oecd_statuses, EventOecdStatusSummary):
+            self.summary_oecd_statuses = EventOecdStatusSummary(**as_dict(self.summary_oecd_statuses))
+
+        if self.summary_licenses is not None and not isinstance(self.summary_licenses, EventLicenseSummary):
+            self.summary_licenses = EventLicenseSummary(**as_dict(self.summary_licenses))
 
         if self.validation is not None and not isinstance(self.validation, ValidationResult):
             self.validation = ValidationResult(**as_dict(self.validation))
@@ -748,6 +765,76 @@ class ValidationResult(YAMLRoot):
 
         if self.schema_version is not None and not isinstance(self.schema_version, str):
             self.schema_version = str(self.schema_version)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class EventOecdStatusSummary(YAMLRoot):
+    """
+    The OECD standing of the AOPs a Key Event is part of, summarised on the Event. An Event has no OECD status of its
+    own; it takes its standing from its AOPs.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EventOecdStatusSummary")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "EventOecdStatusSummary"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EventOecdStatusSummary")
+
+    statuses: Optional[Union[str, list[str]]] = empty_list()
+    in_oecd_aop_program: Optional[Union[bool, Bool]] = None
+    any_oecd_endorsed: Optional[Union[bool, Bool]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if not isinstance(self.statuses, list):
+            self.statuses = [self.statuses] if self.statuses is not None else []
+        self.statuses = [v if isinstance(v, str) else str(v) for v in self.statuses]
+
+        if self.in_oecd_aop_program is not None and not isinstance(self.in_oecd_aop_program, Bool):
+            self.in_oecd_aop_program = Bool(self.in_oecd_aop_program)
+
+        if self.any_oecd_endorsed is not None and not isinstance(self.any_oecd_endorsed, Bool):
+            self.any_oecd_endorsed = Bool(self.any_oecd_endorsed)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class EventLicenseSummary(YAMLRoot):
+    """
+    The licenses of the AOPs a Key Event is part of, summarised on the Event. An Event has no license of its own; it
+    takes them from its AOPs.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EventLicenseSummary")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "EventLicenseSummary"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/EventLicenseSummary")
+
+    licenses: Optional[Union[str, list[str]]] = empty_list()
+    only_open_for_adoption: Optional[Union[bool, Bool]] = None
+    any_open_for_adoption: Optional[Union[bool, Bool]] = None
+    only_all_rights_reserved: Optional[Union[bool, Bool]] = None
+    any_all_rights_reserved: Optional[Union[bool, Bool]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if not isinstance(self.licenses, list):
+            self.licenses = [self.licenses] if self.licenses is not None else []
+        self.licenses = [v if isinstance(v, str) else str(v) for v in self.licenses]
+
+        if self.only_open_for_adoption is not None and not isinstance(self.only_open_for_adoption, Bool):
+            self.only_open_for_adoption = Bool(self.only_open_for_adoption)
+
+        if self.any_open_for_adoption is not None and not isinstance(self.any_open_for_adoption, Bool):
+            self.any_open_for_adoption = Bool(self.any_open_for_adoption)
+
+        if self.only_all_rights_reserved is not None and not isinstance(self.only_all_rights_reserved, Bool):
+            self.only_all_rights_reserved = Bool(self.only_all_rights_reserved)
+
+        if self.any_all_rights_reserved is not None and not isinstance(self.any_all_rights_reserved, Bool):
+            self.any_all_rights_reserved = Bool(self.any_all_rights_reserved)
 
         super().__post_init__(**kwargs)
 
@@ -3461,6 +3548,18 @@ slots.minEvent__aop_oecd_program_count = Slot(uri=DEFAULT_.aop_oecd_program_coun
 slots.minEvent__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_count, name="minEvent__aop_oecd_endorsed_count", curie=DEFAULT_.curie('aop_oecd_endorsed_count'),
                    model_uri=DEFAULT_.minEvent__aop_oecd_endorsed_count, domain=None, range=Optional[int])
 
+slots.minEvent__aop_count = Slot(uri=DEFAULT_.aop_count, name="minEvent__aop_count", curie=DEFAULT_.curie('aop_count'),
+                   model_uri=DEFAULT_.minEvent__aop_count, domain=None, range=Optional[int])
+
+slots.minEvent__aop_ids = Slot(uri=DEFAULT_.aop_ids, name="minEvent__aop_ids", curie=DEFAULT_.curie('aop_ids'),
+                   model_uri=DEFAULT_.minEvent__aop_ids, domain=None, range=Optional[Union[int, list[int]]])
+
+slots.minEvent__summary_oecd_statuses = Slot(uri=DEFAULT_.summary_oecd_statuses, name="minEvent__summary_oecd_statuses", curie=DEFAULT_.curie('summary_oecd_statuses'),
+                   model_uri=DEFAULT_.minEvent__summary_oecd_statuses, domain=None, range=Optional[Union[dict, EventOecdStatusSummary]])
+
+slots.minEvent__summary_licenses = Slot(uri=DEFAULT_.summary_licenses, name="minEvent__summary_licenses", curie=DEFAULT_.curie('summary_licenses'),
+                   model_uri=DEFAULT_.minEvent__summary_licenses, domain=None, range=Optional[Union[dict, EventLicenseSummary]])
+
 slots.minEvent__validation = Slot(uri=DEFAULT_.validation, name="minEvent__validation", curie=DEFAULT_.curie('validation'),
                    model_uri=DEFAULT_.minEvent__validation, domain=None, range=Optional[Union[dict, ValidationResult]])
 
@@ -3517,6 +3616,30 @@ slots.validationResult__checked_on = Slot(uri=DEFAULT_.checked_on, name="validat
 
 slots.validationResult__schema_version = Slot(uri=DEFAULT_.schema_version, name="validationResult__schema_version", curie=DEFAULT_.curie('schema_version'),
                    model_uri=DEFAULT_.validationResult__schema_version, domain=None, range=Optional[str])
+
+slots.eventOecdStatusSummary__statuses = Slot(uri=DEFAULT_.statuses, name="eventOecdStatusSummary__statuses", curie=DEFAULT_.curie('statuses'),
+                   model_uri=DEFAULT_.eventOecdStatusSummary__statuses, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.eventOecdStatusSummary__in_oecd_aop_program = Slot(uri=DEFAULT_.in_oecd_aop_program, name="eventOecdStatusSummary__in_oecd_aop_program", curie=DEFAULT_.curie('in_oecd_aop_program'),
+                   model_uri=DEFAULT_.eventOecdStatusSummary__in_oecd_aop_program, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.eventOecdStatusSummary__any_oecd_endorsed = Slot(uri=DEFAULT_.any_oecd_endorsed, name="eventOecdStatusSummary__any_oecd_endorsed", curie=DEFAULT_.curie('any_oecd_endorsed'),
+                   model_uri=DEFAULT_.eventOecdStatusSummary__any_oecd_endorsed, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.eventLicenseSummary__licenses = Slot(uri=DEFAULT_.licenses, name="eventLicenseSummary__licenses", curie=DEFAULT_.curie('licenses'),
+                   model_uri=DEFAULT_.eventLicenseSummary__licenses, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.eventLicenseSummary__only_open_for_adoption = Slot(uri=DEFAULT_.only_open_for_adoption, name="eventLicenseSummary__only_open_for_adoption", curie=DEFAULT_.curie('only_open_for_adoption'),
+                   model_uri=DEFAULT_.eventLicenseSummary__only_open_for_adoption, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.eventLicenseSummary__any_open_for_adoption = Slot(uri=DEFAULT_.any_open_for_adoption, name="eventLicenseSummary__any_open_for_adoption", curie=DEFAULT_.curie('any_open_for_adoption'),
+                   model_uri=DEFAULT_.eventLicenseSummary__any_open_for_adoption, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.eventLicenseSummary__only_all_rights_reserved = Slot(uri=DEFAULT_.only_all_rights_reserved, name="eventLicenseSummary__only_all_rights_reserved", curie=DEFAULT_.curie('only_all_rights_reserved'),
+                   model_uri=DEFAULT_.eventLicenseSummary__only_all_rights_reserved, domain=None, range=Optional[Union[bool, Bool]])
+
+slots.eventLicenseSummary__any_all_rights_reserved = Slot(uri=DEFAULT_.any_all_rights_reserved, name="eventLicenseSummary__any_all_rights_reserved", curie=DEFAULT_.curie('any_all_rights_reserved'),
+                   model_uri=DEFAULT_.eventLicenseSummary__any_all_rights_reserved, domain=None, range=Optional[Union[bool, Bool]])
 
 slots.keyEventLoBOScreening__outcome = Slot(uri=DEFAULT_.outcome, name="keyEventLoBOScreening__outcome", curie=DEFAULT_.curie('outcome'),
                    model_uri=DEFAULT_.keyEventLoBOScreening__outcome, domain=None, range=Union[str, "KeyEventLoBOScreeningOutcomeEnum"])
