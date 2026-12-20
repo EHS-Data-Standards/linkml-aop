@@ -1,6 +1,12 @@
-# Where linkml-term-validator looks up the ontology terms that enum values name with
-# `meaning`. PATO is read from the Ontology Lookup Service because the validator's default
-# source (a prebuilt PATO database) lagged the PATO release on 2026-11-29 and did not
-# contain PATO:0102004. Used by `just refresh-term-cache`.
+# Where linkml-term-validator looks up ontology terms: the ones enum values name with
+# `meaning`, and the ones records name in fields bound to an ontology branch (an Event's
+# cell, organ and subcellular terms). Every ontology is read from the Ontology Lookup
+# Service. PATO was moved there because the validator's default source (a prebuilt PATO
+# database) lagged the PATO release on 2026-11-29 and did not contain PATO:0102004; CL,
+# UBERON and GO are read there so that a lookup does not download a whole ontology
+# database. Used by `just validate-terms` and `just refresh-term-cache`.
 ontology_adapters:
   PATO: "ols:pato"
+  CL: "ols:cl"
+  UBERON: "ols:uberon"
+  GO: "ols:go"
