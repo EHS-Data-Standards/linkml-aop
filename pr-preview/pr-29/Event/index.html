@@ -676,7 +676,7 @@
 <tr>
 <td><a href="../quality_score/">quality_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
-<td>How well this Event meets the quality criteria, as a percentage from 0 to 100</td>
+<td>How well this Event meets the quality criteria, as a percentage of at most 10...</td>
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
 <tr>
@@ -1376,11 +1376,12 @@ attributes:
     inlined: true
   quality_score:
     name: quality_score
-    description: How well this Event meets the quality criteria, as a percentage from
-      0 to 100. The criteria are the attributes of this class that carry a quality_points
-      annotation; the score is the points earned over the points available. It is
-      written by the quality scoring (just score-events) and not by hand. It is separate
-      from the validation marker and from the maturity status.
+    description: How well this Event meets the quality criteria, as a percentage of
+      at most 100. The criteria are the attributes of this class that carry a quality_points
+      annotation; the score is the points earned, less any penalty, over the points
+      available, so a penalty can take it below 0. It is written by the quality scoring
+      (just score-events) and not by hand. It is separate from the validation marker
+      and from the maturity status.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: quality_score
@@ -1388,7 +1389,6 @@ attributes:
     domain_of:
     - MinEvent
     range: float
-    minimum_value: 0
     maximum_value: 100
   lobo_screening:
     name: lobo_screening
