@@ -48,6 +48,9 @@ score, which is where they come from. Those four are everything the integration
 score counts apart from the number of AOPs, which has no upper limit and so
 cannot be part of a percentage. The other criteria are the quality score's own.
 
+[Quality score and event integration score, compared](score_comparison.md) works
+through three Events under both scores, side by side.
+
 ### Properties that come from an Event's AOPs
 
 An Event has no OECD status or license of its own; it takes them from the AOPs
