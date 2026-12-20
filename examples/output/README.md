@@ -9,20 +9,25 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
   parkinsonian motor deficits
 
 ```
-## KeRelationship-933
-### Input
-```yaml
-downstream_event_id: 887
-id: 933
-upstream_event_id: 888
-
-```
 ## Event-887
 ### Input
 ```yaml
+assays:
+- 1
+biological_organization_id:
+  term: Molecular
+definition: A decrease in the NADH:ubiquinone oxidoreductase activity of complex I
+  of the mitochondrial electron transport chain, measured in mitochondria.
 id: 887
+measured_or_detected: Complex I activity is measured spectrophotometrically as the
+  rotenone-sensitive oxidation of NADH in isolated mitochondria or submitochondrial
+  particles.
 short_name: Inhibition, complex I
 title: Inhibition, mitochondrial complex I
+validation:
+  checked_on: '2026-12-20'
+  level_reached: EMOD
+  schema_version: v0.2.0
 
 ```
 ## Aop-587
@@ -53,12 +58,54 @@ title: Inhibition of the mitochondrial complex III of nigro-striatal neurons lea
   to parkinsonian motor deficits
 
 ```
+## MinEvent-887
+### Input
+```yaml
+biological_organization_id:
+  term: Molecular
+id: 887
+measured_or_detected: Complex I activity is measured spectrophotometrically as the
+  rotenone-sensitive oxidation of NADH in isolated mitochondria or submitochondrial
+  particles.
+short_name: Inhibition, complex I
+title: Inhibition, mitochondrial complex I
+
+```
+## MinEvent-177
+### Input
+```yaml
+assays:
+- 1
+biological_organization_id:
+  term: Cellular
+id: 177
+title: Increase, Mitochondrial dysfunction
+
+```
+## KeRelationship-933
+### Input
+```yaml
+downstream_event_id: 887
+id: 933
+upstream_event_id: 888
+
+```
 ## Aop-003
 ### Input
 ```yaml
 id: three
 title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to
   parkinsonian motor deficits
+
+```
+## Event-887
+### Input
+```yaml
+biological_organization_id:
+  term: Molecular
+id: 887
+measured_or_detected: Complex I activity is measured spectrophotometrically.
+title: Inhibition, mitochondrial complex I
 
 ```
 ## Aop-587
@@ -68,5 +115,13 @@ events:
 - event_id: 1542
   type: MIE
 id: 587
+
+```
+## MinEvent-887
+### Input
+```yaml
+id: 887
+measured_or_detected: Complex I activity is measured spectrophotometrically.
+title: Inhibition, mitochondrial complex I
 
 ```

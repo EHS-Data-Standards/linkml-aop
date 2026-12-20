@@ -133,18 +133,23 @@ classes:
         range: AopToTaxon
         inlined: true
         inlined_as_list: true
-  Event:
+  MinEvent:
     description: >-
-      An Event is a measurable biological change at a defined level of biological organization, described in the abstract so that it can be measured and supported by evidence. An Event may be described in the AOP-Wiki before it is used anywhere, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those between them are intermediate Key Events. These positions are recorded per pathway and rest on the mechanistic evidence available to the authors of that pathway, so one Event may serve as a Molecular Initiating Event in one Adverse Outcome Pathway and as an intermediate Key Event in another.
-
-
-      Whether an Event's change can be measured experimentally depends on factors such as the level of biological organization and the species. Molecular and cellular changes can be tested and measured in model organisms in a laboratory context. Changes up to the population level can be observed in model organisms in a lab and in ecological indicator species. Changes at the individual or population level in humans are observed through epidemiological and clinical studies rather than tested.
-
-
-      An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in an open system: the exposure of a population to a pollutant in air or water is not an Event. Such real-world exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence separate from what is inferred.
+      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the stricter requirements for an Event to count as validated. See Event for what an Event is.
     slots:
       - created_at
       - updated_at
+    rules:
+      - description: >-
+          An Event must have a method of measurement: either free text in measured_or_detected, or at least one linked Assay. If the free text is absent, an Assay is required.
+        preconditions:
+          slot_conditions:
+            measured_or_detected:
+              value_presence: ABSENT
+        postconditions:
+          slot_conditions:
+            assays:
+              required: true
     attributes:
       id:
         identifier: true
@@ -152,6 +157,7 @@ classes:
       title:
         description: >-
           A descriptive phrase which defines a discrete biological change that can be measured.
+        required: true
       short_name:
         description: >-
           A reasonable abbreviation of the Key Event title, used in labelling throughout AOP-Wiki.
@@ -160,6 +166,7 @@ classes:
           The level of biological organization at which the Key Event occurs (e.g., molecular, cellular, tissue, organ, organism).
         range: LevelOfBiologicalOrganization
         inlined: true
+        required: true
       how_it_works:
         description: >-
           The mechanistic basis explaining how perturbation of this Key Event leads to downstream effects.
@@ -208,6 +215,11 @@ classes:
         range: integer
       aop_oecd_endorsed_count:
         range: integer
+      validation:
+        description: >-
+          The validation marker: the result of checking this record against the two levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.
+        range: ValidationResult
+        inlined: true
       event_components:
         multivalued: true
         range: EventComponent
@@ -245,6 +257,44 @@ classes:
         range: EventToTaxon
         inlined: true
         inlined_as_list: true
+  Event:
+    is_a: MinEvent
+    description: >-
+      An Event is a measurable biological change at a defined level of biological organization, described in the abstract so that it can be measured and supported by evidence. An Event may be described in the AOP-Wiki before it is used anywhere, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those between them are intermediate Key Events. These positions are recorded per pathway and rest on the mechanistic evidence available to the authors of that pathway, so one Event may serve as a Molecular Initiating Event in one Adverse Outcome Pathway and as an intermediate Key Event in another.
+
+
+      Whether an Event's change can be measured experimentally depends on factors such as the level of biological organization and the species. Molecular and cellular changes can be tested and measured in model organisms in a laboratory context. Changes up to the population level can be observed in model organisms in a lab and in ecological indicator species. Changes at the individual or population level in humans are observed through epidemiological and clinical studies rather than tested.
+
+
+      An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in an open system: the exposure of a population to a pollutant in air or water is not an Event. Such real-world exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence separate from what is inferred.
+
+
+      This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits every attribute from MinEvent and tightens two of them: an Event must also have a definition and at least one linked Assay. Free text on how the Event is measured is enough for a MinEvent but not for an Event. The EMOD level is built up in stages, and further requirements will be added to it.
+    slot_usage:
+      definition:
+        required: true
+      assays:
+        required: true
+  ValidationResult:
+    description: >-
+      The validation marker carried by a record: which level of the schema the record reached when it was last checked, and why it did not reach the next one. It is separate from any quality score or maturity status.
+    attributes:
+      level_reached:
+        description: >-
+          The highest level whose requirements the record met.
+        range: ValidationLevelEnum
+        required: true
+      unmet_requirements:
+        description: >-
+          The requirements of the EMOD level that the record did not meet, one per entry. Empty when level_reached is EMOD.
+        multivalued: true
+      checked_on:
+        description: >-
+          The date the record was checked.
+        range: date
+      schema_version:
+        description: >-
+          The release of this schema that the record was checked against, for example v0.1.0. The requirements of the EMOD level change between releases, so a result is only meaningful together with its version.
   KeRelationship:
     description: >-
       A scientifically-based relationship that connects one key event to another, defines a causal and predictive relationship between the upstream and downstream event, and thereby facilitates inference or extrapolation of the state of the downstream key event from the known, measured, or predicted state of the upstream key event.
@@ -256,9 +306,9 @@ classes:
         identifier: true
         range: integer
       upstream_event_id:
-        range: Event
+        range: MinEvent
       downstream_event_id:
-        range: Event
+        range: MinEvent
       how_it_works:
       biological_plausibility:
         description: >-
@@ -368,7 +418,7 @@ classes:
         inlined_as_list: true
       events:
         multivalued: true
-        range: Event
+        range: MinEvent
       bio_target_families:
         multivalued: true
         range: BioTargetFamily
@@ -416,7 +466,7 @@ classes:
       biological_object_str:
       events:
         multivalued: true
-        range: Event
+        range: MinEvent
       citations:
         multivalued: true
         range: Citation
@@ -568,6 +618,7 @@ classes:
         range: integer
       term:
         range: BiologicalOrganizationEnum
+        required: true
   AopToEvent:
     slots:
       - created_at
@@ -578,7 +629,7 @@ classes:
       aop_id:
         range: Aop
       event_id:
-        range: Event
+        range: MinEvent
       type:
         range: KeyEventTypeEnum
       essentiality_id:
@@ -709,7 +760,7 @@ classes:
         range: Assay
       events:
         multivalued: true
-        range: Event
+        range: MinEvent
       citations:
         multivalued: true
         range: Citation
@@ -754,7 +805,7 @@ classes:
         identifier: true
         range: integer
       event_id:
-        range: Event
+        range: MinEvent
         inlined: true
       life_stage_term_id:
         range: LifeStageTerm
@@ -771,7 +822,7 @@ classes:
         identifier: true
         range: integer
       event_id:
-        range: Event
+        range: MinEvent
         inlined: true
       sex_term_id:
         range: SexTerm
@@ -788,7 +839,7 @@ classes:
         identifier: true
         range: integer
       event_id:
-        range: Event
+        range: MinEvent
         inlined: true
       taxon_term_id:
         range: TaxonTerm
@@ -870,14 +921,14 @@ classes:
         identifier: true
         range: integer
       source_event_id:
-        range: Event
+        range: MinEvent
         inlined: true
       source_event_id_text:
       source_event_label:
       harmonized_label:
       harmonized_label_key:
       harmonized_event_id:
-        range: Event
+        range: MinEvent
         inlined: true
       raw_mapping_value:
       mapping_status:
@@ -1054,7 +1105,7 @@ classes:
         range: Assay
       events:
         multivalued: true
-        range: Event
+        range: MinEvent
   User:
     attributes:
       id:
@@ -1479,3 +1530,11 @@ enums:
       AdverseOutcome:
         description: >-
           A final Key Event of the AOP: an adverse effect considered relevant to risk assessment or regulatory decision-making.
+  ValidationLevelEnum:
+    permissible_values:
+      MINIMAL:
+        description: >-
+          The record meets the minimal requirements to be stored (for an Event, those of MinEvent) but not those of the EMOD level.
+      EMOD:
+        description: >-
+          The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.

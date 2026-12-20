@@ -1,0 +1,66 @@
+"""Check the two levels of an Event against the schema itself.
+
+MinEvent is the minimal level: what an Event needs to be stored. Event inherits from
+it and is the EMOD level: what an Event needs to count as validated. The rule that a
+MinEvent needs free text on how it is measured or a linked Assay is a LinkML rule,
+which the Python datamodel does not enforce, so these tests use the schema validator.
+"""
+import pytest
+from linkml.validator import validate
+
+from linkml_aop.datamodel import MAIN_SCHEMA_PATH
+
+BASE = {"id": 887, "title": "Inhibition, mitochondrial complex I"}
+LEVEL = {"biological_organization_id": {"term": "Molecular"}}
+TEXT = {"measured_or_detected": "Measured spectrophotometrically."}
+ASSAY = {"assays": [1]}
+DEFINITION = {"definition": "A decrease in complex I activity."}
+
+# name, record, passes as MinEvent, passes as Event
+CASES = [
+    ("definition and assay", {**BASE, **LEVEL, **DEFINITION, **ASSAY}, True, True),
+    ("definition, assay and text", {**BASE, **LEVEL, **DEFINITION, **ASSAY, **TEXT}, True, True),
+    ("definition and text, no assay", {**BASE, **LEVEL, **DEFINITION, **TEXT}, True, False),
+    ("assay, no definition", {**BASE, **LEVEL, **ASSAY}, True, False),
+    ("text only", {**BASE, **LEVEL, **TEXT}, True, False),
+    ("no text and no assay", {**BASE, **LEVEL}, False, False),
+    ("no level", {**BASE, **TEXT}, False, False),
+    ("level without a term", {**BASE, "biological_organization_id": {}, **TEXT}, False, False),
+    ("no title", {"id": 887, **LEVEL, **TEXT}, False, False),
+]
+
+
+def passes(record: dict, target_class: str) -> bool:
+    report = validate(record, str(MAIN_SCHEMA_PATH), target_class)
+    return not report.results
+
+
+@pytest.mark.parametrize("name,record,as_min,_", CASES, ids=[c[0] for c in CASES])
+def test_min_event(name, record, as_min, _):
+    assert passes(record, "MinEvent") is as_min
+
+
+@pytest.mark.parametrize("name,record,_,as_event", CASES, ids=[c[0] for c in CASES])
+def test_event(name, record, _, as_event):
+    assert passes(record, "Event") is as_event
+
+
+def test_every_event_is_a_min_event():
+    """The EMOD level only tightens the minimal level: nothing passes Event alone."""
+    for _, record, as_min, as_event in CASES:
+        assert as_min or not as_event
+
+
+def test_validation_marker():
+    marked = {
+        **BASE, **LEVEL, **TEXT,
+        "validation": {
+            "level_reached": "MINIMAL",
+            "unmet_requirements": ["definition", "assays"],
+            "checked_on": "2026-12-20",
+            "schema_version": "v0.2.0",
+        },
+    }
+    assert passes(marked, "MinEvent")
+    marked["validation"]["level_reached"] = "PASSED"
+    assert not passes(marked, "MinEvent")

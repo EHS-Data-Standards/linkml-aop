@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-11-29T23:16:58
+# Generation date: 2026-12-20T05:53:41
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -56,8 +56,8 @@ from rdflib import (
     URIRef
 )
 
-from linkml_runtime.linkml_model.types import Boolean, Datetime, Float, Integer, String
-from linkml_runtime.utils.metamodelcore import Bool, XSDDateTime
+from linkml_runtime.linkml_model.types import Boolean, Date, Datetime, Float, Integer, String
+from linkml_runtime.utils.metamodelcore import Bool, XSDDate, XSDDateTime
 
 metamodel_version = "1.7.0"
 version = None
@@ -80,7 +80,11 @@ class AopId(extended_int):
     pass
 
 
-class EventId(extended_int):
+class MinEventId(extended_int):
+    pass
+
+
+class EventId(MinEventId):
     pass
 
 
@@ -375,43 +379,26 @@ class Aop(YAMLRoot):
 
 
 @dataclass(repr=False)
-class Event(YAMLRoot):
+class MinEvent(YAMLRoot):
     """
-    An Event is a measurable biological change at a defined level of biological organization, described in the
-    abstract so that it can be measured and supported by evidence. An Event may be described in the AOP-Wiki before it
-    is used anywhere, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki
-    defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the
-    progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key
-    Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those
-    between them are intermediate Key Events. These positions are recorded per pathway and rest on the mechanistic
-    evidence available to the authors of that pathway, so one Event may serve as a Molecular Initiating Event in one
-    Adverse Outcome Pathway and as an intermediate Key Event in another.
-
-    Whether an Event's change can be measured experimentally depends on factors such as the level of biological
-    organization and the species. Molecular and cellular changes can be tested and measured in model organisms in a
-    laboratory context. Changes up to the population level can be observed in model organisms in a lab and in
-    ecological indicator species. Changes at the individual or population level in humans are observed through
-    epidemiological and clinical studies rather than tested.
-
-    An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in
-    an open system: the exposure of a population to a pollutant in air or water is not an Event. Such real-world
-    exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not
-    usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence
-    separate from what is inferred.
+    An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of
+    biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at
+    least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the
+    stricter requirements for an Event to count as validated. See Event for what an Event is.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/Event")
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/MinEvent")
     class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "Event"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/Event")
+    class_name: ClassVar[str] = "MinEvent"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/MinEvent")
 
-    id: Union[int, EventId] = None
+    id: Union[int, MinEventId] = None
+    title: str = None
+    biological_organization_id: Union[dict, "LevelOfBiologicalOrganization"] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    title: Optional[str] = None
     short_name: Optional[str] = None
-    biological_organization_id: Optional[Union[dict, "LevelOfBiologicalOrganization"]] = None
     how_it_works: Optional[str] = None
     measured_or_detected: Optional[str] = None
     supporting_tax_evidence: Optional[str] = None
@@ -427,6 +414,7 @@ class Event(YAMLRoot):
     aop_open_for_adoption_count: Optional[int] = None
     aop_oecd_program_count: Optional[int] = None
     aop_oecd_endorsed_count: Optional[int] = None
+    validation: Optional[Union[dict, "ValidationResult"]] = None
     event_components: Optional[Union[dict[Union[int, EventComponentId], Union[dict, "EventComponent"]], list[Union[dict, "EventComponent"]]]] = empty_dict()
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
     observations: Optional[Union[Union[int, ObservationId], list[Union[int, ObservationId]]]] = empty_list()
@@ -440,8 +428,18 @@ class Event(YAMLRoot):
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
-        if not isinstance(self.id, EventId):
-            self.id = EventId(self.id)
+        if not isinstance(self.id, MinEventId):
+            self.id = MinEventId(self.id)
+
+        if self._is_empty(self.title):
+            self.MissingRequiredField("title")
+        if not isinstance(self.title, str):
+            self.title = str(self.title)
+
+        if self._is_empty(self.biological_organization_id):
+            self.MissingRequiredField("biological_organization_id")
+        if not isinstance(self.biological_organization_id, LevelOfBiologicalOrganization):
+            self.biological_organization_id = LevelOfBiologicalOrganization(**as_dict(self.biological_organization_id))
 
         if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
             self.created_at = XSDDateTime(self.created_at)
@@ -449,14 +447,8 @@ class Event(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.title is not None and not isinstance(self.title, str):
-            self.title = str(self.title)
-
         if self.short_name is not None and not isinstance(self.short_name, str):
             self.short_name = str(self.short_name)
-
-        if self.biological_organization_id is not None and not isinstance(self.biological_organization_id, LevelOfBiologicalOrganization):
-            self.biological_organization_id = LevelOfBiologicalOrganization(**as_dict(self.biological_organization_id))
 
         if self.how_it_works is not None and not isinstance(self.how_it_works, str):
             self.how_it_works = str(self.how_it_works)
@@ -503,6 +495,9 @@ class Event(YAMLRoot):
         if self.aop_oecd_endorsed_count is not None and not isinstance(self.aop_oecd_endorsed_count, int):
             self.aop_oecd_endorsed_count = int(self.aop_oecd_endorsed_count)
 
+        if self.validation is not None and not isinstance(self.validation, ValidationResult):
+            self.validation = ValidationResult(**as_dict(self.validation))
+
         self._normalize_inlined_as_list(slot_name="event_components", slot_type=EventComponent, key_name="id", keyed=True)
 
         if not isinstance(self.assays, list):
@@ -535,6 +530,106 @@ class Event(YAMLRoot):
 
 
 @dataclass(repr=False)
+class Event(MinEvent):
+    """
+    An Event is a measurable biological change at a defined level of biological organization, described in the
+    abstract so that it can be measured and supported by evidence. An Event may be described in the AOP-Wiki before it
+    is used anywhere, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki
+    defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the
+    progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key
+    Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those
+    between them are intermediate Key Events. These positions are recorded per pathway and rest on the mechanistic
+    evidence available to the authors of that pathway, so one Event may serve as a Molecular Initiating Event in one
+    Adverse Outcome Pathway and as an intermediate Key Event in another.
+
+    Whether an Event's change can be measured experimentally depends on factors such as the level of biological
+    organization and the species. Molecular and cellular changes can be tested and measured in model organisms in a
+    laboratory context. Changes up to the population level can be observed in model organisms in a lab and in
+    ecological indicator species. Changes at the individual or population level in humans are observed through
+    epidemiological and clinical studies rather than tested.
+
+    An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in
+    an open system: the exposure of a population to a pollutant in air or water is not an Event. Such real-world
+    exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not
+    usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence
+    separate from what is inferred.
+
+    This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits
+    every attribute from MinEvent and tightens two of them: an Event must also have a definition and at least one
+    linked Assay. Free text on how the Event is measured is enough for a MinEvent but not for an Event. The EMOD level
+    is built up in stages, and further requirements will be added to it.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/Event")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "Event"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/Event")
+
+    id: Union[int, EventId] = None
+    title: str = None
+    biological_organization_id: Union[dict, "LevelOfBiologicalOrganization"] = None
+    definition: str = None
+    assays: Union[Union[int, AssayId], list[Union[int, AssayId]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, EventId):
+            self.id = EventId(self.id)
+
+        if self._is_empty(self.definition):
+            self.MissingRequiredField("definition")
+        if not isinstance(self.definition, str):
+            self.definition = str(self.definition)
+
+        if self._is_empty(self.assays):
+            self.MissingRequiredField("assays")
+        if not isinstance(self.assays, list):
+            self.assays = [self.assays] if self.assays is not None else []
+        self.assays = [v if isinstance(v, AssayId) else AssayId(v) for v in self.assays]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class ValidationResult(YAMLRoot):
+    """
+    The validation marker carried by a record: which level of the schema the record reached when it was last checked,
+    and why it did not reach the next one. It is separate from any quality score or maturity status.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/ValidationResult")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "ValidationResult"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/ValidationResult")
+
+    level_reached: Union[str, "ValidationLevelEnum"] = None
+    unmet_requirements: Optional[Union[str, list[str]]] = empty_list()
+    checked_on: Optional[Union[str, XSDDate]] = None
+    schema_version: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.level_reached):
+            self.MissingRequiredField("level_reached")
+        if not isinstance(self.level_reached, ValidationLevelEnum):
+            self.level_reached = ValidationLevelEnum(self.level_reached)
+
+        if not isinstance(self.unmet_requirements, list):
+            self.unmet_requirements = [self.unmet_requirements] if self.unmet_requirements is not None else []
+        self.unmet_requirements = [v if isinstance(v, str) else str(v) for v in self.unmet_requirements]
+
+        if self.checked_on is not None and not isinstance(self.checked_on, XSDDate):
+            self.checked_on = XSDDate(self.checked_on)
+
+        if self.schema_version is not None and not isinstance(self.schema_version, str):
+            self.schema_version = str(self.schema_version)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class KeRelationship(YAMLRoot):
     """
     A scientifically-based relationship that connects one key event to another, defines a causal and predictive
@@ -551,8 +646,8 @@ class KeRelationship(YAMLRoot):
     id: Union[int, KeRelationshipId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    upstream_event_id: Optional[Union[int, EventId]] = None
-    downstream_event_id: Optional[Union[int, EventId]] = None
+    upstream_event_id: Optional[Union[int, MinEventId]] = None
+    downstream_event_id: Optional[Union[int, MinEventId]] = None
     how_it_works: Optional[str] = None
     biological_plausibility: Optional[str] = None
     empirical_support: Optional[str] = None
@@ -587,11 +682,11 @@ class KeRelationship(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.upstream_event_id is not None and not isinstance(self.upstream_event_id, EventId):
-            self.upstream_event_id = EventId(self.upstream_event_id)
+        if self.upstream_event_id is not None and not isinstance(self.upstream_event_id, MinEventId):
+            self.upstream_event_id = MinEventId(self.upstream_event_id)
 
-        if self.downstream_event_id is not None and not isinstance(self.downstream_event_id, EventId):
-            self.downstream_event_id = EventId(self.downstream_event_id)
+        if self.downstream_event_id is not None and not isinstance(self.downstream_event_id, MinEventId):
+            self.downstream_event_id = MinEventId(self.downstream_event_id)
 
         if self.how_it_works is not None and not isinstance(self.how_it_works, str):
             self.how_it_works = str(self.how_it_works)
@@ -687,7 +782,7 @@ class Assay(YAMLRoot):
     objects: Optional[Union[Union[dict, "BiologicalObject"], list[Union[dict, "BiologicalObject"]]]] = empty_list()
     processes: Optional[Union[Union[dict, "BiologicalProcess"], list[Union[dict, "BiologicalProcess"]]]] = empty_list()
     taxon_terms: Optional[Union[Union[dict, "TaxonTerm"], list[Union[dict, "TaxonTerm"]]]] = empty_list()
-    events: Optional[Union[Union[int, EventId], list[Union[int, EventId]]]] = empty_list()
+    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
     bio_target_families: Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]] = empty_list()
     aops: Optional[Union[Union[int, AopId], list[Union[int, AopId]]]] = empty_list()
     citations: Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]] = empty_list()
@@ -738,7 +833,7 @@ class Assay(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, EventId) else EventId(v) for v in self.events]
+        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
 
         if not isinstance(self.bio_target_families, list):
             self.bio_target_families = [self.bio_target_families] if self.bio_target_families is not None else []
@@ -783,7 +878,7 @@ class Observation(YAMLRoot):
     phenotype: Optional[str] = None
     experiment_setup_id: Optional[Union[dict, "ExperimentSetup"]] = None
     biological_object_str: Optional[str] = None
-    events: Optional[Union[Union[int, EventId], list[Union[int, EventId]]]] = empty_list()
+    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
     citations: Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -824,7 +919,7 @@ class Observation(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, EventId) else EventId(v) for v in self.events]
+        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
 
         if not isinstance(self.citations, list):
             self.citations = [self.citations] if self.citations is not None else []
@@ -1217,12 +1312,17 @@ class LevelOfBiologicalOrganization(YAMLRoot):
     class_name: ClassVar[str] = "LevelOfBiologicalOrganization"
     class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/LevelOfBiologicalOrganization")
 
+    term: Union[str, "BiologicalOrganizationEnum"] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
     id: Optional[int] = None
-    term: Optional[Union[str, "BiologicalOrganizationEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.term):
+            self.MissingRequiredField("term")
+        if not isinstance(self.term, BiologicalOrganizationEnum):
+            self.term = BiologicalOrganizationEnum(self.term)
+
         if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
             self.created_at = XSDDateTime(self.created_at)
 
@@ -1231,9 +1331,6 @@ class LevelOfBiologicalOrganization(YAMLRoot):
 
         if self.id is not None and not isinstance(self.id, int):
             self.id = int(self.id)
-
-        if self.term is not None and not isinstance(self.term, BiologicalOrganizationEnum):
-            self.term = BiologicalOrganizationEnum(self.term)
 
         super().__post_init__(**kwargs)
 
@@ -1251,7 +1348,7 @@ class AopToEvent(YAMLRoot):
     updated_at: Optional[Union[str, XSDDateTime]] = None
     id: Optional[int] = None
     aop_id: Optional[Union[int, AopId]] = None
-    event_id: Optional[Union[int, EventId]] = None
+    event_id: Optional[Union[int, MinEventId]] = None
     type: Optional[Union[str, "KeyEventTypeEnum"]] = None
     essentiality_id: Optional[Union[dict, "ConfidenceLevel"]] = None
     row_order: Optional[int] = None
@@ -1270,8 +1367,8 @@ class AopToEvent(YAMLRoot):
         if self.aop_id is not None and not isinstance(self.aop_id, AopId):
             self.aop_id = AopId(self.aop_id)
 
-        if self.event_id is not None and not isinstance(self.event_id, EventId):
-            self.event_id = EventId(self.event_id)
+        if self.event_id is not None and not isinstance(self.event_id, MinEventId):
+            self.event_id = MinEventId(self.event_id)
 
         if self.type is not None and not isinstance(self.type, KeyEventTypeEnum):
             self.type = KeyEventTypeEnum(self.type)
@@ -1552,7 +1649,7 @@ class BioTargetFamily(YAMLRoot):
     updated_at: Optional[Union[str, XSDDateTime]] = None
     name: Optional[str] = None
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
-    events: Optional[Union[Union[int, EventId], list[Union[int, EventId]]]] = empty_list()
+    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
     citations: Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -1576,7 +1673,7 @@ class BioTargetFamily(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, EventId) else EventId(v) for v in self.events]
+        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
 
         if not isinstance(self.citations, list):
             self.citations = [self.citations] if self.citations is not None else []
@@ -1711,7 +1808,7 @@ class EventToLifeStage(YAMLRoot):
     id: Union[int, EventToLifeStageId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    event_id: Optional[Union[dict, Event]] = None
+    event_id: Optional[Union[dict, MinEvent]] = None
     life_stage_term_id: Optional[Union[dict, "LifeStageTerm"]] = None
     confidence_id: Optional[Union[dict, ConfidenceLevel]] = None
 
@@ -1727,8 +1824,8 @@ class EventToLifeStage(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.event_id is not None and not isinstance(self.event_id, Event):
-            self.event_id = Event(**as_dict(self.event_id))
+        if self.event_id is not None and not isinstance(self.event_id, MinEvent):
+            self.event_id = MinEvent(**as_dict(self.event_id))
 
         if self.life_stage_term_id is not None and not isinstance(self.life_stage_term_id, LifeStageTerm):
             self.life_stage_term_id = LifeStageTerm(**as_dict(self.life_stage_term_id))
@@ -1751,7 +1848,7 @@ class EventToSex(YAMLRoot):
     id: Union[int, EventToSexId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    event_id: Optional[Union[dict, Event]] = None
+    event_id: Optional[Union[dict, MinEvent]] = None
     sex_term_id: Optional[Union[dict, "SexTerm"]] = None
     confidence_id: Optional[Union[dict, ConfidenceLevel]] = None
 
@@ -1767,8 +1864,8 @@ class EventToSex(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.event_id is not None and not isinstance(self.event_id, Event):
-            self.event_id = Event(**as_dict(self.event_id))
+        if self.event_id is not None and not isinstance(self.event_id, MinEvent):
+            self.event_id = MinEvent(**as_dict(self.event_id))
 
         if self.sex_term_id is not None and not isinstance(self.sex_term_id, SexTerm):
             self.sex_term_id = SexTerm(**as_dict(self.sex_term_id))
@@ -1791,7 +1888,7 @@ class EventToTaxon(YAMLRoot):
     id: Union[int, EventToTaxonId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    event_id: Optional[Union[dict, Event]] = None
+    event_id: Optional[Union[dict, MinEvent]] = None
     taxon_term_id: Optional[Union[dict, "TaxonTerm"]] = None
     confidence_id: Optional[Union[dict, ConfidenceLevel]] = None
 
@@ -1807,8 +1904,8 @@ class EventToTaxon(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.event_id is not None and not isinstance(self.event_id, Event):
-            self.event_id = Event(**as_dict(self.event_id))
+        if self.event_id is not None and not isinstance(self.event_id, MinEvent):
+            self.event_id = MinEvent(**as_dict(self.event_id))
 
         if self.taxon_term_id is not None and not isinstance(self.taxon_term_id, TaxonTerm):
             self.taxon_term_id = TaxonTerm(**as_dict(self.taxon_term_id))
@@ -2023,12 +2120,12 @@ class HarmonizedEvent(YAMLRoot):
     id: Union[int, HarmonizedEventId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    source_event_id: Optional[Union[dict, Event]] = None
+    source_event_id: Optional[Union[dict, MinEvent]] = None
     source_event_id_text: Optional[str] = None
     source_event_label: Optional[str] = None
     harmonized_label: Optional[str] = None
     harmonized_label_key: Optional[str] = None
-    harmonized_event_id: Optional[Union[dict, Event]] = None
+    harmonized_event_id: Optional[Union[dict, MinEvent]] = None
     raw_mapping_value: Optional[str] = None
     mapping_status: Optional[str] = None
 
@@ -2044,8 +2141,8 @@ class HarmonizedEvent(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.source_event_id is not None and not isinstance(self.source_event_id, Event):
-            self.source_event_id = Event(**as_dict(self.source_event_id))
+        if self.source_event_id is not None and not isinstance(self.source_event_id, MinEvent):
+            self.source_event_id = MinEvent(**as_dict(self.source_event_id))
 
         if self.source_event_id_text is not None and not isinstance(self.source_event_id_text, str):
             self.source_event_id_text = str(self.source_event_id_text)
@@ -2059,8 +2156,8 @@ class HarmonizedEvent(YAMLRoot):
         if self.harmonized_label_key is not None and not isinstance(self.harmonized_label_key, str):
             self.harmonized_label_key = str(self.harmonized_label_key)
 
-        if self.harmonized_event_id is not None and not isinstance(self.harmonized_event_id, Event):
-            self.harmonized_event_id = Event(**as_dict(self.harmonized_event_id))
+        if self.harmonized_event_id is not None and not isinstance(self.harmonized_event_id, MinEvent):
+            self.harmonized_event_id = MinEvent(**as_dict(self.harmonized_event_id))
 
         if self.raw_mapping_value is not None and not isinstance(self.raw_mapping_value, str):
             self.raw_mapping_value = str(self.raw_mapping_value)
@@ -2532,7 +2629,7 @@ class TestGuideline(YAMLRoot):
     full_title: Optional[str] = None
     citation_id: Optional[Union[dict, Citation]] = None
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
-    events: Optional[Union[Union[int, EventId], list[Union[int, EventId]]]] = empty_list()
+    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -2561,7 +2658,7 @@ class TestGuideline(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, EventId) else EventId(v) for v in self.events]
+        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
 
         super().__post_init__(**kwargs)
 
@@ -3092,6 +3189,19 @@ class KeyEventTypeEnum(EnumDefinitionImpl):
         name="KeyEventTypeEnum",
     )
 
+class ValidationLevelEnum(EnumDefinitionImpl):
+
+    MINIMAL = PermissibleValue(
+        text="MINIMAL",
+        description="""The record meets the minimal requirements to be stored (for an Event, those of MinEvent) but not those of the EMOD level.""")
+    EMOD = PermissibleValue(
+        text="EMOD",
+        description="""The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.""")
+
+    _defn = EnumDefinition(
+        name="ValidationLevelEnum",
+    )
+
 # Slots
 class slots:
     pass
@@ -3213,98 +3323,113 @@ slots.aop__sexes = Slot(uri=DEFAULT_.sexes, name="aop__sexes", curie=DEFAULT_.cu
 slots.aop__taxons = Slot(uri=DEFAULT_.taxons, name="aop__taxons", curie=DEFAULT_.curie('taxons'),
                    model_uri=DEFAULT_.aop__taxons, domain=None, range=Optional[Union[dict[Union[int, AopToTaxonId], Union[dict, AopToTaxon]], list[Union[dict, AopToTaxon]]]])
 
-slots.event__id = Slot(uri=DEFAULT_.id, name="event__id", curie=DEFAULT_.curie('id'),
-                   model_uri=DEFAULT_.event__id, domain=None, range=URIRef)
+slots.minEvent__id = Slot(uri=DEFAULT_.id, name="minEvent__id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.minEvent__id, domain=None, range=URIRef)
 
-slots.event__title = Slot(uri=DEFAULT_.title, name="event__title", curie=DEFAULT_.curie('title'),
-                   model_uri=DEFAULT_.event__title, domain=None, range=Optional[str])
+slots.minEvent__title = Slot(uri=DEFAULT_.title, name="minEvent__title", curie=DEFAULT_.curie('title'),
+                   model_uri=DEFAULT_.minEvent__title, domain=None, range=str)
 
-slots.event__short_name = Slot(uri=DEFAULT_.short_name, name="event__short_name", curie=DEFAULT_.curie('short_name'),
-                   model_uri=DEFAULT_.event__short_name, domain=None, range=Optional[str])
+slots.minEvent__short_name = Slot(uri=DEFAULT_.short_name, name="minEvent__short_name", curie=DEFAULT_.curie('short_name'),
+                   model_uri=DEFAULT_.minEvent__short_name, domain=None, range=Optional[str])
 
-slots.event__biological_organization_id = Slot(uri=DEFAULT_.biological_organization_id, name="event__biological_organization_id", curie=DEFAULT_.curie('biological_organization_id'),
-                   model_uri=DEFAULT_.event__biological_organization_id, domain=None, range=Optional[Union[dict, LevelOfBiologicalOrganization]])
+slots.minEvent__biological_organization_id = Slot(uri=DEFAULT_.biological_organization_id, name="minEvent__biological_organization_id", curie=DEFAULT_.curie('biological_organization_id'),
+                   model_uri=DEFAULT_.minEvent__biological_organization_id, domain=None, range=Union[dict, LevelOfBiologicalOrganization])
 
-slots.event__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="event__how_it_works", curie=DEFAULT_.curie('how_it_works'),
-                   model_uri=DEFAULT_.event__how_it_works, domain=None, range=Optional[str])
+slots.minEvent__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="minEvent__how_it_works", curie=DEFAULT_.curie('how_it_works'),
+                   model_uri=DEFAULT_.minEvent__how_it_works, domain=None, range=Optional[str])
 
-slots.event__measured_or_detected = Slot(uri=DEFAULT_.measured_or_detected, name="event__measured_or_detected", curie=DEFAULT_.curie('measured_or_detected'),
-                   model_uri=DEFAULT_.event__measured_or_detected, domain=None, range=Optional[str])
+slots.minEvent__measured_or_detected = Slot(uri=DEFAULT_.measured_or_detected, name="minEvent__measured_or_detected", curie=DEFAULT_.curie('measured_or_detected'),
+                   model_uri=DEFAULT_.minEvent__measured_or_detected, domain=None, range=Optional[str])
 
-slots.event__supporting_tax_evidence = Slot(uri=DEFAULT_.supporting_tax_evidence, name="event__supporting_tax_evidence", curie=DEFAULT_.curie('supporting_tax_evidence'),
-                   model_uri=DEFAULT_.event__supporting_tax_evidence, domain=None, range=Optional[str])
+slots.minEvent__supporting_tax_evidence = Slot(uri=DEFAULT_.supporting_tax_evidence, name="minEvent__supporting_tax_evidence", curie=DEFAULT_.curie('supporting_tax_evidence'),
+                   model_uri=DEFAULT_.minEvent__supporting_tax_evidence, domain=None, range=Optional[str])
 
-slots.event__evidence_for_chemical_initiation = Slot(uri=DEFAULT_.evidence_for_chemical_initiation, name="event__evidence_for_chemical_initiation", curie=DEFAULT_.curie('evidence_for_chemical_initiation'),
-                   model_uri=DEFAULT_.event__evidence_for_chemical_initiation, domain=None, range=Optional[str])
+slots.minEvent__evidence_for_chemical_initiation = Slot(uri=DEFAULT_.evidence_for_chemical_initiation, name="minEvent__evidence_for_chemical_initiation", curie=DEFAULT_.curie('evidence_for_chemical_initiation'),
+                   model_uri=DEFAULT_.minEvent__evidence_for_chemical_initiation, domain=None, range=Optional[str])
 
-slots.event__examples_using_ao = Slot(uri=DEFAULT_.examples_using_ao, name="event__examples_using_ao", curie=DEFAULT_.curie('examples_using_ao'),
-                   model_uri=DEFAULT_.event__examples_using_ao, domain=None, range=Optional[str])
+slots.minEvent__examples_using_ao = Slot(uri=DEFAULT_.examples_using_ao, name="minEvent__examples_using_ao", curie=DEFAULT_.curie('examples_using_ao'),
+                   model_uri=DEFAULT_.minEvent__examples_using_ao, domain=None, range=Optional[str])
 
-slots.event__references = Slot(uri=DEFAULT_.references, name="event__references", curie=DEFAULT_.curie('references'),
-                   model_uri=DEFAULT_.event__references, domain=None, range=Optional[str])
+slots.minEvent__references = Slot(uri=DEFAULT_.references, name="minEvent__references", curie=DEFAULT_.curie('references'),
+                   model_uri=DEFAULT_.minEvent__references, domain=None, range=Optional[str])
 
-slots.event__definition = Slot(uri=DEFAULT_.definition, name="event__definition", curie=DEFAULT_.curie('definition'),
-                   model_uri=DEFAULT_.event__definition, domain=None, range=Optional[str])
+slots.minEvent__definition = Slot(uri=DEFAULT_.definition, name="minEvent__definition", curie=DEFAULT_.curie('definition'),
+                   model_uri=DEFAULT_.minEvent__definition, domain=None, range=Optional[str])
 
-slots.event__organ_term_id = Slot(uri=DEFAULT_.organ_term_id, name="event__organ_term_id", curie=DEFAULT_.curie('organ_term_id'),
-                   model_uri=DEFAULT_.event__organ_term_id, domain=None, range=Optional[Union[dict, OrganTerm]])
+slots.minEvent__organ_term_id = Slot(uri=DEFAULT_.organ_term_id, name="minEvent__organ_term_id", curie=DEFAULT_.curie('organ_term_id'),
+                   model_uri=DEFAULT_.minEvent__organ_term_id, domain=None, range=Optional[Union[dict, OrganTerm]])
 
-slots.event__cell_term_id = Slot(uri=DEFAULT_.cell_term_id, name="event__cell_term_id", curie=DEFAULT_.curie('cell_term_id'),
-                   model_uri=DEFAULT_.event__cell_term_id, domain=None, range=Optional[Union[dict, CellTerm]])
+slots.minEvent__cell_term_id = Slot(uri=DEFAULT_.cell_term_id, name="minEvent__cell_term_id", curie=DEFAULT_.curie('cell_term_id'),
+                   model_uri=DEFAULT_.minEvent__cell_term_id, domain=None, range=Optional[Union[dict, CellTerm]])
 
-slots.event__completion_score = Slot(uri=DEFAULT_.completion_score, name="event__completion_score", curie=DEFAULT_.curie('completion_score'),
-                   model_uri=DEFAULT_.event__completion_score, domain=None, range=Optional[float])
+slots.minEvent__completion_score = Slot(uri=DEFAULT_.completion_score, name="minEvent__completion_score", curie=DEFAULT_.curie('completion_score'),
+                   model_uri=DEFAULT_.minEvent__completion_score, domain=None, range=Optional[float])
 
-slots.event__integration_score = Slot(uri=DEFAULT_.integration_score, name="event__integration_score", curie=DEFAULT_.curie('integration_score'),
-                   model_uri=DEFAULT_.event__integration_score, domain=None, range=Optional[float])
+slots.minEvent__integration_score = Slot(uri=DEFAULT_.integration_score, name="minEvent__integration_score", curie=DEFAULT_.curie('integration_score'),
+                   model_uri=DEFAULT_.minEvent__integration_score, domain=None, range=Optional[float])
 
-slots.event__has_method_text = Slot(uri=DEFAULT_.has_method_text, name="event__has_method_text", curie=DEFAULT_.curie('has_method_text'),
-                   model_uri=DEFAULT_.event__has_method_text, domain=None, range=Optional[str])
+slots.minEvent__has_method_text = Slot(uri=DEFAULT_.has_method_text, name="minEvent__has_method_text", curie=DEFAULT_.curie('has_method_text'),
+                   model_uri=DEFAULT_.minEvent__has_method_text, domain=None, range=Optional[str])
 
-slots.event__aop_open_for_adoption_count = Slot(uri=DEFAULT_.aop_open_for_adoption_count, name="event__aop_open_for_adoption_count", curie=DEFAULT_.curie('aop_open_for_adoption_count'),
-                   model_uri=DEFAULT_.event__aop_open_for_adoption_count, domain=None, range=Optional[int])
+slots.minEvent__aop_open_for_adoption_count = Slot(uri=DEFAULT_.aop_open_for_adoption_count, name="minEvent__aop_open_for_adoption_count", curie=DEFAULT_.curie('aop_open_for_adoption_count'),
+                   model_uri=DEFAULT_.minEvent__aop_open_for_adoption_count, domain=None, range=Optional[int])
 
-slots.event__aop_oecd_program_count = Slot(uri=DEFAULT_.aop_oecd_program_count, name="event__aop_oecd_program_count", curie=DEFAULT_.curie('aop_oecd_program_count'),
-                   model_uri=DEFAULT_.event__aop_oecd_program_count, domain=None, range=Optional[int])
+slots.minEvent__aop_oecd_program_count = Slot(uri=DEFAULT_.aop_oecd_program_count, name="minEvent__aop_oecd_program_count", curie=DEFAULT_.curie('aop_oecd_program_count'),
+                   model_uri=DEFAULT_.minEvent__aop_oecd_program_count, domain=None, range=Optional[int])
 
-slots.event__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_count, name="event__aop_oecd_endorsed_count", curie=DEFAULT_.curie('aop_oecd_endorsed_count'),
-                   model_uri=DEFAULT_.event__aop_oecd_endorsed_count, domain=None, range=Optional[int])
+slots.minEvent__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_count, name="minEvent__aop_oecd_endorsed_count", curie=DEFAULT_.curie('aop_oecd_endorsed_count'),
+                   model_uri=DEFAULT_.minEvent__aop_oecd_endorsed_count, domain=None, range=Optional[int])
 
-slots.event__event_components = Slot(uri=DEFAULT_.event_components, name="event__event_components", curie=DEFAULT_.curie('event_components'),
-                   model_uri=DEFAULT_.event__event_components, domain=None, range=Optional[Union[dict[Union[int, EventComponentId], Union[dict, EventComponent]], list[Union[dict, EventComponent]]]])
+slots.minEvent__validation = Slot(uri=DEFAULT_.validation, name="minEvent__validation", curie=DEFAULT_.curie('validation'),
+                   model_uri=DEFAULT_.minEvent__validation, domain=None, range=Optional[Union[dict, ValidationResult]])
 
-slots.event__assays = Slot(uri=DEFAULT_.assays, name="event__assays", curie=DEFAULT_.curie('assays'),
-                   model_uri=DEFAULT_.event__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
+slots.minEvent__event_components = Slot(uri=DEFAULT_.event_components, name="minEvent__event_components", curie=DEFAULT_.curie('event_components'),
+                   model_uri=DEFAULT_.minEvent__event_components, domain=None, range=Optional[Union[dict[Union[int, EventComponentId], Union[dict, EventComponent]], list[Union[dict, EventComponent]]]])
 
-slots.event__observations = Slot(uri=DEFAULT_.observations, name="event__observations", curie=DEFAULT_.curie('observations'),
-                   model_uri=DEFAULT_.event__observations, domain=None, range=Optional[Union[Union[int, ObservationId], list[Union[int, ObservationId]]]])
+slots.minEvent__assays = Slot(uri=DEFAULT_.assays, name="minEvent__assays", curie=DEFAULT_.curie('assays'),
+                   model_uri=DEFAULT_.minEvent__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
 
-slots.event__bio_target_families = Slot(uri=DEFAULT_.bio_target_families, name="event__bio_target_families", curie=DEFAULT_.curie('bio_target_families'),
-                   model_uri=DEFAULT_.event__bio_target_families, domain=None, range=Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]])
+slots.minEvent__observations = Slot(uri=DEFAULT_.observations, name="minEvent__observations", curie=DEFAULT_.curie('observations'),
+                   model_uri=DEFAULT_.minEvent__observations, domain=None, range=Optional[Union[Union[int, ObservationId], list[Union[int, ObservationId]]]])
 
-slots.event__test_guidelines = Slot(uri=DEFAULT_.test_guidelines, name="event__test_guidelines", curie=DEFAULT_.curie('test_guidelines'),
-                   model_uri=DEFAULT_.event__test_guidelines, domain=None, range=Optional[Union[Union[int, TestGuidelineId], list[Union[int, TestGuidelineId]]]])
+slots.minEvent__bio_target_families = Slot(uri=DEFAULT_.bio_target_families, name="minEvent__bio_target_families", curie=DEFAULT_.curie('bio_target_families'),
+                   model_uri=DEFAULT_.minEvent__bio_target_families, domain=None, range=Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]])
 
-slots.event__aops = Slot(uri=DEFAULT_.aops, name="event__aops", curie=DEFAULT_.curie('aops'),
-                   model_uri=DEFAULT_.event__aops, domain=None, range=Optional[Union[Union[dict, AopToEvent], list[Union[dict, AopToEvent]]]])
+slots.minEvent__test_guidelines = Slot(uri=DEFAULT_.test_guidelines, name="minEvent__test_guidelines", curie=DEFAULT_.curie('test_guidelines'),
+                   model_uri=DEFAULT_.minEvent__test_guidelines, domain=None, range=Optional[Union[Union[int, TestGuidelineId], list[Union[int, TestGuidelineId]]]])
 
-slots.event__life_stages = Slot(uri=DEFAULT_.life_stages, name="event__life_stages", curie=DEFAULT_.curie('life_stages'),
-                   model_uri=DEFAULT_.event__life_stages, domain=None, range=Optional[Union[dict[Union[int, EventToLifeStageId], Union[dict, EventToLifeStage]], list[Union[dict, EventToLifeStage]]]])
+slots.minEvent__aops = Slot(uri=DEFAULT_.aops, name="minEvent__aops", curie=DEFAULT_.curie('aops'),
+                   model_uri=DEFAULT_.minEvent__aops, domain=None, range=Optional[Union[Union[dict, AopToEvent], list[Union[dict, AopToEvent]]]])
 
-slots.event__sexes = Slot(uri=DEFAULT_.sexes, name="event__sexes", curie=DEFAULT_.curie('sexes'),
-                   model_uri=DEFAULT_.event__sexes, domain=None, range=Optional[Union[dict[Union[int, EventToSexId], Union[dict, EventToSex]], list[Union[dict, EventToSex]]]])
+slots.minEvent__life_stages = Slot(uri=DEFAULT_.life_stages, name="minEvent__life_stages", curie=DEFAULT_.curie('life_stages'),
+                   model_uri=DEFAULT_.minEvent__life_stages, domain=None, range=Optional[Union[dict[Union[int, EventToLifeStageId], Union[dict, EventToLifeStage]], list[Union[dict, EventToLifeStage]]]])
 
-slots.event__taxons = Slot(uri=DEFAULT_.taxons, name="event__taxons", curie=DEFAULT_.curie('taxons'),
-                   model_uri=DEFAULT_.event__taxons, domain=None, range=Optional[Union[dict[Union[int, EventToTaxonId], Union[dict, EventToTaxon]], list[Union[dict, EventToTaxon]]]])
+slots.minEvent__sexes = Slot(uri=DEFAULT_.sexes, name="minEvent__sexes", curie=DEFAULT_.curie('sexes'),
+                   model_uri=DEFAULT_.minEvent__sexes, domain=None, range=Optional[Union[dict[Union[int, EventToSexId], Union[dict, EventToSex]], list[Union[dict, EventToSex]]]])
+
+slots.minEvent__taxons = Slot(uri=DEFAULT_.taxons, name="minEvent__taxons", curie=DEFAULT_.curie('taxons'),
+                   model_uri=DEFAULT_.minEvent__taxons, domain=None, range=Optional[Union[dict[Union[int, EventToTaxonId], Union[dict, EventToTaxon]], list[Union[dict, EventToTaxon]]]])
+
+slots.validationResult__level_reached = Slot(uri=DEFAULT_.level_reached, name="validationResult__level_reached", curie=DEFAULT_.curie('level_reached'),
+                   model_uri=DEFAULT_.validationResult__level_reached, domain=None, range=Union[str, "ValidationLevelEnum"])
+
+slots.validationResult__unmet_requirements = Slot(uri=DEFAULT_.unmet_requirements, name="validationResult__unmet_requirements", curie=DEFAULT_.curie('unmet_requirements'),
+                   model_uri=DEFAULT_.validationResult__unmet_requirements, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.validationResult__checked_on = Slot(uri=DEFAULT_.checked_on, name="validationResult__checked_on", curie=DEFAULT_.curie('checked_on'),
+                   model_uri=DEFAULT_.validationResult__checked_on, domain=None, range=Optional[Union[str, XSDDate]])
+
+slots.validationResult__schema_version = Slot(uri=DEFAULT_.schema_version, name="validationResult__schema_version", curie=DEFAULT_.curie('schema_version'),
+                   model_uri=DEFAULT_.validationResult__schema_version, domain=None, range=Optional[str])
 
 slots.keRelationship__id = Slot(uri=DEFAULT_.id, name="keRelationship__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.keRelationship__id, domain=None, range=URIRef)
 
 slots.keRelationship__upstream_event_id = Slot(uri=DEFAULT_.upstream_event_id, name="keRelationship__upstream_event_id", curie=DEFAULT_.curie('upstream_event_id'),
-                   model_uri=DEFAULT_.keRelationship__upstream_event_id, domain=None, range=Optional[Union[int, EventId]])
+                   model_uri=DEFAULT_.keRelationship__upstream_event_id, domain=None, range=Optional[Union[int, MinEventId]])
 
 slots.keRelationship__downstream_event_id = Slot(uri=DEFAULT_.downstream_event_id, name="keRelationship__downstream_event_id", curie=DEFAULT_.curie('downstream_event_id'),
-                   model_uri=DEFAULT_.keRelationship__downstream_event_id, domain=None, range=Optional[Union[int, EventId]])
+                   model_uri=DEFAULT_.keRelationship__downstream_event_id, domain=None, range=Optional[Union[int, MinEventId]])
 
 slots.keRelationship__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="keRelationship__how_it_works", curie=DEFAULT_.curie('how_it_works'),
                    model_uri=DEFAULT_.keRelationship__how_it_works, domain=None, range=Optional[str])
@@ -3400,7 +3525,7 @@ slots.assay__taxon_terms = Slot(uri=DEFAULT_.taxon_terms, name="assay__taxon_ter
                    model_uri=DEFAULT_.assay__taxon_terms, domain=None, range=Optional[Union[Union[dict, TaxonTerm], list[Union[dict, TaxonTerm]]]])
 
 slots.assay__events = Slot(uri=DEFAULT_.events, name="assay__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.assay__events, domain=None, range=Optional[Union[Union[int, EventId], list[Union[int, EventId]]]])
+                   model_uri=DEFAULT_.assay__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
 
 slots.assay__bio_target_families = Slot(uri=DEFAULT_.bio_target_families, name="assay__bio_target_families", curie=DEFAULT_.curie('bio_target_families'),
                    model_uri=DEFAULT_.assay__bio_target_families, domain=None, range=Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]])
@@ -3445,7 +3570,7 @@ slots.observation__biological_object_str = Slot(uri=DEFAULT_.biological_object_s
                    model_uri=DEFAULT_.observation__biological_object_str, domain=None, range=Optional[str])
 
 slots.observation__events = Slot(uri=DEFAULT_.events, name="observation__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.observation__events, domain=None, range=Optional[Union[Union[int, EventId], list[Union[int, EventId]]]])
+                   model_uri=DEFAULT_.observation__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
 
 slots.observation__citations = Slot(uri=DEFAULT_.citations, name="observation__citations", curie=DEFAULT_.curie('citations'),
                    model_uri=DEFAULT_.observation__citations, domain=None, range=Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]])
@@ -3592,7 +3717,7 @@ slots.levelOfBiologicalOrganization__id = Slot(uri=DEFAULT_.id, name="levelOfBio
                    model_uri=DEFAULT_.levelOfBiologicalOrganization__id, domain=None, range=Optional[int])
 
 slots.levelOfBiologicalOrganization__term = Slot(uri=DEFAULT_.term, name="levelOfBiologicalOrganization__term", curie=DEFAULT_.curie('term'),
-                   model_uri=DEFAULT_.levelOfBiologicalOrganization__term, domain=None, range=Optional[Union[str, "BiologicalOrganizationEnum"]])
+                   model_uri=DEFAULT_.levelOfBiologicalOrganization__term, domain=None, range=Union[str, "BiologicalOrganizationEnum"])
 
 slots.aopToEvent__id = Slot(uri=DEFAULT_.id, name="aopToEvent__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.aopToEvent__id, domain=None, range=Optional[int])
@@ -3601,7 +3726,7 @@ slots.aopToEvent__aop_id = Slot(uri=DEFAULT_.aop_id, name="aopToEvent__aop_id", 
                    model_uri=DEFAULT_.aopToEvent__aop_id, domain=None, range=Optional[Union[int, AopId]])
 
 slots.aopToEvent__event_id = Slot(uri=DEFAULT_.event_id, name="aopToEvent__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.aopToEvent__event_id, domain=None, range=Optional[Union[int, EventId]])
+                   model_uri=DEFAULT_.aopToEvent__event_id, domain=None, range=Optional[Union[int, MinEventId]])
 
 slots.aopToEvent__type = Slot(uri=DEFAULT_.type, name="aopToEvent__type", curie=DEFAULT_.curie('type'),
                    model_uri=DEFAULT_.aopToEvent__type, domain=None, range=Optional[Union[str, "KeyEventTypeEnum"]])
@@ -3706,7 +3831,7 @@ slots.bioTargetFamily__assays = Slot(uri=DEFAULT_.assays, name="bioTargetFamily_
                    model_uri=DEFAULT_.bioTargetFamily__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
 
 slots.bioTargetFamily__events = Slot(uri=DEFAULT_.events, name="bioTargetFamily__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.bioTargetFamily__events, domain=None, range=Optional[Union[Union[int, EventId], list[Union[int, EventId]]]])
+                   model_uri=DEFAULT_.bioTargetFamily__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
 
 slots.bioTargetFamily__citations = Slot(uri=DEFAULT_.citations, name="bioTargetFamily__citations", curie=DEFAULT_.curie('citations'),
                    model_uri=DEFAULT_.bioTargetFamily__citations, domain=None, range=Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]])
@@ -3751,7 +3876,7 @@ slots.eventToLifeStage__id = Slot(uri=DEFAULT_.id, name="eventToLifeStage__id", 
                    model_uri=DEFAULT_.eventToLifeStage__id, domain=None, range=URIRef)
 
 slots.eventToLifeStage__event_id = Slot(uri=DEFAULT_.event_id, name="eventToLifeStage__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.eventToLifeStage__event_id, domain=None, range=Optional[Union[dict, Event]])
+                   model_uri=DEFAULT_.eventToLifeStage__event_id, domain=None, range=Optional[Union[dict, MinEvent]])
 
 slots.eventToLifeStage__life_stage_term_id = Slot(uri=DEFAULT_.life_stage_term_id, name="eventToLifeStage__life_stage_term_id", curie=DEFAULT_.curie('life_stage_term_id'),
                    model_uri=DEFAULT_.eventToLifeStage__life_stage_term_id, domain=None, range=Optional[Union[dict, LifeStageTerm]])
@@ -3763,7 +3888,7 @@ slots.eventToSex__id = Slot(uri=DEFAULT_.id, name="eventToSex__id", curie=DEFAUL
                    model_uri=DEFAULT_.eventToSex__id, domain=None, range=URIRef)
 
 slots.eventToSex__event_id = Slot(uri=DEFAULT_.event_id, name="eventToSex__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.eventToSex__event_id, domain=None, range=Optional[Union[dict, Event]])
+                   model_uri=DEFAULT_.eventToSex__event_id, domain=None, range=Optional[Union[dict, MinEvent]])
 
 slots.eventToSex__sex_term_id = Slot(uri=DEFAULT_.sex_term_id, name="eventToSex__sex_term_id", curie=DEFAULT_.curie('sex_term_id'),
                    model_uri=DEFAULT_.eventToSex__sex_term_id, domain=None, range=Optional[Union[dict, SexTerm]])
@@ -3775,7 +3900,7 @@ slots.eventToTaxon__id = Slot(uri=DEFAULT_.id, name="eventToTaxon__id", curie=DE
                    model_uri=DEFAULT_.eventToTaxon__id, domain=None, range=URIRef)
 
 slots.eventToTaxon__event_id = Slot(uri=DEFAULT_.event_id, name="eventToTaxon__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.eventToTaxon__event_id, domain=None, range=Optional[Union[dict, Event]])
+                   model_uri=DEFAULT_.eventToTaxon__event_id, domain=None, range=Optional[Union[dict, MinEvent]])
 
 slots.eventToTaxon__taxon_term_id = Slot(uri=DEFAULT_.taxon_term_id, name="eventToTaxon__taxon_term_id", curie=DEFAULT_.curie('taxon_term_id'),
                    model_uri=DEFAULT_.eventToTaxon__taxon_term_id, domain=None, range=Optional[Union[dict, TaxonTerm]])
@@ -3853,7 +3978,7 @@ slots.harmonizedEvent__id = Slot(uri=DEFAULT_.id, name="harmonizedEvent__id", cu
                    model_uri=DEFAULT_.harmonizedEvent__id, domain=None, range=URIRef)
 
 slots.harmonizedEvent__source_event_id = Slot(uri=DEFAULT_.source_event_id, name="harmonizedEvent__source_event_id", curie=DEFAULT_.curie('source_event_id'),
-                   model_uri=DEFAULT_.harmonizedEvent__source_event_id, domain=None, range=Optional[Union[dict, Event]])
+                   model_uri=DEFAULT_.harmonizedEvent__source_event_id, domain=None, range=Optional[Union[dict, MinEvent]])
 
 slots.harmonizedEvent__source_event_id_text = Slot(uri=DEFAULT_.source_event_id_text, name="harmonizedEvent__source_event_id_text", curie=DEFAULT_.curie('source_event_id_text'),
                    model_uri=DEFAULT_.harmonizedEvent__source_event_id_text, domain=None, range=Optional[str])
@@ -3868,7 +3993,7 @@ slots.harmonizedEvent__harmonized_label_key = Slot(uri=DEFAULT_.harmonized_label
                    model_uri=DEFAULT_.harmonizedEvent__harmonized_label_key, domain=None, range=Optional[str])
 
 slots.harmonizedEvent__harmonized_event_id = Slot(uri=DEFAULT_.harmonized_event_id, name="harmonizedEvent__harmonized_event_id", curie=DEFAULT_.curie('harmonized_event_id'),
-                   model_uri=DEFAULT_.harmonizedEvent__harmonized_event_id, domain=None, range=Optional[Union[dict, Event]])
+                   model_uri=DEFAULT_.harmonizedEvent__harmonized_event_id, domain=None, range=Optional[Union[dict, MinEvent]])
 
 slots.harmonizedEvent__raw_mapping_value = Slot(uri=DEFAULT_.raw_mapping_value, name="harmonizedEvent__raw_mapping_value", curie=DEFAULT_.curie('raw_mapping_value'),
                    model_uri=DEFAULT_.harmonizedEvent__raw_mapping_value, domain=None, range=Optional[str])
@@ -4024,11 +4149,17 @@ slots.testGuideline__assays = Slot(uri=DEFAULT_.assays, name="testGuideline__ass
                    model_uri=DEFAULT_.testGuideline__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
 
 slots.testGuideline__events = Slot(uri=DEFAULT_.events, name="testGuideline__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.testGuideline__events, domain=None, range=Optional[Union[Union[int, EventId], list[Union[int, EventId]]]])
+                   model_uri=DEFAULT_.testGuideline__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
 
 slots.user__id = Slot(uri=DEFAULT_.id, name="user__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.user__id, domain=None, range=URIRef)
 
 slots.user__email = Slot(uri=DEFAULT_.email, name="user__email", curie=DEFAULT_.curie('email'),
                    model_uri=DEFAULT_.user__email, domain=None, range=Optional[str])
+
+slots.Event_definition = Slot(uri=DEFAULT_.definition, name="Event_definition", curie=DEFAULT_.curie('definition'),
+                   model_uri=DEFAULT_.Event_definition, domain=Event, range=str)
+
+slots.Event_assays = Slot(uri=DEFAULT_.assays, name="Event_assays", curie=DEFAULT_.curie('assays'),
+                   model_uri=DEFAULT_.Event_assays, domain=Event, range=Union[Union[int, AssayId], list[Union[int, AssayId]]])
 

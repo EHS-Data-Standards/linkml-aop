@@ -1,0 +1,72 @@
+# Two levels of validation
+
+The schema checks a record at two levels. Both are part of one model: the stricter
+level inherits from the minimal one and only adds requirements.
+
+| Level | Meaning | Class for an Event |
+| --- | --- | --- |
+| Minimal (AOP-Wiki level) | The record can be stored. | `MinEvent` |
+| EMOD | The record counts as validated. | `Event` |
+
+## Naming
+
+The minimal-level class carries the prefix `Min`; the EMOD-level class keeps the
+standard name and inherits from it (`Event` is a `MinEvent`). A class gets a `Min`
+version only where its two levels differ. So far that is `Event` alone.
+
+Attributes are defined once, on the `Min` class. The EMOD class states only what it
+tightens, in `slot_usage`. Other classes refer to an Event with `range: MinEvent`, so
+that they can point to any stored Event, validated or not.
+
+## What an Event must have
+
+| Requirement | `MinEvent` | `Event` |
+| --- | --- | --- |
+| `title` | required | required |
+| `biological_organization_id`, with its `term` | required | required |
+| A method of measurement: `measured_or_detected` (free text) or at least one entry in `assays` | required, either one | required |
+| `definition` | | required |
+| At least one entry in `assays` | | required |
+
+The either-or requirement is a LinkML rule on `MinEvent`: if `measured_or_detected` is
+absent, `assays` is required.
+
+The EMOD level is being built up in stages. Not yet part of it:
+
+- Tying an Event's location (organ, cell or subcellular term) to its level of
+  biological organization. This needs a subcellular term first
+  ([issue #19](https://github.com/EHS-Data-Standards/linkml-aop/issues/19)).
+- Event components.
+
+## Checking a record
+
+```bash
+uv run linkml-validate -s src/linkml_aop/schema/aop_emod_linkml.yaml -C MinEvent record.yaml
+uv run linkml-validate -s src/linkml_aop/schema/aop_emod_linkml.yaml -C Event record.yaml
+```
+
+A record that fails as `MinEvent` is not stored. A record that passes as `MinEvent` but
+fails as `Event` is stored and marked as not validated.
+
+Two limits to know about:
+
+- The requirements test whether a field is present, not whether it has content. A blank
+  string or an empty list counts as present. Whatever prepares a record must leave
+  empty fields out.
+- The Python datamodel enforces required fields but not the either-or rule. Use the
+  schema validator, as above and in `tests/test_event_levels.py`, to check the rule.
+
+## The validation marker
+
+`MinEvent.validation` holds a `ValidationResult`, the marker a record carries:
+
+| Field | Meaning |
+| --- | --- |
+| `level_reached` | `MINIMAL` or `EMOD`: the highest level the record met |
+| `unmet_requirements` | the EMOD-level requirements the record did not meet; empty when `level_reached` is `EMOD` |
+| `checked_on` | the date of the check |
+| `schema_version` | the release of this schema the record was checked against |
+
+The marker is written by a validation check, not by hand. That check does not exist in
+this repository yet; the schema only defines where its result goes. The marker is
+separate from any quality score or maturity status.

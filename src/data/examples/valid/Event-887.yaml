@@ -1,4 +1,19 @@
-# Event #887 from AOP-Wiki (referenced in AOP #3)
+# Event #887 at the EMOD level: on top of the minimal requirements it has a
+# definition and a linked Assay, so it counts as validated.
 id: 887
 title: "Inhibition, mitochondrial complex I"
 short_name: "Inhibition, complex I"
+biological_organization_id:
+  term: Molecular
+definition: >-
+  A decrease in the NADH:ubiquinone oxidoreductase activity of complex I of the
+  mitochondrial electron transport chain, measured in mitochondria.
+measured_or_detected: >-
+  Complex I activity is measured spectrophotometrically as the rotenone-sensitive
+  oxidation of NADH in isolated mitochondria or submitochondrial particles.
+assays:
+  - 1
+validation:
+  level_reached: EMOD
+  checked_on: "2026-12-20"
+  schema_version: v0.2.0
