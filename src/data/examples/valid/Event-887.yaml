@@ -5,6 +5,12 @@ title: "Inhibition, mitochondrial complex I"
 short_name: "Inhibition, complex I"
 level_of_biological_organization:
   term: Molecular
+cell_term:
+  id: CL:0000255
+  label: eukaryotic cell
+subcellular_term:
+  id: GO:0005739
+  label: mitochondrion
 description: >-
   A decrease in the NADH:ubiquinone oxidoreductase activity of complex I of the
   mitochondrial electron transport chain, measured in mitochondria.

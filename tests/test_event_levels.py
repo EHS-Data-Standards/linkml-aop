@@ -64,3 +64,15 @@ def test_validation_marker():
     assert passes(marked, "MinEvent")
     marked["validation"]["level_reached"] = "PASSED"
     assert not passes(marked, "MinEvent")
+
+
+def test_location_terms():
+    """A location term is an ontology identifier and a label, from the right ontology."""
+    base = {**BASE, **LEVEL, **TEXT}
+    assert passes({**base, "cell_term": {"id": "CL:0000255", "label": "eukaryotic cell"}}, "MinEvent")
+    assert passes({**base, "organ_term": {"id": "UBERON:0002107", "label": "liver"}}, "MinEvent")
+    assert passes({**base, "subcellular_term": {"id": "GO:0005739", "label": "mitochondrion"}}, "MinEvent")
+    # the identifier is required, and must come from the field's own ontology
+    assert not passes({**base, "organ_term": {"label": "liver"}}, "MinEvent")
+    assert not passes({**base, "cell_term": {"id": "UBERON:0002107"}}, "MinEvent")
+    assert not passes({**base, "subcellular_term": {"id": "CL:0000255"}}, "MinEvent")

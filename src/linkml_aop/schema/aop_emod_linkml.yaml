@@ -19,6 +19,11 @@ prefixes:
   dcterms: http://purl.org/dc/terms/
   prov: http://www.w3.org/ns/prov#
   PATO: http://purl.obolibrary.org/obo/PATO_
+  CL: http://purl.obolibrary.org/obo/CL_
+  UBERON: http://purl.obolibrary.org/obo/UBERON_
+  GO: http://purl.obolibrary.org/obo/GO_
+  obo: http://purl.obolibrary.org/obo/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
 default_range: string
 
 imports:
@@ -188,16 +193,33 @@ classes:
       description:
         description: >-
           A description of the biological state being observed or measured, the biological compartment in which it is measured, and its general role in the biology.
-      organ_term_id:
+      organ_term:
         description: >-
-          The organ or tissue in which the Key Event takes place.
+          The organ or tissue in which the Key Event takes place, as an UBERON term.
         range: OrganTerm
         inlined: true
-      cell_term_id:
+        bindings:
+          - binds_value_of: id
+            range: AnatomicalEntityTermEnum
+            obligation_level: REQUIRED
+      cell_term:
         description: >-
-          The cell type in which the Key Event takes place.
+          The cell type in which the Key Event takes place, as a Cell Ontology term.
         range: CellTerm
         inlined: true
+        bindings:
+          - binds_value_of: id
+            range: CellTypeTermEnum
+            obligation_level: REQUIRED
+      subcellular_term:
+        description: >-
+          The location inside the cell at which the Key Event takes place, as a Gene Ontology cellular component term.
+        range: SubcellularTerm
+        inlined: true
+        bindings:
+          - binds_value_of: id
+            range: CellularComponentTermEnum
+            obligation_level: REQUIRED
       completion_score:
         description: >-
           Calculated metric indicating how complete the Key Event documentation is.
@@ -275,6 +297,40 @@ classes:
         required: true
       assays:
         required: true
+  OntologyTerm:
+    abstract: true
+    description: >-
+      A reference to a term in an ontology: its identifier and its label. This is how the schema records where an Event takes place. It follows the Term class of the DisMech schema.
+    attributes:
+      id:
+        description: >-
+          The identifier of the term, as a CURIE: the ontology's prefix, a colon, and the term's number. For example CL:0000255.
+        range: uriorcurie
+        required: true
+      label:
+        description: >-
+          The human-readable label of the term in its ontology. For example "eukaryotic cell".
+  CellTerm:
+    is_a: OntologyTerm
+    description: >-
+      A cell type, as a term of the Cell Ontology (CL).
+    slot_usage:
+      id:
+        pattern: "^CL:\\d+$"
+  OrganTerm:
+    is_a: OntologyTerm
+    description: >-
+      An organ or tissue, as a term of the Uber-anatomy ontology (UBERON).
+    slot_usage:
+      id:
+        pattern: "^UBERON:\\d+$"
+  SubcellularTerm:
+    is_a: OntologyTerm
+    description: >-
+      A location inside the cell, as a cellular component term of the Gene Ontology (GO).
+    slot_usage:
+      id:
+        pattern: "^GO:\\d+$"
   ValidationResult:
     description: >-
       The validation marker carried by a record: which level of the schema the record reached when it was last checked, and why it did not reach the next one. It is separate from any quality score or maturity status.
@@ -764,19 +820,6 @@ classes:
       citations:
         multivalued: true
         range: Citation
-  CellTerm:
-    slots:
-      - created_at
-      - updated_at
-    attributes:
-      id:
-        range: integer
-      source_id:
-      term:
-      official_name:
-      source:
-      description:
-      url:
   ConfidenceLevel:
     slots:
       - created_at
@@ -969,19 +1012,6 @@ classes:
       description:
       sort:
         range: integer
-  OrganTerm:
-    slots:
-      - created_at
-      - updated_at
-    attributes:
-      id:
-        range: integer
-      source_id:
-      term:
-      official_name:
-      source:
-      description:
-      url:
   KeRelationshipToLifeStage:
     slots:
       - created_at
@@ -1538,3 +1568,33 @@ enums:
       EMOD:
         description: >-
           The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.
+  CellTypeTermEnum:
+    description: >-
+      Any term of the Cell Ontology.
+    reachable_from:
+      source_ontology: obo:cl
+      source_nodes:
+        - CL:0000000
+      is_direct: false
+      relationship_types:
+        - rdfs:subClassOf
+  AnatomicalEntityTermEnum:
+    description: >-
+      Any anatomical entity in UBERON.
+    reachable_from:
+      source_ontology: obo:uberon
+      source_nodes:
+        - UBERON:0001062
+      is_direct: false
+      relationship_types:
+        - rdfs:subClassOf
+  CellularComponentTermEnum:
+    description: >-
+      Any cellular component in the Gene Ontology.
+    reachable_from:
+      source_ontology: obo:go
+      source_nodes:
+        - GO:0005575
+      is_direct: false
+      relationship_types:
+        - rdfs:subClassOf

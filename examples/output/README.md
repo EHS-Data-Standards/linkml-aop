@@ -14,6 +14,9 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
 ```yaml
 assays:
 - 1
+cell_term:
+  id: CL:0000255
+  label: eukaryotic cell
 description: A decrease in the NADH:ubiquinone oxidoreductase activity of complex
   I of the mitochondrial electron transport chain, measured in mitochondria.
 id: 887
@@ -22,6 +25,9 @@ level_of_biological_organization:
 measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
 short_name: Inhibition, complex I
+subcellular_term:
+  id: GO:0005739
+  label: mitochondrion
 title: Inhibition, mitochondrial complex I
 validation:
   checked_on: '2026-12-20'

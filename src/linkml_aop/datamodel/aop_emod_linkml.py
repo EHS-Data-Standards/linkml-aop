@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T06:43:34
+# Generation date: 2026-12-20T06:50:14
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -56,18 +56,23 @@ from rdflib import (
     URIRef
 )
 
-from linkml_runtime.linkml_model.types import Boolean, Date, Datetime, Float, Integer, String
-from linkml_runtime.utils.metamodelcore import Bool, XSDDate, XSDDateTime
+from linkml_runtime.linkml_model.types import Boolean, Date, Datetime, Float, Integer, String, Uriorcurie
+from linkml_runtime.utils.metamodelcore import Bool, URIorCURIE, XSDDate, XSDDateTime
 
 metamodel_version = "1.7.0"
 version = None
 
 # Namespaces
+CL = CurieNamespace('CL', 'http://purl.obolibrary.org/obo/CL_')
+GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
 PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
+UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
 FOAF = CurieNamespace('foaf', 'http://xmlns.com/foaf/0.1/')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
+OBO = CurieNamespace('obo', 'http://purl.obolibrary.org/obo/')
 PROV = CurieNamespace('prov', 'http://www.w3.org/ns/prov#')
+RDFS = CurieNamespace('rdfs', 'http://www.w3.org/2000/01/rdf-schema#')
 SCHEMA = CurieNamespace('schema', 'http://schema.org/')
 XSD = CurieNamespace('xsd', 'http://www.w3.org/2001/XMLSchema#')
 DEFAULT_ = CurieNamespace('', 'http://example.org/aopwiki-emod/')
@@ -407,8 +412,9 @@ class MinEvent(YAMLRoot):
     examples_using_ao: Optional[str] = None
     references: Optional[str] = None
     description: Optional[str] = None
-    organ_term_id: Optional[Union[dict, "OrganTerm"]] = None
-    cell_term_id: Optional[Union[dict, "CellTerm"]] = None
+    organ_term: Optional[Union[dict, "OrganTerm"]] = None
+    cell_term: Optional[Union[dict, "CellTerm"]] = None
+    subcellular_term: Optional[Union[dict, "SubcellularTerm"]] = None
     completion_score: Optional[float] = None
     integration_score: Optional[float] = None
     has_method_text: Optional[str] = None
@@ -472,11 +478,14 @@ class MinEvent(YAMLRoot):
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
-        if self.organ_term_id is not None and not isinstance(self.organ_term_id, OrganTerm):
-            self.organ_term_id = OrganTerm(**as_dict(self.organ_term_id))
+        if self.organ_term is not None and not isinstance(self.organ_term, OrganTerm):
+            self.organ_term = OrganTerm(**as_dict(self.organ_term))
 
-        if self.cell_term_id is not None and not isinstance(self.cell_term_id, CellTerm):
-            self.cell_term_id = CellTerm(**as_dict(self.cell_term_id))
+        if self.cell_term is not None and not isinstance(self.cell_term, CellTerm):
+            self.cell_term = CellTerm(**as_dict(self.cell_term))
+
+        if self.subcellular_term is not None and not isinstance(self.subcellular_term, SubcellularTerm):
+            self.subcellular_term = SubcellularTerm(**as_dict(self.subcellular_term))
 
         if self.completion_score is not None and not isinstance(self.completion_score, float):
             self.completion_score = float(self.completion_score)
@@ -589,6 +598,103 @@ class Event(MinEvent):
         if not isinstance(self.assays, list):
             self.assays = [self.assays] if self.assays is not None else []
         self.assays = [v if isinstance(v, AssayId) else AssayId(v) for v in self.assays]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class OntologyTerm(YAMLRoot):
+    """
+    A reference to a term in an ontology: its identifier and its label. This is how the schema records where an Event
+    takes place. It follows the Term class of the DisMech schema.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/OntologyTerm")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "OntologyTerm"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/OntologyTerm")
+
+    id: Union[str, URIorCURIE] = None
+    label: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, URIorCURIE):
+            self.id = URIorCURIE(self.id)
+
+        if self.label is not None and not isinstance(self.label, str):
+            self.label = str(self.label)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class CellTerm(OntologyTerm):
+    """
+    A cell type, as a term of the Cell Ontology (CL).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/CellTerm")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "CellTerm"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/CellTerm")
+
+    id: Union[str, URIorCURIE] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, URIorCURIE):
+            self.id = URIorCURIE(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class OrganTerm(OntologyTerm):
+    """
+    An organ or tissue, as a term of the Uber-anatomy ontology (UBERON).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/OrganTerm")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "OrganTerm"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/OrganTerm")
+
+    id: Union[str, URIorCURIE] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, URIorCURIE):
+            self.id = URIorCURIE(self.id)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SubcellularTerm(OntologyTerm):
+    """
+    A location inside the cell, as a cellular component term of the Gene Ontology (GO).
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/SubcellularTerm")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "SubcellularTerm"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/SubcellularTerm")
+
+    id: Union[str, URIorCURIE] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, URIorCURIE):
+            self.id = URIorCURIE(self.id)
 
         super().__post_init__(**kwargs)
 
@@ -1684,56 +1790,6 @@ class BioTargetFamily(YAMLRoot):
 
 
 @dataclass(repr=False)
-class CellTerm(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/CellTerm")
-    class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "CellTerm"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/CellTerm")
-
-    created_at: Optional[Union[str, XSDDateTime]] = None
-    updated_at: Optional[Union[str, XSDDateTime]] = None
-    id: Optional[int] = None
-    source_id: Optional[str] = None
-    term: Optional[str] = None
-    official_name: Optional[str] = None
-    source: Optional[str] = None
-    description: Optional[str] = None
-    url: Optional[str] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
-            self.created_at = XSDDateTime(self.created_at)
-
-        if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
-            self.updated_at = XSDDateTime(self.updated_at)
-
-        if self.id is not None and not isinstance(self.id, int):
-            self.id = int(self.id)
-
-        if self.source_id is not None and not isinstance(self.source_id, str):
-            self.source_id = str(self.source_id)
-
-        if self.term is not None and not isinstance(self.term, str):
-            self.term = str(self.term)
-
-        if self.official_name is not None and not isinstance(self.official_name, str):
-            self.official_name = str(self.official_name)
-
-        if self.source is not None and not isinstance(self.source, str):
-            self.source = str(self.source)
-
-        if self.description is not None and not isinstance(self.description, str):
-            self.description = str(self.description)
-
-        if self.url is not None and not isinstance(self.url, str):
-            self.url = str(self.url)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class ConfidenceLevel(YAMLRoot):
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1955,9 +2011,7 @@ class ExperimentSetup(YAMLRoot):
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
-        if not isinstance(self.cell_terms, list):
-            self.cell_terms = [self.cell_terms] if self.cell_terms is not None else []
-        self.cell_terms = [v if isinstance(v, CellTerm) else CellTerm(**as_dict(v)) for v in self.cell_terms]
+        self._normalize_inlined_as_list(slot_name="cell_terms", slot_type=CellTerm, key_name="id", keyed=False)
 
         super().__post_init__(**kwargs)
 
@@ -2291,56 +2345,6 @@ class OecdStatus(YAMLRoot):
 
         if self.sort is not None and not isinstance(self.sort, int):
             self.sort = int(self.sort)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class OrganTerm(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/OrganTerm")
-    class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "OrganTerm"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/OrganTerm")
-
-    created_at: Optional[Union[str, XSDDateTime]] = None
-    updated_at: Optional[Union[str, XSDDateTime]] = None
-    id: Optional[int] = None
-    source_id: Optional[str] = None
-    term: Optional[str] = None
-    official_name: Optional[str] = None
-    source: Optional[str] = None
-    description: Optional[str] = None
-    url: Optional[str] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
-            self.created_at = XSDDateTime(self.created_at)
-
-        if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
-            self.updated_at = XSDDateTime(self.updated_at)
-
-        if self.id is not None and not isinstance(self.id, int):
-            self.id = int(self.id)
-
-        if self.source_id is not None and not isinstance(self.source_id, str):
-            self.source_id = str(self.source_id)
-
-        if self.term is not None and not isinstance(self.term, str):
-            self.term = str(self.term)
-
-        if self.official_name is not None and not isinstance(self.official_name, str):
-            self.official_name = str(self.official_name)
-
-        if self.source is not None and not isinstance(self.source, str):
-            self.source = str(self.source)
-
-        if self.description is not None and not isinstance(self.description, str):
-            self.description = str(self.description)
-
-        if self.url is not None and not isinstance(self.url, str):
-            self.url = str(self.url)
 
         super().__post_init__(**kwargs)
 
@@ -3203,6 +3207,33 @@ class ValidationLevelEnum(EnumDefinitionImpl):
         name="ValidationLevelEnum",
     )
 
+class CellTypeTermEnum(EnumDefinitionImpl):
+    """
+    Any term of the Cell Ontology.
+    """
+    _defn = EnumDefinition(
+        name="CellTypeTermEnum",
+        description="Any term of the Cell Ontology.",
+    )
+
+class AnatomicalEntityTermEnum(EnumDefinitionImpl):
+    """
+    Any anatomical entity in UBERON.
+    """
+    _defn = EnumDefinition(
+        name="AnatomicalEntityTermEnum",
+        description="Any anatomical entity in UBERON.",
+    )
+
+class CellularComponentTermEnum(EnumDefinitionImpl):
+    """
+    Any cellular component in the Gene Ontology.
+    """
+    _defn = EnumDefinition(
+        name="CellularComponentTermEnum",
+        description="Any cellular component in the Gene Ontology.",
+    )
+
 # Slots
 class slots:
     pass
@@ -3357,11 +3388,14 @@ slots.minEvent__references = Slot(uri=DEFAULT_.references, name="minEvent__refer
 slots.minEvent__description = Slot(uri=DEFAULT_.description, name="minEvent__description", curie=DEFAULT_.curie('description'),
                    model_uri=DEFAULT_.minEvent__description, domain=None, range=Optional[str])
 
-slots.minEvent__organ_term_id = Slot(uri=DEFAULT_.organ_term_id, name="minEvent__organ_term_id", curie=DEFAULT_.curie('organ_term_id'),
-                   model_uri=DEFAULT_.minEvent__organ_term_id, domain=None, range=Optional[Union[dict, OrganTerm]])
+slots.minEvent__organ_term = Slot(uri=DEFAULT_.organ_term, name="minEvent__organ_term", curie=DEFAULT_.curie('organ_term'),
+                   model_uri=DEFAULT_.minEvent__organ_term, domain=None, range=Optional[Union[dict, OrganTerm]])
 
-slots.minEvent__cell_term_id = Slot(uri=DEFAULT_.cell_term_id, name="minEvent__cell_term_id", curie=DEFAULT_.curie('cell_term_id'),
-                   model_uri=DEFAULT_.minEvent__cell_term_id, domain=None, range=Optional[Union[dict, CellTerm]])
+slots.minEvent__cell_term = Slot(uri=DEFAULT_.cell_term, name="minEvent__cell_term", curie=DEFAULT_.curie('cell_term'),
+                   model_uri=DEFAULT_.minEvent__cell_term, domain=None, range=Optional[Union[dict, CellTerm]])
+
+slots.minEvent__subcellular_term = Slot(uri=DEFAULT_.subcellular_term, name="minEvent__subcellular_term", curie=DEFAULT_.curie('subcellular_term'),
+                   model_uri=DEFAULT_.minEvent__subcellular_term, domain=None, range=Optional[Union[dict, SubcellularTerm]])
 
 slots.minEvent__completion_score = Slot(uri=DEFAULT_.completion_score, name="minEvent__completion_score", curie=DEFAULT_.curie('completion_score'),
                    model_uri=DEFAULT_.minEvent__completion_score, domain=None, range=Optional[float])
@@ -3410,6 +3444,12 @@ slots.minEvent__sexes = Slot(uri=DEFAULT_.sexes, name="minEvent__sexes", curie=D
 
 slots.minEvent__taxons = Slot(uri=DEFAULT_.taxons, name="minEvent__taxons", curie=DEFAULT_.curie('taxons'),
                    model_uri=DEFAULT_.minEvent__taxons, domain=None, range=Optional[Union[dict[Union[int, EventToTaxonId], Union[dict, EventToTaxon]], list[Union[dict, EventToTaxon]]]])
+
+slots.ontologyTerm__id = Slot(uri=DEFAULT_.id, name="ontologyTerm__id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.ontologyTerm__id, domain=None, range=Union[str, URIorCURIE])
+
+slots.ontologyTerm__label = Slot(uri=DEFAULT_.label, name="ontologyTerm__label", curie=DEFAULT_.curie('label'),
+                   model_uri=DEFAULT_.ontologyTerm__label, domain=None, range=Optional[str])
 
 slots.validationResult__level_reached = Slot(uri=DEFAULT_.level_reached, name="validationResult__level_reached", curie=DEFAULT_.curie('level_reached'),
                    model_uri=DEFAULT_.validationResult__level_reached, domain=None, range=Union[str, "ValidationLevelEnum"])
@@ -3837,27 +3877,6 @@ slots.bioTargetFamily__events = Slot(uri=DEFAULT_.events, name="bioTargetFamily_
 slots.bioTargetFamily__citations = Slot(uri=DEFAULT_.citations, name="bioTargetFamily__citations", curie=DEFAULT_.curie('citations'),
                    model_uri=DEFAULT_.bioTargetFamily__citations, domain=None, range=Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]])
 
-slots.cellTerm__id = Slot(uri=DEFAULT_.id, name="cellTerm__id", curie=DEFAULT_.curie('id'),
-                   model_uri=DEFAULT_.cellTerm__id, domain=None, range=Optional[int])
-
-slots.cellTerm__source_id = Slot(uri=DEFAULT_.source_id, name="cellTerm__source_id", curie=DEFAULT_.curie('source_id'),
-                   model_uri=DEFAULT_.cellTerm__source_id, domain=None, range=Optional[str])
-
-slots.cellTerm__term = Slot(uri=DEFAULT_.term, name="cellTerm__term", curie=DEFAULT_.curie('term'),
-                   model_uri=DEFAULT_.cellTerm__term, domain=None, range=Optional[str])
-
-slots.cellTerm__official_name = Slot(uri=DEFAULT_.official_name, name="cellTerm__official_name", curie=DEFAULT_.curie('official_name'),
-                   model_uri=DEFAULT_.cellTerm__official_name, domain=None, range=Optional[str])
-
-slots.cellTerm__source = Slot(uri=DEFAULT_.source, name="cellTerm__source", curie=DEFAULT_.curie('source'),
-                   model_uri=DEFAULT_.cellTerm__source, domain=None, range=Optional[str])
-
-slots.cellTerm__description = Slot(uri=DEFAULT_.description, name="cellTerm__description", curie=DEFAULT_.curie('description'),
-                   model_uri=DEFAULT_.cellTerm__description, domain=None, range=Optional[str])
-
-slots.cellTerm__url = Slot(uri=DEFAULT_.url, name="cellTerm__url", curie=DEFAULT_.curie('url'),
-                   model_uri=DEFAULT_.cellTerm__url, domain=None, range=Optional[str])
-
 slots.confidenceLevel__id = Slot(uri=DEFAULT_.id, name="confidenceLevel__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.confidenceLevel__id, domain=None, range=Optional[int])
 
@@ -4038,27 +4057,6 @@ slots.oecdStatus__description = Slot(uri=DEFAULT_.description, name="oecdStatus_
 slots.oecdStatus__sort = Slot(uri=DEFAULT_.sort, name="oecdStatus__sort", curie=DEFAULT_.curie('sort'),
                    model_uri=DEFAULT_.oecdStatus__sort, domain=None, range=Optional[int])
 
-slots.organTerm__id = Slot(uri=DEFAULT_.id, name="organTerm__id", curie=DEFAULT_.curie('id'),
-                   model_uri=DEFAULT_.organTerm__id, domain=None, range=Optional[int])
-
-slots.organTerm__source_id = Slot(uri=DEFAULT_.source_id, name="organTerm__source_id", curie=DEFAULT_.curie('source_id'),
-                   model_uri=DEFAULT_.organTerm__source_id, domain=None, range=Optional[str])
-
-slots.organTerm__term = Slot(uri=DEFAULT_.term, name="organTerm__term", curie=DEFAULT_.curie('term'),
-                   model_uri=DEFAULT_.organTerm__term, domain=None, range=Optional[str])
-
-slots.organTerm__official_name = Slot(uri=DEFAULT_.official_name, name="organTerm__official_name", curie=DEFAULT_.curie('official_name'),
-                   model_uri=DEFAULT_.organTerm__official_name, domain=None, range=Optional[str])
-
-slots.organTerm__source = Slot(uri=DEFAULT_.source, name="organTerm__source", curie=DEFAULT_.curie('source'),
-                   model_uri=DEFAULT_.organTerm__source, domain=None, range=Optional[str])
-
-slots.organTerm__description = Slot(uri=DEFAULT_.description, name="organTerm__description", curie=DEFAULT_.curie('description'),
-                   model_uri=DEFAULT_.organTerm__description, domain=None, range=Optional[str])
-
-slots.organTerm__url = Slot(uri=DEFAULT_.url, name="organTerm__url", curie=DEFAULT_.curie('url'),
-                   model_uri=DEFAULT_.organTerm__url, domain=None, range=Optional[str])
-
 slots.keRelationshipToLifeStage__id = Slot(uri=DEFAULT_.id, name="keRelationshipToLifeStage__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.keRelationshipToLifeStage__id, domain=None, range=URIRef)
 
@@ -4163,4 +4161,16 @@ slots.Event_description = Slot(uri=DEFAULT_.description, name="Event_description
 
 slots.Event_assays = Slot(uri=DEFAULT_.assays, name="Event_assays", curie=DEFAULT_.curie('assays'),
                    model_uri=DEFAULT_.Event_assays, domain=Event, range=Union[Union[int, AssayId], list[Union[int, AssayId]]])
+
+slots.CellTerm_id = Slot(uri=DEFAULT_.id, name="CellTerm_id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.CellTerm_id, domain=CellTerm, range=Union[str, URIorCURIE],
+                   pattern=re.compile(r'^CL:\d+$'))
+
+slots.OrganTerm_id = Slot(uri=DEFAULT_.id, name="OrganTerm_id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.OrganTerm_id, domain=OrganTerm, range=Union[str, URIorCURIE],
+                   pattern=re.compile(r'^UBERON:\d+$'))
+
+slots.SubcellularTerm_id = Slot(uri=DEFAULT_.id, name="SubcellularTerm_id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.SubcellularTerm_id, domain=SubcellularTerm, range=Union[str, URIorCURIE],
+                   pattern=re.compile(r'^GO:\d+$'))
 
