@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T07:09:10
+# Generation date: 2026-12-20T08:02:40
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -3177,20 +3177,20 @@ class ValidationLevelEnum(EnumDefinitionImpl):
 
 class CellTypeEnum(EnumDefinitionImpl):
     """
-    Cell types in the Cell Ontology (CL), rooted at its top term, cell.
+    Cell types in the Cell Ontology (CL): its top term, cell, and everything under it.
     """
     _defn = EnumDefinition(
         name="CellTypeEnum",
-        description="Cell types in the Cell Ontology (CL), rooted at its top term, cell.",
+        description="Cell types in the Cell Ontology (CL): its top term, cell, and everything under it.",
     )
 
 class AnatomicalStructureEnum(EnumDefinitionImpl):
     """
-    Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.
+    Anatomical entities in UBERON: organs, tissues and body systems alike, and their parts.
     """
     _defn = EnumDefinition(
         name="AnatomicalStructureEnum",
-        description="Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.",
+        description="Anatomical entities in UBERON: organs, tissues and body systems alike, and their parts.",
     )
 
 class CellularComponentEnum(EnumDefinitionImpl):

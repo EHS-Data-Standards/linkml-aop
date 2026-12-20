@@ -1,5 +1,5 @@
 # A MinEvent at the Tissue level, located by an organ term. The term's id sits under
-# UBERON "multicellular anatomical structure", which the organ_term field is bound to.
+# UBERON "anatomical entity", which the organ_term field is bound to.
 id: 459
 title: "Increase, Liver steatosis"
 level_of_biological_organization: Tissue
