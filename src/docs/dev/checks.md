@@ -39,7 +39,9 @@ subcellular term that names a biological process.
 Terms are looked up from the Ontology Lookup Service, as set in
 `oak_config.yaml`, so this recipe needs network access. `just test` runs the same
 check on the valid example records offline, from the lookups recorded in
-`term_cache/`. After changing a term in an example, run `just refresh-term-cache`.
+`term_cache/`. After changing a term in an example, run `just refresh-term-cache`, which adds
+the terms that are missing and leaves the rest alone. `just rebuild-term-cache`
+looks every term up again.
 
 ## AOP rules
 
