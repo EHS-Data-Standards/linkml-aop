@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T23:08:20
+# Generation date: 2026-12-20T23:21:34
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -931,8 +931,8 @@ class KeRelationship(YAMLRoot):
     id: Union[int, KeRelationshipId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    upstream_event_id: Optional[Union[int, MinEventId]] = None
-    downstream_event_id: Optional[Union[int, MinEventId]] = None
+    upstream_event_id: Optional[Union[int, CandidateEventId]] = None
+    downstream_event_id: Optional[Union[int, CandidateEventId]] = None
     how_it_works: Optional[str] = None
     biological_plausibility: Optional[str] = None
     empirical_support: Optional[str] = None
@@ -967,11 +967,11 @@ class KeRelationship(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.upstream_event_id is not None and not isinstance(self.upstream_event_id, MinEventId):
-            self.upstream_event_id = MinEventId(self.upstream_event_id)
+        if self.upstream_event_id is not None and not isinstance(self.upstream_event_id, CandidateEventId):
+            self.upstream_event_id = CandidateEventId(self.upstream_event_id)
 
-        if self.downstream_event_id is not None and not isinstance(self.downstream_event_id, MinEventId):
-            self.downstream_event_id = MinEventId(self.downstream_event_id)
+        if self.downstream_event_id is not None and not isinstance(self.downstream_event_id, CandidateEventId):
+            self.downstream_event_id = CandidateEventId(self.downstream_event_id)
 
         if self.how_it_works is not None and not isinstance(self.how_it_works, str):
             self.how_it_works = str(self.how_it_works)
@@ -1067,7 +1067,7 @@ class Assay(YAMLRoot):
     objects: Optional[Union[Union[dict, "BiologicalObject"], list[Union[dict, "BiologicalObject"]]]] = empty_list()
     processes: Optional[Union[Union[dict, "BiologicalProcess"], list[Union[dict, "BiologicalProcess"]]]] = empty_list()
     taxon_terms: Optional[Union[Union[dict, "TaxonTerm"], list[Union[dict, "TaxonTerm"]]]] = empty_list()
-    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
+    events: Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]] = empty_list()
     bio_target_families: Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]] = empty_list()
     aops: Optional[Union[Union[int, AopId], list[Union[int, AopId]]]] = empty_list()
     citations: Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]] = empty_list()
@@ -1118,7 +1118,7 @@ class Assay(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
+        self.events = [v if isinstance(v, CandidateEventId) else CandidateEventId(v) for v in self.events]
 
         if not isinstance(self.bio_target_families, list):
             self.bio_target_families = [self.bio_target_families] if self.bio_target_families is not None else []
@@ -1163,7 +1163,7 @@ class Observation(YAMLRoot):
     phenotype: Optional[str] = None
     experiment_setup_id: Optional[Union[dict, "ExperimentSetup"]] = None
     biological_object_str: Optional[str] = None
-    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
+    events: Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]] = empty_list()
     citations: Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -1204,7 +1204,7 @@ class Observation(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
+        self.events = [v if isinstance(v, CandidateEventId) else CandidateEventId(v) for v in self.events]
 
         if not isinstance(self.citations, list):
             self.citations = [self.citations] if self.citations is not None else []
@@ -1593,7 +1593,7 @@ class AopToEvent(YAMLRoot):
     updated_at: Optional[Union[str, XSDDateTime]] = None
     id: Optional[int] = None
     aop_id: Optional[Union[int, AopId]] = None
-    event_id: Optional[Union[int, MinEventId]] = None
+    event_id: Optional[Union[int, CandidateEventId]] = None
     type: Optional[Union[str, "KeyEventTypeEnum"]] = None
     essentiality_id: Optional[Union[dict, "ConfidenceLevel"]] = None
     row_order: Optional[int] = None
@@ -1612,8 +1612,8 @@ class AopToEvent(YAMLRoot):
         if self.aop_id is not None and not isinstance(self.aop_id, AopId):
             self.aop_id = AopId(self.aop_id)
 
-        if self.event_id is not None and not isinstance(self.event_id, MinEventId):
-            self.event_id = MinEventId(self.event_id)
+        if self.event_id is not None and not isinstance(self.event_id, CandidateEventId):
+            self.event_id = CandidateEventId(self.event_id)
 
         if self.type is not None and not isinstance(self.type, KeyEventTypeEnum):
             self.type = KeyEventTypeEnum(self.type)
@@ -1894,7 +1894,7 @@ class BioTargetFamily(YAMLRoot):
     updated_at: Optional[Union[str, XSDDateTime]] = None
     name: Optional[str] = None
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
-    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
+    events: Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]] = empty_list()
     citations: Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -1918,7 +1918,7 @@ class BioTargetFamily(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
+        self.events = [v if isinstance(v, CandidateEventId) else CandidateEventId(v) for v in self.events]
 
         if not isinstance(self.citations, list):
             self.citations = [self.citations] if self.citations is not None else []
@@ -2003,7 +2003,7 @@ class EventToLifeStage(YAMLRoot):
     id: Union[int, EventToLifeStageId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    event_id: Optional[Union[dict, MinEvent]] = None
+    event_id: Optional[Union[dict, CandidateEvent]] = None
     life_stage_term_id: Optional[Union[dict, "LifeStageTerm"]] = None
     confidence_id: Optional[Union[dict, ConfidenceLevel]] = None
 
@@ -2019,8 +2019,8 @@ class EventToLifeStage(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.event_id is not None and not isinstance(self.event_id, MinEvent):
-            self.event_id = MinEvent(**as_dict(self.event_id))
+        if self.event_id is not None and not isinstance(self.event_id, CandidateEvent):
+            self.event_id = CandidateEvent(**as_dict(self.event_id))
 
         if self.life_stage_term_id is not None and not isinstance(self.life_stage_term_id, LifeStageTerm):
             self.life_stage_term_id = LifeStageTerm(**as_dict(self.life_stage_term_id))
@@ -2043,7 +2043,7 @@ class EventToSex(YAMLRoot):
     id: Union[int, EventToSexId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    event_id: Optional[Union[dict, MinEvent]] = None
+    event_id: Optional[Union[dict, CandidateEvent]] = None
     sex_term_id: Optional[Union[dict, "SexTerm"]] = None
     confidence_id: Optional[Union[dict, ConfidenceLevel]] = None
 
@@ -2059,8 +2059,8 @@ class EventToSex(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.event_id is not None and not isinstance(self.event_id, MinEvent):
-            self.event_id = MinEvent(**as_dict(self.event_id))
+        if self.event_id is not None and not isinstance(self.event_id, CandidateEvent):
+            self.event_id = CandidateEvent(**as_dict(self.event_id))
 
         if self.sex_term_id is not None and not isinstance(self.sex_term_id, SexTerm):
             self.sex_term_id = SexTerm(**as_dict(self.sex_term_id))
@@ -2083,7 +2083,7 @@ class EventToTaxon(YAMLRoot):
     id: Union[int, EventToTaxonId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    event_id: Optional[Union[dict, MinEvent]] = None
+    event_id: Optional[Union[dict, CandidateEvent]] = None
     taxon_term_id: Optional[Union[dict, "TaxonTerm"]] = None
     confidence_id: Optional[Union[dict, ConfidenceLevel]] = None
 
@@ -2099,8 +2099,8 @@ class EventToTaxon(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.event_id is not None and not isinstance(self.event_id, MinEvent):
-            self.event_id = MinEvent(**as_dict(self.event_id))
+        if self.event_id is not None and not isinstance(self.event_id, CandidateEvent):
+            self.event_id = CandidateEvent(**as_dict(self.event_id))
 
         if self.taxon_term_id is not None and not isinstance(self.taxon_term_id, TaxonTerm):
             self.taxon_term_id = TaxonTerm(**as_dict(self.taxon_term_id))
@@ -2313,12 +2313,12 @@ class HarmonizedEvent(YAMLRoot):
     id: Union[int, HarmonizedEventId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
-    source_event_id: Optional[Union[dict, MinEvent]] = None
+    source_event_id: Optional[Union[dict, CandidateEvent]] = None
     source_event_id_text: Optional[str] = None
     source_event_label: Optional[str] = None
     harmonized_label: Optional[str] = None
     harmonized_label_key: Optional[str] = None
-    harmonized_event_id: Optional[Union[dict, MinEvent]] = None
+    harmonized_event_id: Optional[Union[dict, CandidateEvent]] = None
     raw_mapping_value: Optional[str] = None
     mapping_status: Optional[str] = None
 
@@ -2334,8 +2334,8 @@ class HarmonizedEvent(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
-        if self.source_event_id is not None and not isinstance(self.source_event_id, MinEvent):
-            self.source_event_id = MinEvent(**as_dict(self.source_event_id))
+        if self.source_event_id is not None and not isinstance(self.source_event_id, CandidateEvent):
+            self.source_event_id = CandidateEvent(**as_dict(self.source_event_id))
 
         if self.source_event_id_text is not None and not isinstance(self.source_event_id_text, str):
             self.source_event_id_text = str(self.source_event_id_text)
@@ -2349,8 +2349,8 @@ class HarmonizedEvent(YAMLRoot):
         if self.harmonized_label_key is not None and not isinstance(self.harmonized_label_key, str):
             self.harmonized_label_key = str(self.harmonized_label_key)
 
-        if self.harmonized_event_id is not None and not isinstance(self.harmonized_event_id, MinEvent):
-            self.harmonized_event_id = MinEvent(**as_dict(self.harmonized_event_id))
+        if self.harmonized_event_id is not None and not isinstance(self.harmonized_event_id, CandidateEvent):
+            self.harmonized_event_id = CandidateEvent(**as_dict(self.harmonized_event_id))
 
         if self.raw_mapping_value is not None and not isinstance(self.raw_mapping_value, str):
             self.raw_mapping_value = str(self.raw_mapping_value)
@@ -2772,7 +2772,7 @@ class TestGuideline(YAMLRoot):
     full_title: Optional[str] = None
     citation_id: Optional[Union[dict, Citation]] = None
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
-    events: Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]] = empty_list()
+    events: Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -2801,7 +2801,7 @@ class TestGuideline(YAMLRoot):
 
         if not isinstance(self.events, list):
             self.events = [self.events] if self.events is not None else []
-        self.events = [v if isinstance(v, MinEventId) else MinEventId(v) for v in self.events]
+        self.events = [v if isinstance(v, CandidateEventId) else CandidateEventId(v) for v in self.events]
 
         super().__post_init__(**kwargs)
 
@@ -3714,10 +3714,10 @@ slots.keRelationship__id = Slot(uri=DEFAULT_.id, name="keRelationship__id", curi
                    model_uri=DEFAULT_.keRelationship__id, domain=None, range=URIRef)
 
 slots.keRelationship__upstream_event_id = Slot(uri=DEFAULT_.upstream_event_id, name="keRelationship__upstream_event_id", curie=DEFAULT_.curie('upstream_event_id'),
-                   model_uri=DEFAULT_.keRelationship__upstream_event_id, domain=None, range=Optional[Union[int, MinEventId]])
+                   model_uri=DEFAULT_.keRelationship__upstream_event_id, domain=None, range=Optional[Union[int, CandidateEventId]])
 
 slots.keRelationship__downstream_event_id = Slot(uri=DEFAULT_.downstream_event_id, name="keRelationship__downstream_event_id", curie=DEFAULT_.curie('downstream_event_id'),
-                   model_uri=DEFAULT_.keRelationship__downstream_event_id, domain=None, range=Optional[Union[int, MinEventId]])
+                   model_uri=DEFAULT_.keRelationship__downstream_event_id, domain=None, range=Optional[Union[int, CandidateEventId]])
 
 slots.keRelationship__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="keRelationship__how_it_works", curie=DEFAULT_.curie('how_it_works'),
                    model_uri=DEFAULT_.keRelationship__how_it_works, domain=None, range=Optional[str])
@@ -3813,7 +3813,7 @@ slots.assay__taxon_terms = Slot(uri=DEFAULT_.taxon_terms, name="assay__taxon_ter
                    model_uri=DEFAULT_.assay__taxon_terms, domain=None, range=Optional[Union[Union[dict, TaxonTerm], list[Union[dict, TaxonTerm]]]])
 
 slots.assay__events = Slot(uri=DEFAULT_.events, name="assay__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.assay__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
+                   model_uri=DEFAULT_.assay__events, domain=None, range=Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]])
 
 slots.assay__bio_target_families = Slot(uri=DEFAULT_.bio_target_families, name="assay__bio_target_families", curie=DEFAULT_.curie('bio_target_families'),
                    model_uri=DEFAULT_.assay__bio_target_families, domain=None, range=Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]])
@@ -3858,7 +3858,7 @@ slots.observation__biological_object_str = Slot(uri=DEFAULT_.biological_object_s
                    model_uri=DEFAULT_.observation__biological_object_str, domain=None, range=Optional[str])
 
 slots.observation__events = Slot(uri=DEFAULT_.events, name="observation__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.observation__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
+                   model_uri=DEFAULT_.observation__events, domain=None, range=Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]])
 
 slots.observation__citations = Slot(uri=DEFAULT_.citations, name="observation__citations", curie=DEFAULT_.curie('citations'),
                    model_uri=DEFAULT_.observation__citations, domain=None, range=Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]])
@@ -4008,7 +4008,7 @@ slots.aopToEvent__aop_id = Slot(uri=DEFAULT_.aop_id, name="aopToEvent__aop_id", 
                    model_uri=DEFAULT_.aopToEvent__aop_id, domain=None, range=Optional[Union[int, AopId]])
 
 slots.aopToEvent__event_id = Slot(uri=DEFAULT_.event_id, name="aopToEvent__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.aopToEvent__event_id, domain=None, range=Optional[Union[int, MinEventId]])
+                   model_uri=DEFAULT_.aopToEvent__event_id, domain=None, range=Optional[Union[int, CandidateEventId]])
 
 slots.aopToEvent__type = Slot(uri=DEFAULT_.type, name="aopToEvent__type", curie=DEFAULT_.curie('type'),
                    model_uri=DEFAULT_.aopToEvent__type, domain=None, range=Optional[Union[str, "KeyEventTypeEnum"]])
@@ -4113,7 +4113,7 @@ slots.bioTargetFamily__assays = Slot(uri=DEFAULT_.assays, name="bioTargetFamily_
                    model_uri=DEFAULT_.bioTargetFamily__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
 
 slots.bioTargetFamily__events = Slot(uri=DEFAULT_.events, name="bioTargetFamily__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.bioTargetFamily__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
+                   model_uri=DEFAULT_.bioTargetFamily__events, domain=None, range=Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]])
 
 slots.bioTargetFamily__citations = Slot(uri=DEFAULT_.citations, name="bioTargetFamily__citations", curie=DEFAULT_.curie('citations'),
                    model_uri=DEFAULT_.bioTargetFamily__citations, domain=None, range=Optional[Union[Union[int, CitationId], list[Union[int, CitationId]]]])
@@ -4137,7 +4137,7 @@ slots.eventToLifeStage__id = Slot(uri=DEFAULT_.id, name="eventToLifeStage__id", 
                    model_uri=DEFAULT_.eventToLifeStage__id, domain=None, range=URIRef)
 
 slots.eventToLifeStage__event_id = Slot(uri=DEFAULT_.event_id, name="eventToLifeStage__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.eventToLifeStage__event_id, domain=None, range=Optional[Union[dict, MinEvent]])
+                   model_uri=DEFAULT_.eventToLifeStage__event_id, domain=None, range=Optional[Union[dict, CandidateEvent]])
 
 slots.eventToLifeStage__life_stage_term_id = Slot(uri=DEFAULT_.life_stage_term_id, name="eventToLifeStage__life_stage_term_id", curie=DEFAULT_.curie('life_stage_term_id'),
                    model_uri=DEFAULT_.eventToLifeStage__life_stage_term_id, domain=None, range=Optional[Union[dict, LifeStageTerm]])
@@ -4149,7 +4149,7 @@ slots.eventToSex__id = Slot(uri=DEFAULT_.id, name="eventToSex__id", curie=DEFAUL
                    model_uri=DEFAULT_.eventToSex__id, domain=None, range=URIRef)
 
 slots.eventToSex__event_id = Slot(uri=DEFAULT_.event_id, name="eventToSex__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.eventToSex__event_id, domain=None, range=Optional[Union[dict, MinEvent]])
+                   model_uri=DEFAULT_.eventToSex__event_id, domain=None, range=Optional[Union[dict, CandidateEvent]])
 
 slots.eventToSex__sex_term_id = Slot(uri=DEFAULT_.sex_term_id, name="eventToSex__sex_term_id", curie=DEFAULT_.curie('sex_term_id'),
                    model_uri=DEFAULT_.eventToSex__sex_term_id, domain=None, range=Optional[Union[dict, SexTerm]])
@@ -4161,7 +4161,7 @@ slots.eventToTaxon__id = Slot(uri=DEFAULT_.id, name="eventToTaxon__id", curie=DE
                    model_uri=DEFAULT_.eventToTaxon__id, domain=None, range=URIRef)
 
 slots.eventToTaxon__event_id = Slot(uri=DEFAULT_.event_id, name="eventToTaxon__event_id", curie=DEFAULT_.curie('event_id'),
-                   model_uri=DEFAULT_.eventToTaxon__event_id, domain=None, range=Optional[Union[dict, MinEvent]])
+                   model_uri=DEFAULT_.eventToTaxon__event_id, domain=None, range=Optional[Union[dict, CandidateEvent]])
 
 slots.eventToTaxon__taxon_term_id = Slot(uri=DEFAULT_.taxon_term_id, name="eventToTaxon__taxon_term_id", curie=DEFAULT_.curie('taxon_term_id'),
                    model_uri=DEFAULT_.eventToTaxon__taxon_term_id, domain=None, range=Optional[Union[dict, TaxonTerm]])
@@ -4239,7 +4239,7 @@ slots.harmonizedEvent__id = Slot(uri=DEFAULT_.id, name="harmonizedEvent__id", cu
                    model_uri=DEFAULT_.harmonizedEvent__id, domain=None, range=URIRef)
 
 slots.harmonizedEvent__source_event_id = Slot(uri=DEFAULT_.source_event_id, name="harmonizedEvent__source_event_id", curie=DEFAULT_.curie('source_event_id'),
-                   model_uri=DEFAULT_.harmonizedEvent__source_event_id, domain=None, range=Optional[Union[dict, MinEvent]])
+                   model_uri=DEFAULT_.harmonizedEvent__source_event_id, domain=None, range=Optional[Union[dict, CandidateEvent]])
 
 slots.harmonizedEvent__source_event_id_text = Slot(uri=DEFAULT_.source_event_id_text, name="harmonizedEvent__source_event_id_text", curie=DEFAULT_.curie('source_event_id_text'),
                    model_uri=DEFAULT_.harmonizedEvent__source_event_id_text, domain=None, range=Optional[str])
@@ -4254,7 +4254,7 @@ slots.harmonizedEvent__harmonized_label_key = Slot(uri=DEFAULT_.harmonized_label
                    model_uri=DEFAULT_.harmonizedEvent__harmonized_label_key, domain=None, range=Optional[str])
 
 slots.harmonizedEvent__harmonized_event_id = Slot(uri=DEFAULT_.harmonized_event_id, name="harmonizedEvent__harmonized_event_id", curie=DEFAULT_.curie('harmonized_event_id'),
-                   model_uri=DEFAULT_.harmonizedEvent__harmonized_event_id, domain=None, range=Optional[Union[dict, MinEvent]])
+                   model_uri=DEFAULT_.harmonizedEvent__harmonized_event_id, domain=None, range=Optional[Union[dict, CandidateEvent]])
 
 slots.harmonizedEvent__raw_mapping_value = Slot(uri=DEFAULT_.raw_mapping_value, name="harmonizedEvent__raw_mapping_value", curie=DEFAULT_.curie('raw_mapping_value'),
                    model_uri=DEFAULT_.harmonizedEvent__raw_mapping_value, domain=None, range=Optional[str])
@@ -4389,7 +4389,7 @@ slots.testGuideline__assays = Slot(uri=DEFAULT_.assays, name="testGuideline__ass
                    model_uri=DEFAULT_.testGuideline__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
 
 slots.testGuideline__events = Slot(uri=DEFAULT_.events, name="testGuideline__events", curie=DEFAULT_.curie('events'),
-                   model_uri=DEFAULT_.testGuideline__events, domain=None, range=Optional[Union[Union[int, MinEventId], list[Union[int, MinEventId]]]])
+                   model_uri=DEFAULT_.testGuideline__events, domain=None, range=Optional[Union[Union[int, CandidateEventId], list[Union[int, CandidateEventId]]]])
 
 slots.user__id = Slot(uri=DEFAULT_.id, name="user__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.user__id, domain=None, range=URIRef)

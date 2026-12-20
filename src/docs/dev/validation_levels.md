@@ -18,8 +18,8 @@ version only where its two levels differ. So far that is `Event` alone.
 
 `CandidateEvent` defines every field and requires none. `MinEvent` inherits from it and
 `Event` inherits from `MinEvent`; neither adds a field, and each states only what it
-tightens, in `slot_usage`. A record at any level can therefore hold everything it has. Other classes refer to an Event with `range: MinEvent`, so
-that they can point to any stored Event, validated or not.
+tightens, in `slot_usage`. A record at any level can therefore hold everything it has. Other classes refer to an Event with `range: CandidateEvent`, so
+that they can point to any held Event, whatever level it has reached.
 
 ## What an Event must have
 
