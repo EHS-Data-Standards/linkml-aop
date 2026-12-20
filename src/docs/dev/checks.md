@@ -29,8 +29,8 @@ The bound fields are an Event's location terms:
 
 | Field | Bound to |
 | --- | --- |
-| `cell_term` | Cell Ontology, under "cell" (`CL:0000000`) |
-| `organ_term` | UBERON, under "multicellular anatomical structure" (`UBERON:0010000`), by subclass or part-of |
+| `cell_term` | Cell Ontology: "cell" (`CL:0000000`) or anything under it |
+| `organ_term` | UBERON, under "anatomical entity" (`UBERON:0001062`), by subclass or part-of |
 | `subcellular_term` | Gene Ontology, under "cellular component" (`GO:0005575`), by subclass or part-of |
 
 So a cell term whose identifier is a real UBERON term fails, as does a

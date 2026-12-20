@@ -1559,19 +1559,20 @@ enums:
           The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.
   CellTypeEnum:
     description: >-
-      Cell types in the Cell Ontology (CL), rooted at its top term, cell.
+      Cell types in the Cell Ontology (CL): its top term, cell, and everything under it.
     reachable_from:
       source_nodes:
         - CL:0000000          # cell
+      include_self: true
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
   AnatomicalStructureEnum:
     description: >-
-      Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.
+      Anatomical entities in UBERON: organs, tissues and body systems alike, and their parts.
     reachable_from:
       source_nodes:
-        - UBERON:0010000      # multicellular anatomical structure
+        - UBERON:0001062      # anatomical entity
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
