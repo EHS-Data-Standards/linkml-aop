@@ -368,7 +368,7 @@
 
 
 <h1 id="enum-celltypeenum">Enum: CellTypeEnum</h1>
-<p><em>Cell types in the Cell Ontology (CL), rooted at its top term, cell.</em></p>
+<p><em>Cell types in the Cell Ontology (CL): its top term, cell, and everything under it.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/CellTypeEnum">http://example.org/aopwiki-emod/CellTypeEnum</a></p>
 <h2 id="enumeration-source">Enumeration Source</h2>
 <p><strong>Reachable From:</strong>
@@ -384,7 +384,8 @@
 <details>
 
 <pre><code class="language-yaml">name: CellTypeEnum
-description: Cell types in the Cell Ontology (CL), rooted at its top term, cell.
+description: 'Cell types in the Cell Ontology (CL): its top term, cell, and everything
+  under it.'
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 reachable_from:
@@ -393,6 +394,7 @@ reachable_from:
   relationship_types:
   - rdfs:subClassOf
   is_direct: false
+  include_self: true
 
 </code></pre>
 
