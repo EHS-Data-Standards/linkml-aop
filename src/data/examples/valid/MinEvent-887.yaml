@@ -1,11 +1,11 @@
 # Event #887 from AOP-Wiki (referenced in AOP #3), at the minimal level: it has a
 # title, a level of biological organization, and free text on how it is measured.
-# It has no definition and no linked Assay, so it is a MinEvent but not an Event.
+# It has no description and no linked Assay, so it is a MinEvent but not an Event.
 id: 887
 title: "Inhibition, mitochondrial complex I"
 short_name: "Inhibition, complex I"
-biological_organization_id:
+level_of_biological_organization:
   term: Molecular
-measured_or_detected: >-
+measurement_method: >-
   Complex I activity is measured spectrophotometrically as the rotenone-sensitive
   oxidation of NADH in isolated mitochondria or submitochondrial particles.

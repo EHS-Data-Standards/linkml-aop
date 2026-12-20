@@ -11,21 +11,21 @@ from linkml.validator import validate
 from linkml_aop.datamodel import MAIN_SCHEMA_PATH
 
 BASE = {"id": 887, "title": "Inhibition, mitochondrial complex I"}
-LEVEL = {"biological_organization_id": {"term": "Molecular"}}
-TEXT = {"measured_or_detected": "Measured spectrophotometrically."}
+LEVEL = {"level_of_biological_organization": {"term": "Molecular"}}
+TEXT = {"measurement_method": "Measured spectrophotometrically."}
 ASSAY = {"assays": [1]}
-DEFINITION = {"definition": "A decrease in complex I activity."}
+DESCRIPTION = {"description": "A decrease in complex I activity."}
 
 # name, record, passes as MinEvent, passes as Event
 CASES = [
-    ("definition and assay", {**BASE, **LEVEL, **DEFINITION, **ASSAY}, True, True),
-    ("definition, assay and text", {**BASE, **LEVEL, **DEFINITION, **ASSAY, **TEXT}, True, True),
-    ("definition and text, no assay", {**BASE, **LEVEL, **DEFINITION, **TEXT}, True, False),
-    ("assay, no definition", {**BASE, **LEVEL, **ASSAY}, True, False),
+    ("description and assay", {**BASE, **LEVEL, **DESCRIPTION, **ASSAY}, True, True),
+    ("description, assay and text", {**BASE, **LEVEL, **DESCRIPTION, **ASSAY, **TEXT}, True, True),
+    ("description and text, no assay", {**BASE, **LEVEL, **DESCRIPTION, **TEXT}, True, False),
+    ("assay, no description", {**BASE, **LEVEL, **ASSAY}, True, False),
     ("text only", {**BASE, **LEVEL, **TEXT}, True, False),
     ("no text and no assay", {**BASE, **LEVEL}, False, False),
     ("no level", {**BASE, **TEXT}, False, False),
-    ("level without a term", {**BASE, "biological_organization_id": {}, **TEXT}, False, False),
+    ("level without a term", {**BASE, "level_of_biological_organization": {}, **TEXT}, False, False),
     ("no title", {"id": 887, **LEVEL, **TEXT}, False, False),
 ]
 
@@ -56,7 +56,7 @@ def test_validation_marker():
         **BASE, **LEVEL, **TEXT,
         "validation": {
             "level_reached": "MINIMAL",
-            "unmet_requirements": ["definition", "assays"],
+            "unmet_requirements": ["description", "assays"],
             "checked_on": "2026-12-20",
             "schema_version": "v0.2.0",
         },

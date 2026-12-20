@@ -14,14 +14,13 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
 ```yaml
 assays:
 - 1
-biological_organization_id:
-  term: Molecular
-definition: A decrease in the NADH:ubiquinone oxidoreductase activity of complex I
-  of the mitochondrial electron transport chain, measured in mitochondria.
+description: A decrease in the NADH:ubiquinone oxidoreductase activity of complex
+  I of the mitochondrial electron transport chain, measured in mitochondria.
 id: 887
-measured_or_detected: Complex I activity is measured spectrophotometrically as the
-  rotenone-sensitive oxidation of NADH in isolated mitochondria or submitochondrial
-  particles.
+level_of_biological_organization:
+  term: Molecular
+measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
+  oxidation of NADH in isolated mitochondria or submitochondrial particles.
 short_name: Inhibition, complex I
 title: Inhibition, mitochondrial complex I
 validation:
@@ -61,12 +60,11 @@ title: Inhibition of the mitochondrial complex III of nigro-striatal neurons lea
 ## MinEvent-887
 ### Input
 ```yaml
-biological_organization_id:
-  term: Molecular
 id: 887
-measured_or_detected: Complex I activity is measured spectrophotometrically as the
-  rotenone-sensitive oxidation of NADH in isolated mitochondria or submitochondrial
-  particles.
+level_of_biological_organization:
+  term: Molecular
+measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
+  oxidation of NADH in isolated mitochondria or submitochondrial particles.
 short_name: Inhibition, complex I
 title: Inhibition, mitochondrial complex I
 
@@ -76,9 +74,9 @@ title: Inhibition, mitochondrial complex I
 ```yaml
 assays:
 - 1
-biological_organization_id:
-  term: Cellular
 id: 177
+level_of_biological_organization:
+  term: Cellular
 title: Increase, Mitochondrial dysfunction
 
 ```
@@ -101,10 +99,10 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
 ## Event-887
 ### Input
 ```yaml
-biological_organization_id:
-  term: Molecular
 id: 887
-measured_or_detected: Complex I activity is measured spectrophotometrically.
+level_of_biological_organization:
+  term: Molecular
+measurement_method: Complex I activity is measured spectrophotometrically.
 title: Inhibition, mitochondrial complex I
 
 ```
@@ -121,7 +119,7 @@ id: 587
 ### Input
 ```yaml
 id: 887
-measured_or_detected: Complex I activity is measured spectrophotometrically.
+measurement_method: Complex I activity is measured spectrophotometrically.
 title: Inhibition, mitochondrial complex I
 
 ```

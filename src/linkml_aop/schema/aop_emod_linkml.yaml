@@ -135,16 +135,16 @@ classes:
         inlined_as_list: true
   MinEvent:
     description: >-
-      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.
+      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.
     slots:
       - created_at
       - updated_at
     rules:
       - description: >-
-          An Event must have a method of measurement: either free text in measured_or_detected, or at least one linked Assay. If the free text is absent, an Assay is required.
+          An Event must have a method of measurement: either free text in measurement_method, or at least one linked Assay. If the free text is absent, an Assay is required.
         preconditions:
           slot_conditions:
-            measured_or_detected:
+            measurement_method:
               value_presence: ABSENT
         postconditions:
           slot_conditions:
@@ -161,7 +161,7 @@ classes:
       short_name:
         description: >-
           A reasonable abbreviation of the Key Event title, used in labelling throughout AOP-Wiki.
-      biological_organization_id:
+      level_of_biological_organization:
         description: >-
           The level of biological organization at which the Key Event occurs (e.g., molecular, cellular, tissue, organ, organism).
         range: LevelOfBiologicalOrganization
@@ -170,7 +170,7 @@ classes:
       how_it_works:
         description: >-
           The mechanistic basis explaining how perturbation of this Key Event leads to downstream effects.
-      measured_or_detected:
+      measurement_method:
         description: >-
           A description of the type(s) of measurements that can be employed to evaluate the Key Event and the relative level of scientific confidence in those measurements.
       supporting_tax_evidence:
@@ -185,7 +185,7 @@ classes:
       references:
         description: >-
           Literature cited in support of this Key Event description.
-      definition:
+      description:
         description: >-
           A description of the biological state being observed or measured, the biological compartment in which it is measured, and its general role in the biology.
       organ_term_id:
@@ -269,9 +269,9 @@ classes:
       An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in an open system: the exposure of a population to a pollutant in air or water is not the same as an AOP Event. Such real-world exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence separate from what is inferred.
 
 
-      This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits every attribute from MinEvent and tightens two of them: an Event must also have a definition and at least one linked Assay. Free text on how the Event is measured is enough for a MinEvent but not for an Event. The EMOD level is built up in stages, and further requirements will be added to it.
+      This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits every attribute from MinEvent and tightens two of them: an Event must also have a description and at least one linked Assay. Free text on how the Event is measured is enough for a MinEvent but not for an Event. The EMOD level is built up in stages, and further requirements will be added to it.
     slot_usage:
-      definition:
+      description:
         required: true
       assays:
         required: true

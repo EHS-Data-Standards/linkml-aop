@@ -1,7 +1,7 @@
-# A valid MinEvent that is not an Event: it has no definition and no linked Assay.
+# A valid MinEvent that is not an Event: it has no description and no linked Assay.
 id: 887
 title: "Inhibition, mitochondrial complex I"
-biological_organization_id:
+level_of_biological_organization:
   term: Molecular
-measured_or_detected: >-
+measurement_method: >-
   Complex I activity is measured spectrophotometrically.
