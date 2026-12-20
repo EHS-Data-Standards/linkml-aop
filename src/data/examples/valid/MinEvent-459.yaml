@@ -1,0 +1,10 @@
+# A MinEvent at the Tissue level, located by an organ term. The term's id sits under
+# UBERON "anatomical entity", which the organ_term field is bound to.
+id: 459
+title: "Increase, Liver steatosis"
+level_of_biological_organization: Tissue
+organ_term:
+  id: UBERON:0002107
+  label: liver
+measurement_method: >-
+  Fat accumulation in liver tissue is scored on stained histological sections.

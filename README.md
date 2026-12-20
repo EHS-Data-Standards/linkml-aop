@@ -24,9 +24,22 @@ A LinkML schema for Adverse Outcome Pathways, with EMOD - Evidence Model - expan
 [`src/linkml_aop/schema/aop_emod_linkml.yaml`](src/linkml_aop/schema/aop_emod_linkml.yaml) is edited directly.
 
 1. Edit the schema file.
-2. If you added or changed the `meaning` of an enum value (an ontology term), run `just refresh-term-cache`
-   so that `just test` can check it. This needs network access.
+2. If you added or changed the `meaning` of an enum value (an ontology term), or an ontology term in an
+   example record, run `just refresh-term-cache` so that `just test` can check it. This needs network access.
 3. Run `just test`.
+
+## Checks that go with the schema
+
+Besides validating a record against the schema, three checks take schema-shaped records:
+
+* `just validate-terms Event <files>`: each ontology term exists, has the right label, and sits in the
+  branch its field is bound to.
+* `just check-aops <aops> <events>`: one Molecular Initiating Event, at the Molecular level; at most one
+  Adverse Outcome per level.
+* `just check-event-levels <events>`: a screening report on each Event's level of biological organization
+  against its own description.
+
+See [src/docs/dev/checks.md](src/docs/dev/checks.md).
 
 ### History: the EMOD 3.0 curation pipeline
 

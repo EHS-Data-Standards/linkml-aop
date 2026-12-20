@@ -11,13 +11,50 @@ curate-from-emod-3-0 date="09-18-2026" output=(emod_pipeline / "output/aop_emod_
     mkdir -p {{parent_directory(output)}}
     python3 {{emod_pipeline}}/curate_emod_linkml.py {{emod_pipeline}}/inputs/schemauto_generated_emod_linkml_{{date}}.yml {{output}}
 
-# Check that each enum value's `meaning` names an existing ontology term with the same
-# label. Runs offline, against the labels recorded in term_cache/, so that `just test`
-# needs no network. After adding or changing a meaning, run `just refresh-term-cache`.
+term_validator := "uvx linkml-term-validator@0.4.5"
+term_args := "--config oak_config.yaml --cache-dir term_cache"
+example_dir := "src/data/examples/valid"
+
+# Check ontology terms offline, against the labels and branch members recorded in
+# term_cache/, so that `just test` needs no network. Two parts: each enum value's
+# `meaning` names an existing term with the same label, and each valid example record
+# names terms that exist, carry the right label, and sit in the branch their field is
+# bound to. After adding or changing a meaning, or a term in an example, run
+# `just refresh-term-cache`.
 _test-terms:
-    uvx linkml-term-validator@0.4.5 validate-schema --strict --offline --config oak_config.yaml --cache-dir term_cache {{source_schema_path}}
+    {{term_validator}} validate-schema --strict --offline {{term_args}} {{source_schema_path}}
+    just _example-terms --offline
+
+# Validate the terms of every valid example record as the class its file name gives
+# (<Class>-<n>.yaml). Pass --offline to read only from term_cache/.
+_example-terms *flags:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for class in $(ls {{example_dir}} | sed 's/-.*//' | sort -u); do
+        {{term_validator}} validate-data {{flags}} {{term_args}} -s {{source_schema_path}} -t "$class" {{example_dir}}/"$class"-*.yaml
+    done
 
 # Look the ontology terms up again online and rewrite term_cache/.
 refresh-term-cache:
     rm -rf term_cache
-    uvx linkml-term-validator@0.4.5 validate-schema --strict --config oak_config.yaml --cache-dir term_cache {{source_schema_path}}
+    {{term_validator}} validate-schema --strict {{term_args}} {{source_schema_path}}
+    just _example-terms
+
+# Check the ontology terms of schema-shaped records online: each term exists, its label
+# matches, and it sits in the branch its field is bound to (a cell term under CL "cell",
+# and so on). Lookups are cached outside the repository, not in term_cache/.
+# Usage: just validate-terms Event path/to/KE-1.yaml [more files]
+validate-terms class +files:
+    {{term_validator}} validate-data --config oak_config.yaml --cache-dir {{cache_directory() / "linkml-aop-terms"}} -s {{source_schema_path}} -t {{class}} {{files}}
+
+# Screening report: each Event's level of biological organization against its own
+# description. Reports, never fails. See src/docs/dev/checks.md.
+# Usage: just check-event-levels path/to/events   (a file or a directory of YAML records)
+check-event-levels +paths:
+    uv run python -m linkml_aop.checks.event_level {{paths}}
+
+# Rules on an AOP's Key Events: one Molecular Initiating Event, at the Molecular level;
+# at most one Adverse Outcome per level. Fails if any AOP breaks a rule.
+# Usage: just check-aops path/to/aops path/to/events
+check-aops aops events:
+    uv run python -m linkml_aop.checks.aop_rules {{aops}} {{events}}

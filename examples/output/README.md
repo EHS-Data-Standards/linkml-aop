@@ -91,6 +91,19 @@ id: 933
 upstream_event_id: 888
 
 ```
+## MinEvent-459
+### Input
+```yaml
+id: 459
+level_of_biological_organization: Tissue
+measurement_method: Fat accumulation in liver tissue is scored on stained histological
+  sections.
+organ_term:
+  id: UBERON:0002107
+  label: liver
+title: Increase, Liver steatosis
+
+```
 ## Aop-003
 ### Input
 ```yaml

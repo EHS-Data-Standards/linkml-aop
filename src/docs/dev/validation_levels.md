@@ -46,7 +46,8 @@ ontology term given as an identifier and a label, with no database id:
 The identifier is required and must carry the prefix of the field's ontology. The schema
 also binds each field to its branch of the ontology (as the DisMech schema does), but
 `linkml-validate` checks only the prefix; whether the identifier exists in that branch,
-and whether the label matches it, needs an ontology-aware validator.
+and whether the label matches it, is checked by `just validate-terms` (see
+[Checks that go with the schema](checks.md)).
 
 None of the three is required at either level yet.
 
