@@ -269,8 +269,8 @@
 
 
 
-        EventToTaxon --&gt; "0..1" Event : event_id
-        click Event href "../Event/"
+        EventToTaxon --&gt; "0..1" MinEvent : event_id
+        click MinEvent href "../MinEvent/"
 
 
 
@@ -323,7 +323,7 @@
 </tr>
 <tr>
 <td><a href="../event_id/">event_id</a></td>
-<td>0..1 <br/> <a href="../Event/">Event</a></td>
+<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -352,6 +352,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../taxons/">taxons</a></td>
+<td>range</td>
+<td><a href="./">EventToTaxon</a></td>
+</tr>
 <tr>
 <td><a href="../Event/">Event</a></td>
 <td><a href="../taxons/">taxons</a></td>
@@ -400,7 +406,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -453,7 +459,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: Event
+    range: MinEvent
     inlined: true
   taxon_term_id:
     name: taxon_term_id
@@ -498,7 +504,7 @@ attributes:
     owner: EventToTaxon
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -553,7 +559,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: Event
+    range: MinEvent
     inlined: true
   taxon_term_id:
     name: taxon_term_id
@@ -595,7 +601,7 @@ attributes:
     owner: EventToTaxon
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -647,7 +653,7 @@ attributes:
     owner: EventToTaxon
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation

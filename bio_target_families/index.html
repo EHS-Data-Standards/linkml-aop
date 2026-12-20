@@ -416,8 +416,8 @@ Alias: bio_target_families</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -428,6 +428,11 @@ Alias: bio_target_families</p>
 <tr>
 <td><a href="../Assay/">Assay</a></td>
 <td>A defined experimental method for measuring a biological change, structured s...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -448,7 +453,7 @@ Alias: bio_target_families</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Event/">Event</a>, <a href="../Assay/">Assay</a>, <a href="../Citation/">Citation</a></td>
+<td><a href="../MinEvent/">MinEvent</a>, <a href="../Assay/">Assay</a>, <a href="../Citation/">Citation</a></td>
 </tr>
 </tbody>
 </table>
@@ -493,7 +498,7 @@ Alias: bio_target_families</p>
 <pre><code class="language-yaml">name: bio_target_families
 alias: bio_target_families
 domain_of:
-- Event
+- MinEvent
 - Assay
 - Citation
 range: string

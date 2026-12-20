@@ -416,8 +416,13 @@ Alias: completion_score</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../KeRelationship/">KeRelationship</a></td>
+<td>A scientifically-based relationship that connects one key event to another, d...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -426,8 +431,8 @@ Alias: completion_score</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../KeRelationship/">KeRelationship</a></td>
-<td>A scientifically-based relationship that connects one key event to another, d...</td>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -448,7 +453,7 @@ Alias: completion_score</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Aop/">Aop</a>, <a href="../Event/">Event</a>, <a href="../KeRelationship/">KeRelationship</a></td>
+<td><a href="../Aop/">Aop</a>, <a href="../MinEvent/">MinEvent</a>, <a href="../KeRelationship/">KeRelationship</a></td>
 </tr>
 </tbody>
 </table>
@@ -494,7 +499,7 @@ Alias: completion_score</p>
 alias: completion_score
 domain_of:
 - Aop
-- Event
+- MinEvent
 - KeRelationship
 range: string
 

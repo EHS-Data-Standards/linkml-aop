@@ -237,6 +237,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/MinEvent/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/Ncname/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -318,6 +322,14 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/User/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/ValidationLevelEnum/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/ValidationResult/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -422,6 +434,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/changed_at/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/checked_on/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -641,6 +657,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/level_reached/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/license_id/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -809,6 +829,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/schema_version/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/scientific_term/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -925,6 +949,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/unmet_requirements/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/updated_at/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -938,6 +966,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/url/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/validation/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

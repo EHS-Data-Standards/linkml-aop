@@ -281,8 +281,8 @@
 
 
 
-        TestGuideline --&gt; "*" Event : events
-        click Event href "../Event/"
+        TestGuideline --&gt; "*" MinEvent : events
+        click MinEvent href "../MinEvent/"
 
 
 
@@ -352,7 +352,7 @@
 </tr>
 <tr>
 <td><a href="../events/">events</a></td>
-<td>* <br/> <a href="../Event/">Event</a></td>
+<td>* <br/> <a href="../MinEvent/">MinEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -369,6 +369,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../test_guidelines/">test_guidelines</a></td>
+<td>range</td>
+<td><a href="./">TestGuideline</a></td>
+</tr>
 <tr>
 <td><a href="../Event/">Event</a></td>
 <td><a href="../test_guidelines/">test_guidelines</a></td>
@@ -428,7 +434,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -505,7 +511,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Citation
     - BioTargetFamily
@@ -521,7 +527,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: Event
+    range: MinEvent
     multivalued: true
 
 </code></pre>
@@ -544,7 +550,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -631,7 +637,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Citation
     - BioTargetFamily
@@ -649,7 +655,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: Event
+    range: MinEvent
     multivalued: true
   created_at:
     name: created_at
@@ -660,7 +666,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -712,7 +718,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation

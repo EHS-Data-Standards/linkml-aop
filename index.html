@@ -562,10 +562,6 @@
 <td>One line of empirical evidence for a Key Event Relationship: a pair of Observ...</td>
 </tr>
 <tr>
-<td><a href="Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
-</tr>
-<tr>
 <td><a href="EventComponent/">EventComponent</a></td>
 <td>One component of an Event: a combination of a biological action with a biolog...</td>
 </tr>
@@ -634,6 +630,14 @@
 <td>A term stating the life stage of the organisms to which a biological observat...</td>
 </tr>
 <tr>
+<td><a href="MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
+</tr>
+<tr>
 <td><a href="Observation/">Observation</a></td>
 <td></td>
 </tr>
@@ -664,6 +668,10 @@
 <tr>
 <td><a href="User/">User</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="ValidationResult/">ValidationResult</a></td>
+<td>The validation marker carried by a record: which level of the schema the reco...</td>
 </tr>
 </tbody>
 </table>
@@ -771,6 +779,10 @@
 <tr>
 <td><a href="changed_at/">changed_at</a></td>
 <td>Timestamp of when the record was last changed</td>
+</tr>
+<tr>
+<td><a href="checked_on/">checked_on</a></td>
+<td>The date the record was checked</td>
 </tr>
 <tr>
 <td><a href="citation_id/">citation_id</a></td>
@@ -989,6 +1001,10 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="level_reached/">level_reached</a></td>
+<td>The highest level whose requirements the record met</td>
+</tr>
+<tr>
 <td><a href="license_id/">license_id</a></td>
 <td></td>
 </tr>
@@ -1157,6 +1173,10 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="schema_version/">schema_version</a></td>
+<td>The release of this schema that the record was checked against, for example v...</td>
+</tr>
+<tr>
 <td><a href="scientific_term/">scientific_term</a></td>
 <td></td>
 </tr>
@@ -1273,6 +1293,10 @@
 <td>The inconsistencies and uncertainties in the relationship that have a direct ...</td>
 </tr>
 <tr>
+<td><a href="unmet_requirements/">unmet_requirements</a></td>
+<td>The requirements of the EMOD level that the record did not meet, one per entr...</td>
+</tr>
+<tr>
 <td><a href="updated_at/">updated_at</a></td>
 <td>Timestamp of when the record was last updated</td>
 </tr>
@@ -1287,6 +1311,10 @@
 <tr>
 <td><a href="url/">url</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="validation/">validation</a></td>
+<td>The validation marker: the result of checking this record against the two lev...</td>
 </tr>
 <tr>
 <td><a href="version/">version</a></td>
@@ -1369,6 +1397,10 @@
 </tr>
 <tr>
 <td><a href="TaxonTermClassEnum/">TaxonTermClassEnum</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="ValidationLevelEnum/">ValidationLevelEnum</a></td>
 <td></td>
 </tr>
 </tbody>

@@ -280,8 +280,8 @@
 
 
 
-        AopToEvent --&gt; "0..1" Event : event_id
-        click Event href "../Event/"
+        AopToEvent --&gt; "0..1" MinEvent : event_id
+        click MinEvent href "../MinEvent/"
 
 
 
@@ -344,7 +344,7 @@
 </tr>
 <tr>
 <td><a href="../event_id/">event_id</a></td>
-<td>0..1 <br/> <a href="../Event/">Event</a></td>
+<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -388,6 +388,12 @@
 <tr>
 <td><a href="../Aop/">Aop</a></td>
 <td><a href="../events/">events</a></td>
+<td>range</td>
+<td><a href="./">AopToEvent</a></td>
+</tr>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../aops/">aops</a></td>
 <td>range</td>
 <td><a href="./">AopToEvent</a></td>
 </tr>
@@ -438,7 +444,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -503,7 +509,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: Event
+    range: MinEvent
   type:
     name: type
     from_schema: http://example.org/aopwiki-emod
@@ -550,7 +556,7 @@ attributes:
     owner: AopToEvent
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -619,7 +625,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: Event
+    range: MinEvent
   type:
     name: type
     from_schema: http://example.org/aopwiki-emod
@@ -668,7 +674,7 @@ attributes:
     owner: AopToEvent
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -720,7 +726,7 @@ attributes:
     owner: AopToEvent
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation

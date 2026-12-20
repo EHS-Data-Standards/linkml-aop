@@ -416,13 +416,8 @@ Alias: title</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Aop/">Aop</a></td>
-<td>An AOP describes a sequence of events commencing with initial interaction(s) ...</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -433,6 +428,16 @@ Alias: title</p>
 <tr>
 <td><a href="../Assay/">Assay</a></td>
 <td>A defined experimental method for measuring a biological change, structured s...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Aop/">Aop</a></td>
+<td>An AOP describes a sequence of events commencing with initial interaction(s) ...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -453,7 +458,7 @@ Alias: title</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Aop/">Aop</a>, <a href="../Event/">Event</a>, <a href="../Assay/">Assay</a>, <a href="../Citation/">Citation</a></td>
+<td><a href="../Aop/">Aop</a>, <a href="../MinEvent/">MinEvent</a>, <a href="../Assay/">Assay</a>, <a href="../Citation/">Citation</a></td>
 </tr>
 </tbody>
 </table>
@@ -499,7 +504,7 @@ Alias: title</p>
 alias: title
 domain_of:
 - Aop
-- Event
+- MinEvent
 - Assay
 - Citation
 range: string

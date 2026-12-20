@@ -309,8 +309,8 @@
 
 
 
-        Assay --&gt; "*" Event : events
-        click Event href "../Event/"
+        Assay --&gt; "*" MinEvent : events
+        click MinEvent href "../MinEvent/"
 
 
 
@@ -465,7 +465,7 @@
 </tr>
 <tr>
 <td><a href="../events/">events</a></td>
-<td>* <br/> <a href="../Event/">Event</a></td>
+<td>* <br/> <a href="../MinEvent/">MinEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -514,6 +514,12 @@
 <tbody>
 <tr>
 <td><a href="../Aop/">Aop</a></td>
+<td><a href="../assays/">assays</a></td>
+<td>range</td>
+<td><a href="./">Assay</a></td>
+</tr>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
 <td><a href="../assays/">assays</a></td>
 <td>range</td>
 <td><a href="./">Assay</a></td>
@@ -610,7 +616,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -660,7 +666,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - Assay
     - Citation
   description:
@@ -744,13 +750,13 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: Event
+    range: MinEvent
     multivalued: true
   bio_target_families:
     name: bio_target_families
     from_schema: http://example.org/aopwiki-emod
     domain_of:
-    - Event
+    - MinEvent
     - Assay
     - Citation
     range: BioTargetFamily
@@ -759,7 +765,7 @@ attributes:
     name: aops
     from_schema: http://example.org/aopwiki-emod
     domain_of:
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Stressor
@@ -779,7 +785,7 @@ attributes:
     name: test_guidelines
     from_schema: http://example.org/aopwiki-emod
     domain_of:
-    - Event
+    - MinEvent
     - Assay
     range: TestGuideline
     multivalued: true
@@ -815,7 +821,7 @@ attributes:
     owner: Assay
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -867,7 +873,7 @@ attributes:
     owner: Assay
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - Assay
     - Citation
     range: string
@@ -974,7 +980,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: Event
+    range: MinEvent
     multivalued: true
   bio_target_families:
     name: bio_target_families
@@ -982,7 +988,7 @@ attributes:
     alias: bio_target_families
     owner: Assay
     domain_of:
-    - Event
+    - MinEvent
     - Assay
     - Citation
     range: BioTargetFamily
@@ -993,7 +999,7 @@ attributes:
     alias: aops
     owner: Assay
     domain_of:
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Stressor
@@ -1017,7 +1023,7 @@ attributes:
     alias: test_guidelines
     owner: Assay
     domain_of:
-    - Event
+    - MinEvent
     - Assay
     range: TestGuideline
     multivalued: true
@@ -1040,7 +1046,7 @@ attributes:
     owner: Assay
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -1092,7 +1098,7 @@ attributes:
     owner: Assay
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation

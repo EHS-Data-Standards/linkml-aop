@@ -261,7 +261,7 @@
 
 
 
-        LevelOfBiologicalOrganization --&gt; "0..1" BiologicalOrganizationEnum : term
+        LevelOfBiologicalOrganization --&gt; "1" BiologicalOrganizationEnum : term
         click BiologicalOrganizationEnum href "../BiologicalOrganizationEnum/"
 
 
@@ -302,7 +302,7 @@
 </tr>
 <tr>
 <td><a href="../term/">term</a></td>
-<td>0..1 <br/> <a href="../BiologicalOrganizationEnum/">BiologicalOrganizationEnum</a></td>
+<td>1 <br/> <a href="../BiologicalOrganizationEnum/">BiologicalOrganizationEnum</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -319,6 +319,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../biological_organization_id/">biological_organization_id</a></td>
+<td>range</td>
+<td><a href="./">LevelOfBiologicalOrganization</a></td>
+</tr>
 <tr>
 <td><a href="../Event/">Event</a></td>
 <td><a href="../biological_organization_id/">biological_organization_id</a></td>
@@ -374,7 +380,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -435,6 +441,7 @@ attributes:
     - SexTerm
     - TaxonTerm
     range: BiologicalOrganizationEnum
+    required: true
 
 </code></pre>
 </details>
@@ -458,7 +465,7 @@ attributes:
     owner: LevelOfBiologicalOrganization
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -521,6 +528,7 @@ attributes:
     - SexTerm
     - TaxonTerm
     range: BiologicalOrganizationEnum
+    required: true
   created_at:
     name: created_at
     description: Timestamp of when the record was created
@@ -530,7 +538,7 @@ attributes:
     owner: LevelOfBiologicalOrganization
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
@@ -582,7 +590,7 @@ attributes:
     owner: LevelOfBiologicalOrganization
     domain_of:
     - Aop
-    - Event
+    - MinEvent
     - KeRelationship
     - Assay
     - Observation
