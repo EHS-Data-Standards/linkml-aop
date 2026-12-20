@@ -273,7 +273,7 @@ classes:
         range: KeyEventLoBOScreening
         inlined: true
         annotations:
-          quality_points: 2
+          quality_points: 1
           quality_when: outcome=LEVEL_FITS
       maturity_status:
         description: >-
@@ -287,7 +287,7 @@ classes:
         multivalued: true
         range: Assay
         annotations:
-          quality_points: 3
+          quality_points: 1
       observations:
         multivalued: true
         range: Observation

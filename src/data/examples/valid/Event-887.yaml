@@ -19,7 +19,7 @@ measurement_method: >-
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
 assays:
   - 1
-quality_score: 81.8
+quality_score: 87.5
 validation:
   level_reached: EMOD
   checked_on: "2026-12-20"
