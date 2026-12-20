@@ -34,14 +34,36 @@ or how much, is an edit to the schema.
 | Location | 1 | The Event has an organ, cell or subcellular term. |
 | LoBO screening | 1 | The Event was screened and its level fits its description. |
 | Assays | 1 | The Event has at least one linked Assay. |
+| OECD standing | 2 or 3 | 2 when one of the Event's AOPs is in the OECD programme, 3 when one is endorsed. |
+| Only open for adoption | minus 4 | Taken off when every one of the Event's AOPs is open for adoption. |
 
-A blank string or an empty list does not count. Measurement method text carries 2
-points, as it does in the EMOD 3.0 web app's Event scoring.
+A blank string or an empty list does not count. The total available is 11 points.
+The penalty adds nothing to that total, and the score does not go below 0.
+
+Measurement method text, OECD standing and the open-for-adoption penalty carry
+the same points as in the event integration score, which is where they come from.
+
+### Properties that come from an Event's AOPs
+
+An Event has no OECD status or license of its own; it takes them from the AOPs
+it is part of. One Event record does not hold its AOPs, so these properties
+cannot be worked out here. They are worked out before the record is written (by
+aop_wiki_cli, when it parses the AOP-Wiki export) and carried on the record in
+fields that mirror that tool's output:
+
+| Field | Holds |
+| --- | --- |
+| `aop_count` | How many AOPs the Event is part of. |
+| `aop_ids` | Their ids. |
+| `summary_oecd_statuses` | The AOPs' OECD statuses, and whether any is in the programme or endorsed. |
+| `summary_licenses` | The AOPs' licenses, and whether all or any are open for adoption or all rights reserved. |
+
+The quality score reads the two summaries. It does not recompute them.
 
 How this relates to the validation marker: the first three criteria are the
 minimal level's requirements, and the description and Assays are what the EMOD
-level adds. So an Event at the EMOD level scores at least 75, and the remaining
-points come from its location and its level screening.
+level adds. So an Event at the EMOD level earns at least 6 of the 11 points, and
+the rest come from its location, its level screening and its AOPs' OECD standing.
 
 ### Where the existing scores go
 
@@ -60,8 +82,8 @@ The event integration score mixes aspects of both measures:
 | --- | --- | --- |
 | Percent complete | Quality | Read from the record itself. |
 | Has measurement method text | Quality | Already a quality criterion. |
-| AOP is in the OECD programme, or endorsed | Maturity | A review status, not a property of the record. |
-| Only in AOPs that are open for adoption | Maturity | Says how developed the AOPs are. |
+| AOP is in the OECD programme, or endorsed | Quality | Now a quality criterion, with the same points. |
+| Only in AOPs that are open for adoption | Quality | Now a quality penalty, with the same points. |
 | Number of AOPs the Event is in | Maturity | Says how widely it is used. |
 | Match to a search | Neither | Relevance to one task. |
 

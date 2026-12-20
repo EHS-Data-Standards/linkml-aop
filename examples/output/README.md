@@ -40,7 +40,7 @@ id: 887
 level_of_biological_organization: Molecular
 measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
-quality_score: 87.5
+quality_score: 63.6
 short_name: Inhibition, complex I
 subcellular_term:
   id: GO:0005739
@@ -112,6 +112,10 @@ upstream_event_id: 888
 ## MinEvent-459
 ### Input
 ```yaml
+aop_count: 2
+aop_ids:
+- 34
+- 58
 id: 459
 level_of_biological_organization: Tissue
 measurement_method: Fat accumulation in liver tissue is scored on stained histological
@@ -119,6 +123,19 @@ measurement_method: Fat accumulation in liver tissue is scored on stained histol
 organ_term:
   id: UBERON:0002107
   label: liver
+summary_licenses:
+  any_all_rights_reserved: false
+  any_open_for_adoption: true
+  licenses:
+  - BY-SA
+  - Open for adoption
+  only_all_rights_reserved: false
+  only_open_for_adoption: false
+summary_oecd_statuses:
+  any_oecd_endorsed: true
+  in_oecd_aop_program: true
+  statuses:
+  - WPHA/WNT Endorsed
 title: Increase, Liver steatosis
 
 ```

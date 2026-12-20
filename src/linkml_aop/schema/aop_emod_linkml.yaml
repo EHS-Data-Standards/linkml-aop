@@ -256,6 +256,31 @@ classes:
         range: integer
       aop_oecd_endorsed_count:
         range: integer
+      aop_count:
+        description: >-
+          The number of AOPs this Key Event is part of. It is worked out from the AOPs before the record is written, because a single Event record does not hold its AOPs.
+        range: integer
+        minimum_value: 0
+      aop_ids:
+        description: >-
+          The ids of the AOPs this Key Event is part of.
+        range: integer
+        multivalued: true
+      summary_oecd_statuses:
+        description: >-
+          A summary of the OECD standing of the AOPs this Key Event is part of. It is worked out from the AOPs before the record is written.
+        range: EventOecdStatusSummary
+        inlined: true
+        annotations:
+          quality_points: 3
+          quality_levels: in_oecd_aop_program=2, any_oecd_endorsed=3
+      summary_licenses:
+        description: >-
+          A summary of the licenses of the AOPs this Key Event is part of. It is worked out from the AOPs before the record is written.
+        range: EventLicenseSummary
+        inlined: true
+        annotations:
+          quality_penalty: only_open_for_adoption=4
       validation:
         description: >-
           The validation marker: the result of checking this record against the two levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.
@@ -389,6 +414,46 @@ classes:
       schema_version:
         description: >-
           The release of this schema that the record was checked against, for example v0.1.0. The requirements of the EMOD level change between releases, so a result is only meaningful together with its version.
+  EventOecdStatusSummary:
+    description: >-
+      The OECD standing of the AOPs a Key Event is part of, summarised on the Event. An Event has no OECD status of its own; it takes its standing from its AOPs.
+    attributes:
+      statuses:
+        description: >-
+          The OECD status of each AOP the Key Event is part of that has one.
+        multivalued: true
+      in_oecd_aop_program:
+        description: >-
+          True when at least one of the Key Event's AOPs has an OECD status, which places it in the OECD AOP programme.
+        range: boolean
+      any_oecd_endorsed:
+        description: >-
+          True when at least one of the Key Event's AOPs is endorsed by the OECD (status WPHA/WNT Endorsed).
+        range: boolean
+  EventLicenseSummary:
+    description: >-
+      The licenses of the AOPs a Key Event is part of, summarised on the Event. An Event has no license of its own; it takes them from its AOPs.
+    attributes:
+      licenses:
+        description: >-
+          The distinct licenses of the AOPs the Key Event is part of.
+        multivalued: true
+      only_open_for_adoption:
+        description: >-
+          True when every one of the Key Event's AOPs has the license Open for adoption.
+        range: boolean
+      any_open_for_adoption:
+        description: >-
+          True when at least one of the Key Event's AOPs has the license Open for adoption.
+        range: boolean
+      only_all_rights_reserved:
+        description: >-
+          True when every one of the Key Event's AOPs has the license All rights reserved.
+        range: boolean
+      any_all_rights_reserved:
+        description: >-
+          True when at least one of the Key Event's AOPs has the license All rights reserved.
+        range: boolean
   KeyEventLoBOScreening:
     description: >-
       The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level check (just check-event-levels) is a screening report that helps reach it.
