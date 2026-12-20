@@ -458,7 +458,7 @@ classes:
         range: boolean
   KeyEventLoBOScreening:
     description: >-
-      The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level check (just check-event-levels) is a screening report that helps reach it.
+      The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome comes either from the Event level check alone, a keyword screen, or from a reader who has reviewed the description; the method says which.
     attributes:
       outcome:
         description: >-

@@ -7,6 +7,7 @@ from linkml_aop.checks.event_level import (
     UNCHECKED,
     check_events,
     check_level,
+    screen_level,
     level_cues,
     levels,
     main,
@@ -165,3 +166,44 @@ def test_example_events_have_no_flag():
     events = load_records(sorted(examples.glob("*Event-*.yaml")))
     assert events
     assert check_events(events)["summary"]["events_with_flags"] == 0
+
+
+# ---------------------------------------------------------------------------
+# screen_level: the check's findings as a LoBO screening result
+# ---------------------------------------------------------------------------
+
+def test_screen_fits_when_the_check_finds_nothing():
+    result = screen_level(event("Cellular", CELL_TEXT), screened_on="2026-12-20")
+    assert result["outcome"] == "LEVEL_FITS"
+    assert result["screened_on"] == "2026-12-20"
+    assert "Keyword screen" in result["method"] and "note" not in result
+
+
+def test_screen_is_disputed_when_the_check_flags_the_description():
+    result = screen_level(event("Population", CELL_TEXT))
+    assert result["outcome"] == "LEVEL_DISPUTED"
+    assert "Assigned level is Population" in result["note"] and "screened_on" not in result
+
+
+def test_screen_is_unconfirmed_when_the_check_cannot_judge():
+    assert screen_level(event("Cellular", ""))["outcome"] == "LEVEL_UNCONFIRMED"
+    assert screen_level(event("Cellular", "An observation was recorded."))["outcome"] == "LEVEL_UNCONFIRMED"
+    assert screen_level({"id": 1, "description": CELL_TEXT})["outcome"] == "LEVEL_UNCONFIRMED"
+    assert screen_level(event("Organism", CELL_TEXT))["outcome"] == "LEVEL_UNCONFIRMED"
+
+
+def test_a_cell_term_note_does_not_change_the_outcome():
+    record = event("Cellular", CELL_TEXT, cell_term={"id": "GO:0005739", "label": "mitochondrion"})
+    assert check_level(record) and screen_level(record)["outcome"] == "LEVEL_FITS"
+
+
+def test_screening_result_is_accepted_by_the_schema_and_earns_the_quality_point():
+    from linkml.validator import validate
+    from linkml_aop.checks.quality import score_event
+    from linkml_aop.datamodel import MAIN_SCHEMA_PATH
+
+    record = {**event("Cellular", CELL_TEXT), "title": "t", "measurement_method": "m"}
+    record["lobo_screening"] = screen_level(record, screened_on="2026-12-20")
+    assert validate(record, str(MAIN_SCHEMA_PATH), "MinEvent").results == []
+    earned = {c["criterion"]: c["earned"] for c in score_event(record)["criteria"]}
+    assert earned["lobo_screening"] == 1

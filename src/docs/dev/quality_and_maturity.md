@@ -126,6 +126,17 @@ organization has been checked against its own description, and what was found.
 | `LEVEL_DISPUTED` | The description reads as another level, or spans levels. |
 | `LEVEL_UNCONFIRMED` | The Event has no description, or the screen could not tell. |
 
-The outcome is a reader's conclusion. The
-[Event level check](checks.md#event-level) is a keyword screen that helps reach
-it; it does not write the outcome itself.
+The outcome can come from two places, and `method` says which:
+
+- **The keyword screen alone.** `linkml_aop.checks.event_level.screen_level(event)`
+  turns the Event level check's findings into an outcome: disputed when the check
+  flags the description against the level, unconfirmed when it could not judge (no
+  description, no cue words, or no valid level), and fits otherwise. aop_wiki_cli
+  writes this onto every Event it converts.
+- **A reader.** A person who has read the description can replace the screen's
+  outcome with their own conclusion and say so in `method`.
+
+`LEVEL_FITS` from the keyword screen means the screen found nothing against the
+level, not that a person confirmed it. Either way it earns the quality point.
+
+The keyword screen is the [Event level check](checks.md#event-level).
