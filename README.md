@@ -4,7 +4,8 @@ A LinkML schema for Adverse Outcome Pathways, with EMOD - Evidence Model - expan
 
 ## Website
 
-*Coming soon...*
+* Schema documentation: <https://ehs-data-standards.github.io/linkml-aop/>
+* AOP Repo records, which use this schema: <https://monarch-initiative.github.io/aop_repo/records/>
 
 ## Repository Structure
 
@@ -30,46 +31,9 @@ in `src/linkml_aop/scripts/curate_emod_linkml.py`.
 The full workflow, with every curation step and where each decision is recorded, is described in
 [src/docs/dev/curation_pipeline.md](src/docs/dev/curation_pipeline.md).
 
-To add or revise schema definitions and enumerations:
+## Experiment Types
 
-*Optional first step* - generate a new EMOD input schema by pointing to the EMOD 3.0 MySQL instance (permissions needed)
-
-1. Edit [`src/linkml_aop/curation_helpers/aop_definitions_and_enums.py`](src/linkml_aop/curation_helpers/aop_definitions_and_enums.py)
-   or [`src/linkml_aop/curation_helpers/sql_to_linkml_helpers.py`](src/linkml_aop/curation_helpers/sql_to_linkml_helpers.py)
-   with new or updated definitions, enums, or curation rules.
-2. Run the curation script to regenerate the schema. Using `just` (date format: MM-DD-YYYY):
-
-   ```bash
-   just curate                        # uses the default input date (09-18-2026)
-   just curate date="MM-DD-YYYY"      # specify a different input file by date
-   ```
-
-   Or directly with `uv`:
-
-   ```bash
-   uv run python -m linkml_aop.scripts.curate_emod_linkml \
-     inputs/schemauto_generated_emod_linkml_MM-DD-YYYY.yml \
-     src/linkml_aop/schema/aop_emod_linkml.yaml
-   ```
-
-3. Review the changes in [`src/linkml_aop/schema/aop_emod_linkml.yaml`](src/linkml_aop/schema/aop_emod_linkml.yaml).
-4. If you added or changed the `meaning` of an enum value (an ontology term), run `just refresh-term-cache`
-   so that `just test` can check it. This needs network access.
-
-## To Do's
-
-* [x] Rename `relationships` attributes
-* [ ] Update all class descriptions, especially for `KeRelationship`
-* [ ] Set up an enum for Experiment Types
-* [ ] Rethink modeling for entity classes that are joins, `assigned_licenses`. Others are being dropped for now.
-* [ ] Think through modeling for `harmonized_aops` and `harmonized_events`. Both are internal join models
-  that pair the **source** entity with a **harmonized** entity
-* [ ] Move all classes based on join tables to the end of the ordering
-* [ ] Add a `AopCollection` class to align with work happening for AOP-Wiki v2.8
-* [ ] Add quantitative detail to `Observation` (dose, time point), modelled on ECTO, so that the concordance
-  recorded on `EmpiricalEvidence` can be checked against the data
-
-Experiment Types values used in EMOD 2.0:
+Experiment Types values used in EMOD versions 1.0, 2.0 and the M2AOP v1.0 prototype developed in support of the Methods2AOP collaborative:
 
 * in vivo
 * in vitro
@@ -79,18 +43,12 @@ Experiment Types values used in EMOD 2.0:
 * cell-free
 * biochemical
 
-## Future To Do's
-
-* [ ] Model provenance on DisMech's evidence and provenance approach. `batch_imports` and
-   `batch_import_id` are EMOD import bookkeeping and are dropped from the schema; they are not
-   the provenance route.
-
 ## Developer Documentation
 
 <details>
 <summary>Commands</summary>
 
-This LinkML project uses the command runner [just](https://github.com/casey/just/) which is a better choice than `make` on Windows.
+This LinkML project uses the command runner [just](https://github.com/casey/just/).
 To generate project artefacts, run:
 
 * `just --list`: list all pre-defined tasks
