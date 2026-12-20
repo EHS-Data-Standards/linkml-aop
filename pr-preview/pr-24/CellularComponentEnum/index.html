@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/CellTypeTermEnum/">
+        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/CellularComponentEnum/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Enum: CellTypeTermEnum - linkml-aop</title>
+        <title>Enum: CellularComponentEnum - linkml-aop</title>
       
     
     
@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#enum-celltypetermenum" class="md-skip">
+        <a href="#enum-cellularcomponentenum" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Enum: CellTypeTermEnum
+              Enum: CellularComponentEnum
             
           </span>
         </div>
@@ -367,14 +367,13 @@
   
 
 
-<h1 id="enum-celltypetermenum">Enum: CellTypeTermEnum</h1>
-<p><em>Any term of the Cell Ontology.</em></p>
-<p>URI: <a href="http://example.org/aopwiki-emod/CellTypeTermEnum">http://example.org/aopwiki-emod/CellTypeTermEnum</a></p>
+<h1 id="enum-cellularcomponentenum">Enum: CellularComponentEnum</h1>
+<p><em>Locations inside or around the cell in the Gene Ontology (GO), rooted at its cellular component branch.</em></p>
+<p>URI: <a href="http://example.org/aopwiki-emod/CellularComponentEnum">http://example.org/aopwiki-emod/CellularComponentEnum</a></p>
 <h2 id="enumeration-source">Enumeration Source</h2>
 <p><strong>Reachable From:</strong>
-- <strong>Source:</strong> NONE
-- <strong>Nodes:</strong> CL:0000000
-- <strong>Via:</strong> rdfs:subClassOf</p>
+- <strong>Nodes:</strong> GO:0005575
+- <strong>Via:</strong> rdfs:subClassOf, BFO:0000050</p>
 <p><em>This is a dynamic enum</em></p>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -384,16 +383,17 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
-<pre><code class="language-yaml">name: CellTypeTermEnum
-description: Any term of the Cell Ontology.
+<pre><code class="language-yaml">name: CellularComponentEnum
+description: Locations inside or around the cell in the Gene Ontology (GO), rooted
+  at its cellular component branch.
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 reachable_from:
-  source_ontology: obo:cl
   source_nodes:
-  - CL:0000000
+  - GO:0005575
   relationship_types:
   - rdfs:subClassOf
+  - BFO:0000050
   is_direct: false
 
 </code></pre>

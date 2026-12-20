@@ -498,7 +498,7 @@ Alias: subcellular_term</p>
 <summary>Advanced Properties</summary>
 **Term Bindings:**
 - EnumBinding({
-  'range': 'CellularComponentTermEnum',
+  'range': 'CellularComponentEnum',
   'obligation_level': ObligationLevelEnum(text='REQUIRED', description='The metadata element is required to be present in the model'),
   'binds_value_of': 'id'
 })
@@ -543,7 +543,7 @@ domain_of:
 - MinEvent
 range: SubcellularTerm
 bindings:
-- range: CellularComponentTermEnum
+- range: CellularComponentEnum
   obligation_level: REQUIRED
   binds_value_of: id
 inlined: true

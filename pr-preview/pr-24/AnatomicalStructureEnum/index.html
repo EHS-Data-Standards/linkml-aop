@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/AnatomicalEntityTermEnum/">
+        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/AnatomicalStructureEnum/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Enum: AnatomicalEntityTermEnum - linkml-aop</title>
+        <title>Enum: AnatomicalStructureEnum - linkml-aop</title>
       
     
     
@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#enum-anatomicalentitytermenum" class="md-skip">
+        <a href="#enum-anatomicalstructureenum" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Enum: AnatomicalEntityTermEnum
+              Enum: AnatomicalStructureEnum
             
           </span>
         </div>
@@ -367,14 +367,13 @@
   
 
 
-<h1 id="enum-anatomicalentitytermenum">Enum: AnatomicalEntityTermEnum</h1>
-<p><em>Any anatomical entity in UBERON.</em></p>
-<p>URI: <a href="http://example.org/aopwiki-emod/AnatomicalEntityTermEnum">http://example.org/aopwiki-emod/AnatomicalEntityTermEnum</a></p>
+<h1 id="enum-anatomicalstructureenum">Enum: AnatomicalStructureEnum</h1>
+<p><em>Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.</em></p>
+<p>URI: <a href="http://example.org/aopwiki-emod/AnatomicalStructureEnum">http://example.org/aopwiki-emod/AnatomicalStructureEnum</a></p>
 <h2 id="enumeration-source">Enumeration Source</h2>
 <p><strong>Reachable From:</strong>
-- <strong>Source:</strong> NONE
-- <strong>Nodes:</strong> UBERON:0001062
-- <strong>Via:</strong> rdfs:subClassOf</p>
+- <strong>Nodes:</strong> UBERON:0010000
+- <strong>Via:</strong> rdfs:subClassOf, BFO:0000050</p>
 <p><em>This is a dynamic enum</em></p>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -384,16 +383,17 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
-<pre><code class="language-yaml">name: AnatomicalEntityTermEnum
-description: Any anatomical entity in UBERON.
+<pre><code class="language-yaml">name: AnatomicalStructureEnum
+description: 'Multicellular anatomical structures in UBERON: organs and tissues alike,
+  and their parts.'
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 reachable_from:
-  source_ontology: obo:uberon
   source_nodes:
-  - UBERON:0001062
+  - UBERON:0010000
   relationship_types:
   - rdfs:subClassOf
+  - BFO:0000050
   is_direct: false
 
 </code></pre>

@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/CellularComponentTermEnum/">
+        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/CellTypeEnum/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Enum: CellularComponentTermEnum - linkml-aop</title>
+        <title>Enum: CellTypeEnum - linkml-aop</title>
       
     
     
@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#enum-cellularcomponenttermenum" class="md-skip">
+        <a href="#enum-celltypeenum" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Enum: CellularComponentTermEnum
+              Enum: CellTypeEnum
             
           </span>
         </div>
@@ -367,13 +367,12 @@
   
 
 
-<h1 id="enum-cellularcomponenttermenum">Enum: CellularComponentTermEnum</h1>
-<p><em>Any cellular component in the Gene Ontology.</em></p>
-<p>URI: <a href="http://example.org/aopwiki-emod/CellularComponentTermEnum">http://example.org/aopwiki-emod/CellularComponentTermEnum</a></p>
+<h1 id="enum-celltypeenum">Enum: CellTypeEnum</h1>
+<p><em>Cell types in the Cell Ontology (CL), rooted at its top term, cell.</em></p>
+<p>URI: <a href="http://example.org/aopwiki-emod/CellTypeEnum">http://example.org/aopwiki-emod/CellTypeEnum</a></p>
 <h2 id="enumeration-source">Enumeration Source</h2>
 <p><strong>Reachable From:</strong>
-- <strong>Source:</strong> NONE
-- <strong>Nodes:</strong> GO:0005575
+- <strong>Nodes:</strong> CL:0000000
 - <strong>Via:</strong> rdfs:subClassOf</p>
 <p><em>This is a dynamic enum</em></p>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
@@ -384,14 +383,13 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
-<pre><code class="language-yaml">name: CellularComponentTermEnum
-description: Any cellular component in the Gene Ontology.
+<pre><code class="language-yaml">name: CellTypeEnum
+description: Cell types in the Cell Ontology (CL), rooted at its top term, cell.
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 reachable_from:
-  source_ontology: obo:go
   source_nodes:
-  - GO:0005575
+  - CL:0000000
   relationship_types:
   - rdfs:subClassOf
   is_direct: false

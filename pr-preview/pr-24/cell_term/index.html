@@ -498,7 +498,7 @@ Alias: cell_term</p>
 <summary>Advanced Properties</summary>
 **Term Bindings:**
 - EnumBinding({
-  'range': 'CellTypeTermEnum',
+  'range': 'CellTypeEnum',
   'obligation_level': ObligationLevelEnum(text='REQUIRED', description='The metadata element is required to be present in the model'),
   'binds_value_of': 'id'
 })
@@ -543,7 +543,7 @@ domain_of:
 - MinEvent
 range: CellTerm
 bindings:
-- range: CellTypeTermEnum
+- range: CellTypeEnum
   obligation_level: REQUIRED
   binds_value_of: id
 inlined: true
