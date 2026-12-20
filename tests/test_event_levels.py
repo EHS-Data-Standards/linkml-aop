@@ -81,6 +81,6 @@ def test_location_terms():
 def test_quality_score_is_a_percentage():
     """The range is checked by the schema validator; the Python datamodel does not enforce it."""
     record = {**BASE, **LEVEL, **TEXT}
-    assert passes({**record, "quality_score": 81.8}, "MinEvent")
+    assert passes({**record, "quality_score": 83.3}, "MinEvent")
     assert not passes({**record, "quality_score": 120}, "MinEvent")
     assert not passes({**record, "quality_score": -1}, "MinEvent")

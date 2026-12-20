@@ -40,7 +40,7 @@ id: 887
 level_of_biological_organization: Molecular
 measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
-quality_score: 81.8
+quality_score: 83.3
 short_name: Inhibition, complex I
 subcellular_term:
   id: GO:0005739

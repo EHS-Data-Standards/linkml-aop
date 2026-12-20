@@ -185,7 +185,7 @@ classes:
         description: >-
           A description of the type(s) of measurements that can be employed to evaluate the Key Event and the relative level of scientific confidence in those measurements.
         annotations:
-          quality_points: 1
+          quality_points: 2
       supporting_tax_evidence:
         description: >-
           Evidence describing the taxonomic applicability of the Key Event, using Latin or common names of species or broader taxonomic groupings.
