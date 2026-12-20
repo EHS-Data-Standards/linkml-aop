@@ -34,11 +34,17 @@ _example-terms *flags:
         {{term_validator}} validate-data {{flags}} {{term_args}} -s {{source_schema_path}} -t "$class" {{example_dir}}/"$class"-*.yaml
     done
 
-# Look the ontology terms up again online and rewrite term_cache/.
+# Look up online any ontology term that is not yet in term_cache/ and add it. Terms
+# already recorded are left as they are, so their rows and timestamps do not change.
 refresh-term-cache:
-    rm -rf term_cache
     {{term_validator}} validate-schema --strict {{term_args}} {{source_schema_path}}
     just _example-terms
+
+# Throw term_cache/ away and look every term up again. Use this when an ontology has
+# changed a label or moved a term; it rewrites every row's timestamp.
+rebuild-term-cache:
+    rm -rf term_cache
+    just refresh-term-cache
 
 # Check the ontology terms of schema-shaped records online: each term exists, its label
 # matches, and it sits in the branch its field is bound to (a cell term under CL "cell",
