@@ -15,7 +15,7 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
 description: Mucus is cleared more slowly from the trachea and the small airways.
 id: 1909
 level_of_biological_organization: Individual
-level_screening:
+lobo_screening:
   method: Read by a curator, starting from the Event level check's report.
   note: The description is about the airways, which reads as the Organ level.
   outcome: LEVEL_DISPUTED
@@ -134,7 +134,7 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
 ```yaml
 id: 1909
 level_of_biological_organization: Individual
-level_screening:
+lobo_screening:
   outcome: WRONG_LEVEL
 measurement_method: Clearance is followed by imaging an inhaled radiolabelled tracer
   over time.
