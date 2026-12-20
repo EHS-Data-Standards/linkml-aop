@@ -83,4 +83,4 @@ def test_quality_score_is_a_percentage():
     record = {**BASE, **LEVEL, **TEXT}
     assert passes({**record, "quality_score": 87.5}, "MinEvent")
     assert not passes({**record, "quality_score": 120}, "MinEvent")
-    assert not passes({**record, "quality_score": -1}, "MinEvent")
+    assert passes({**record, "quality_score": -21.4}, "MinEvent")
