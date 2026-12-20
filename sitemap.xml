@@ -165,6 +165,14 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/EventLicenseSummary/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/EventOecdStatusSummary/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/EventToLifeStage/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -230,6 +238,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreening/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreeningMethodEnum/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -369,7 +381,27 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/any_all_rights_reserved/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/any_oecd_endorsed/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/any_open_for_adoption/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/aop_count/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/aop_id/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/aop_ids/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -629,6 +661,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/in_oecd_aop_program/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/incidence_concordance/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -682,6 +718,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/license_id/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/licenses/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -762,6 +802,14 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/oecd_status_id/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/only_all_rights_reserved/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/only_open_for_adoption/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -933,11 +981,23 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/statuses/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/stressor_id/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/subcellular_term/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/summary_licenses/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/summary_oecd_statuses/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

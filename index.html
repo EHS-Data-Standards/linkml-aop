@@ -566,6 +566,14 @@
 <td>A biological action as used in a component of an Event: a kind of change in a...</td>
 </tr>
 <tr>
+<td><a href="EventLicenseSummary/">EventLicenseSummary</a></td>
+<td>The licenses of the AOPs a Key Event is part of, summarised on the Event</td>
+</tr>
+<tr>
+<td><a href="EventOecdStatusSummary/">EventOecdStatusSummary</a></td>
+<td>The OECD standing of the AOPs a Key Event is part of, summarised on the Event</td>
+</tr>
+<tr>
 <td><a href="EventToLifeStage/">EventToLifeStage</a></td>
 <td></td>
 </tr>
@@ -701,8 +709,28 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="any_all_rights_reserved/">any_all_rights_reserved</a></td>
+<td>True when at least one of the Key Event's AOPs has the license All rights res...</td>
+</tr>
+<tr>
+<td><a href="any_oecd_endorsed/">any_oecd_endorsed</a></td>
+<td>True when at least one of the Key Event's AOPs is endorsed by the OECD (statu...</td>
+</tr>
+<tr>
+<td><a href="any_open_for_adoption/">any_open_for_adoption</a></td>
+<td>True when at least one of the Key Event's AOPs has the license Open for adopt...</td>
+</tr>
+<tr>
+<td><a href="aop_count/">aop_count</a></td>
+<td>The number of AOPs this Key Event is part of</td>
+</tr>
+<tr>
 <td><a href="aop_id/">aop_id</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="aop_ids/">aop_ids</a></td>
+<td>The ids of the AOPs this Key Event is part of</td>
 </tr>
 <tr>
 <td><a href="aop_oecd_endorsed_count/">aop_oecd_endorsed_count</a></td>
@@ -957,6 +985,10 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="in_oecd_aop_program/">in_oecd_aop_program</a></td>
+<td>True when at least one of the Key Event's AOPs has an OECD status, which plac...</td>
+</tr>
+<tr>
 <td><a href="incidence_concordance/">incidence_concordance</a></td>
 <td>Whether this line of evidence shows incidence concordance: at a given dose an...</td>
 </tr>
@@ -1013,6 +1045,10 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="licenses/">licenses</a></td>
+<td>The distinct licenses of the AOPs the Key Event is part of</td>
+</tr>
+<tr>
 <td><a href="life_stage_term_id/">life_stage_term_id</a></td>
 <td></td>
 </tr>
@@ -1050,7 +1086,7 @@
 </tr>
 <tr>
 <td><a href="method/">method</a></td>
-<td>How the outcome was reached, in free text: for example by a curator reading t...</td>
+<td>How the outcome was reached: by the automated screen alone, or by a person's ...</td>
 </tr>
 <tr>
 <td><a href="modulating_factors/">modulating_factors</a></td>
@@ -1091,6 +1127,14 @@
 <tr>
 <td><a href="oecd_status_id/">oecd_status_id</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="only_all_rights_reserved/">only_all_rights_reserved</a></td>
+<td>True when every one of the Key Event's AOPs has the license All rights reserv...</td>
+</tr>
+<tr>
+<td><a href="only_open_for_adoption/">only_open_for_adoption</a></td>
+<td>True when every one of the Key Event's AOPs has the license Open for adoption</td>
 </tr>
 <tr>
 <td><a href="optional_considerations/">optional_considerations</a></td>
@@ -1142,7 +1186,7 @@
 </tr>
 <tr>
 <td><a href="quality_score/">quality_score</a></td>
-<td>How well this Event meets the quality criteria, as a percentage from 0 to 100</td>
+<td>How well this Event meets the quality criteria, as a percentage of at most 10...</td>
 </tr>
 <tr>
 <td><a href="quantitative_considerations/">quantitative_considerations</a></td>
@@ -1261,12 +1305,24 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="statuses/">statuses</a></td>
+<td>The OECD status of each AOP the Key Event is part of that has one</td>
+</tr>
+<tr>
 <td><a href="stressor_id/">stressor_id</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="subcellular_term/">subcellular_term</a></td>
 <td>The location inside the cell at which the Key Event takes place, as a Gene On...</td>
+</tr>
+<tr>
+<td><a href="summary_licenses/">summary_licenses</a></td>
+<td>A summary of the licenses of the AOPs this Key Event is part of</td>
+</tr>
+<tr>
+<td><a href="summary_oecd_statuses/">summary_oecd_statuses</a></td>
+<td>A summary of the OECD standing of the AOPs this Key Event is part of</td>
 </tr>
 <tr>
 <td><a href="supporting_tax_evidence/">supporting_tax_evidence</a></td>
@@ -1418,6 +1474,10 @@
 <tr>
 <td><a href="EventComponentBiologicalActionEnum/">EventComponentBiologicalActionEnum</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="KeyEventLoBOScreeningMethodEnum/">KeyEventLoBOScreeningMethodEnum</a></td>
+<td>How a LoBO screening outcome was reached</td>
 </tr>
 <tr>
 <td><a href="KeyEventLoBOScreeningOutcomeEnum/">KeyEventLoBOScreeningOutcomeEnum</a></td>

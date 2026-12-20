@@ -260,6 +260,10 @@
       MinEvent &lt;|-- Event
         click MinEvent href "../MinEvent/"
 
+      Event : aop_count
+
+      Event : aop_ids
+
       Event : aop_oecd_endorsed_count
 
       Event : aop_oecd_program_count
@@ -426,6 +430,28 @@
 
 
 
+      Event : summary_licenses
+
+
+
+
+
+        Event --&gt; "0..1" EventLicenseSummary : summary_licenses
+        click EventLicenseSummary href "../EventLicenseSummary/"
+
+
+
+      Event : summary_oecd_statuses
+
+
+
+
+
+        Event --&gt; "0..1" EventOecdStatusSummary : summary_oecd_statuses
+        click EventOecdStatusSummary href "../EventOecdStatusSummary/"
+
+
+
       Event : supporting_tax_evidence
 
       Event : taxons
@@ -584,7 +610,7 @@
 <tr>
 <td><a href="../completion_score/">completion_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
-<td>Calculated metric indicating how complete the Key Event documentation is</td>
+<td>Calculated metric indicating how complete the Key Event documentation is, as ...</td>
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
 <tr>
@@ -618,6 +644,30 @@
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
 <tr>
+<td><a href="../aop_count/">aop_count</a></td>
+<td>0..1 <br/> <a href="../Integer/">Integer</a></td>
+<td>The number of AOPs this Key Event is part of</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+</tr>
+<tr>
+<td><a href="../aop_ids/">aop_ids</a></td>
+<td>* <br/> <a href="../Integer/">Integer</a></td>
+<td>The ids of the AOPs this Key Event is part of</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+</tr>
+<tr>
+<td><a href="../summary_oecd_statuses/">summary_oecd_statuses</a></td>
+<td>0..1 <br/> <a href="../EventOecdStatusSummary/">EventOecdStatusSummary</a></td>
+<td>A summary of the OECD standing of the AOPs this Key Event is part of</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+</tr>
+<tr>
+<td><a href="../summary_licenses/">summary_licenses</a></td>
+<td>0..1 <br/> <a href="../EventLicenseSummary/">EventLicenseSummary</a></td>
+<td>A summary of the licenses of the AOPs this Key Event is part of</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+</tr>
+<tr>
 <td><a href="../validation/">validation</a></td>
 <td>0..1 <br/> <a href="../ValidationResult/">ValidationResult</a></td>
 <td>The validation marker: the result of checking this record against the two lev...</td>
@@ -626,7 +676,7 @@
 <tr>
 <td><a href="../quality_score/">quality_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
-<td>How well this Event meets the quality criteria, as a percentage from 0 to 100</td>
+<td>How well this Event meets the quality criteria, as a percentage of at most 10...</td>
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
 <tr>
@@ -1186,8 +1236,16 @@ attributes:
     inlined: true
   completion_score:
     name: completion_score
+    annotations:
+      quality_points:
+        tag: quality_points
+        value: 3
+      quality_thresholds:
+        tag: quality_thresholds
+        value: 25=1, 50=2, 80=3
     description: Calculated metric indicating how complete the Key Event documentation
-      is.
+      is, as a percentage of the fields counted. It is worked out before the record
+      is written, from more fields than this record holds.
     from_schema: http://example.org/aopwiki-emod
     alias: completion_score
     owner: Event
@@ -1244,6 +1302,65 @@ attributes:
     domain_of:
     - MinEvent
     range: integer
+  aop_count:
+    name: aop_count
+    description: The number of AOPs this Key Event is part of. It is worked out from
+      the AOPs before the record is written, because a single Event record does not
+      hold its AOPs.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: aop_count
+    owner: Event
+    domain_of:
+    - MinEvent
+    range: integer
+    minimum_value: 0
+  aop_ids:
+    name: aop_ids
+    description: The ids of the AOPs this Key Event is part of.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: aop_ids
+    owner: Event
+    domain_of:
+    - MinEvent
+    range: integer
+    multivalued: true
+  summary_oecd_statuses:
+    name: summary_oecd_statuses
+    annotations:
+      quality_points:
+        tag: quality_points
+        value: 3
+      quality_levels:
+        tag: quality_levels
+        value: in_oecd_aop_program=2, any_oecd_endorsed=3
+    description: A summary of the OECD standing of the AOPs this Key Event is part
+      of. It is worked out from the AOPs before the record is written.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: summary_oecd_statuses
+    owner: Event
+    domain_of:
+    - MinEvent
+    range: EventOecdStatusSummary
+    inlined: true
+  summary_licenses:
+    name: summary_licenses
+    annotations:
+      quality_penalty:
+        tag: quality_penalty
+        value: only_open_for_adoption=4
+    description: A summary of the licenses of the AOPs this Key Event is part of.
+      It is worked out from the AOPs before the record is written.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: summary_licenses
+    owner: Event
+    domain_of:
+    - MinEvent
+    range: EventLicenseSummary
+    inlined: true
   validation:
     name: validation
     description: 'The validation marker: the result of checking this record against
@@ -1259,11 +1376,12 @@ attributes:
     inlined: true
   quality_score:
     name: quality_score
-    description: How well this Event meets the quality criteria, as a percentage from
-      0 to 100. The criteria are the attributes of this class that carry a quality_points
-      annotation; the score is the points earned over the points available. It is
-      written by the quality scoring (just score-events) and not by hand. It is separate
-      from the validation marker and from the maturity status.
+    description: How well this Event meets the quality criteria, as a percentage of
+      at most 100. The criteria are the attributes of this class that carry a quality_points
+      annotation; the score is the points earned, less any penalty, over the points
+      available, so a penalty can take it below 0. It is written by the quality scoring
+      (just score-events) and not by hand. It is separate from the validation marker
+      and from the maturity status.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: quality_score
@@ -1271,7 +1389,6 @@ attributes:
     domain_of:
     - MinEvent
     range: float
-    minimum_value: 0
     maximum_value: 100
   lobo_screening:
     name: lobo_screening

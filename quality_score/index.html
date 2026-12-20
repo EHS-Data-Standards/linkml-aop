@@ -429,7 +429,7 @@
 
 
 <h1 id="slot-quality_score">Slot: quality_score</h1>
-<p><em>How well this Event meets the quality criteria, as a percentage from 0 to 100. The criteria are the attributes of this class that carry a quality_points annotation; the score is the points earned over the points available. It is written by the quality scoring (just score-events) and not by hand. It is separate from the validation marker and from the maturity status.</em></p>
+<p><em>How well this Event meets the quality criteria, as a percentage of at most 100. The criteria are the attributes of this class that carry a quality_points annotation; the score is the points earned, less any penalty, over the points available, so a penalty can take it below 0. It is written by the quality scoring (just score-events) and not by hand. It is separate from the validation marker and from the maturity status.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/quality_score">http://example.org/aopwiki-emod/quality_score</a>
 Alias: quality_score</p>
 <!-- no inheritance hierarchy -->
@@ -515,10 +515,6 @@ Alias: quality_score</p>
 </thead>
 <tbody>
 <tr>
-<td>Minimum Value</td>
-<td>0</td>
-</tr>
-<tr>
 <td>Maximum Value</td>
 <td>100</td>
 </tr>
@@ -552,11 +548,12 @@ Alias: quality_score</p>
 <details>
 
 <pre><code class="language-yaml">name: quality_score
-description: How well this Event meets the quality criteria, as a percentage from
-  0 to 100. The criteria are the attributes of this class that carry a quality_points
-  annotation; the score is the points earned over the points available. It is written
-  by the quality scoring (just score-events) and not by hand. It is separate from
-  the validation marker and from the maturity status.
+description: How well this Event meets the quality criteria, as a percentage of at
+  most 100. The criteria are the attributes of this class that carry a quality_points
+  annotation; the score is the points earned, less any penalty, over the points available,
+  so a penalty can take it below 0. It is written by the quality scoring (just score-events)
+  and not by hand. It is separate from the validation marker and from the maturity
+  status.
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: quality_score
@@ -564,7 +561,6 @@ owner: MinEvent
 domain_of:
 - MinEvent
 range: float
-minimum_value: 0
 maximum_value: 100
 
 </code></pre>
