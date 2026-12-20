@@ -280,8 +280,8 @@
 
 
 
-        AopToEvent --&gt; "0..1" MinEvent : event_id
-        click MinEvent href "../MinEvent/"
+        AopToEvent --&gt; "0..1" CandidateEvent : event_id
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -344,7 +344,7 @@
 </tr>
 <tr>
 <td><a href="../event_id/">event_id</a></td>
-<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>0..1 <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -513,7 +513,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: MinEvent
+    range: CandidateEvent
   type:
     name: type
     from_schema: http://example.org/aopwiki-emod
@@ -627,7 +627,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: MinEvent
+    range: CandidateEvent
   type:
     name: type
     from_schema: http://example.org/aopwiki-emod

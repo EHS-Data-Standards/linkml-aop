@@ -285,8 +285,8 @@
 
 
 
-        KeRelationship --&gt; "0..1" MinEvent : downstream_event_id
-        click MinEvent href "../MinEvent/"
+        KeRelationship --&gt; "0..1" CandidateEvent : downstream_event_id
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -368,8 +368,8 @@
 
 
 
-        KeRelationship --&gt; "0..1" MinEvent : upstream_event_id
-        click MinEvent href "../MinEvent/"
+        KeRelationship --&gt; "0..1" CandidateEvent : upstream_event_id
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -409,13 +409,13 @@
 </tr>
 <tr>
 <td><a href="../upstream_event_id/">upstream_event_id</a></td>
-<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>0..1 <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../downstream_event_id/">downstream_event_id</a></td>
-<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>0..1 <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -689,14 +689,14 @@ attributes:
     rank: 1000
     domain_of:
     - KeRelationship
-    range: MinEvent
+    range: CandidateEvent
   downstream_event_id:
     name: downstream_event_id
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
     - KeRelationship
-    range: MinEvent
+    range: CandidateEvent
   how_it_works:
     name: how_it_works
     from_schema: http://example.org/aopwiki-emod
@@ -1038,7 +1038,7 @@ attributes:
     owner: KeRelationship
     domain_of:
     - KeRelationship
-    range: MinEvent
+    range: CandidateEvent
   downstream_event_id:
     name: downstream_event_id
     from_schema: http://example.org/aopwiki-emod
@@ -1047,7 +1047,7 @@ attributes:
     owner: KeRelationship
     domain_of:
     - KeRelationship
-    range: MinEvent
+    range: CandidateEvent
   how_it_works:
     name: how_it_works
     from_schema: http://example.org/aopwiki-emod
