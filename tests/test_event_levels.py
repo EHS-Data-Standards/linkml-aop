@@ -45,6 +45,20 @@ def test_event(name, record, _, as_event):
     assert passes(record, "Event") is as_event
 
 
+def test_a_candidate_event_requires_nothing_but_checks_what_it_holds():
+    """CandidateEvent holds a record below the minimal level."""
+    assert passes({"id": 887}, "CandidateEvent")
+    assert passes({**BASE, **LEVEL}, "CandidateEvent")
+    assert not passes({**BASE, "level_of_biological_organization": "Subcellular"}, "CandidateEvent")
+    assert not passes({**BASE, "cell_term": {"id": "UBERON:0002107"}}, "CandidateEvent")
+
+
+def test_the_marker_can_say_below_minimal():
+    marked = {**BASE, **LEVEL, "validation": {"level_reached": "BELOW_MINIMAL"}}
+    assert passes(marked, "CandidateEvent")
+    assert not passes(marked, "MinEvent")
+
+
 def test_every_event_is_a_min_event():
     """The EMOD level only tightens the minimal level: nothing passes Event alone."""
     for _, record, as_min, as_event in CASES:

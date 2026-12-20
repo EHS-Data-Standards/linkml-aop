@@ -141,23 +141,12 @@ classes:
         range: AopToTaxon
         inlined: true
         inlined_as_list: true
-  MinEvent:
+  CandidateEvent:
     description: >-
-      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.
+      An Event record with nothing required but its fields' own types: the class for a record that is held although it has not met the minimal level, for example a Key Event whose source gives no description and no method of measurement, kept as a candidate for content from other resources. CandidateEvent carries every field of an Event. MinEvent inherits from it and adds the minimal requirements, and Event inherits from MinEvent. The full definition of an Event is on Event.
     slots:
       - created_at
       - updated_at
-    rules:
-      - description: >-
-          An Event must have a method of measurement: either free text in measurement_method, or at least one linked Assay. If the free text is absent, an Assay is required.
-        preconditions:
-          slot_conditions:
-            measurement_method:
-              value_presence: ABSENT
-        postconditions:
-          slot_conditions:
-            assays:
-              required: true
     attributes:
       id:
         identifier: true
@@ -165,7 +154,6 @@ classes:
       title:
         description: >-
           A descriptive phrase which defines a discrete biological change that can be measured.
-        required: true
         annotations:
           quality_points: 1
       short_name:
@@ -175,7 +163,6 @@ classes:
         description: >-
           The level of biological organization at which the Key Event occurs (e.g., molecular, cellular, tissue, organ, organism).
         range: BiologicalOrganizationEnum
-        required: true
         annotations:
           quality_points: 1
       how_it_works:
@@ -286,7 +273,7 @@ classes:
           quality_penalty: only_open_for_adoption=4
       validation:
         description: >-
-          The validation marker: the result of checking this record against the two levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.
+          The validation marker: the result of checking this record against the levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.
         range: ValidationResult
         inlined: true
       quality_score:
@@ -344,6 +331,27 @@ classes:
         range: EventToTaxon
         inlined: true
         inlined_as_list: true
+  MinEvent:
+    is_a: CandidateEvent
+    description: >-
+      An Event at the minimal level. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent inherits every field from CandidateEvent and requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is on Event.
+    rules:
+      - description: >-
+          An Event must have a method of measurement: either free text in measurement_method, or at least one linked Assay. If the free text is absent, an Assay is required.
+        preconditions:
+          slot_conditions:
+            measurement_method:
+              value_presence: ABSENT
+        postconditions:
+          slot_conditions:
+            assays:
+              required: true
+    slot_usage:
+      title:
+        required: true
+      level_of_biological_organization:
+        range: BiologicalOrganizationEnum
+        required: true
   Event:
     is_a: MinEvent
     description: >-
@@ -361,6 +369,8 @@ classes:
       description:
         required: true
       assays:
+        range: Assay
+        multivalued: true
         required: true
   OntologyTerm:
     abstract: true
@@ -402,12 +412,12 @@ classes:
     attributes:
       level_reached:
         description: >-
-          The highest level whose requirements the record met.
+          The highest level whose requirements the record met, or BELOW_MINIMAL when it met none.
         range: ValidationLevelEnum
         required: true
       unmet_requirements:
         description: >-
-          The requirements of the EMOD level that the record did not meet, one per entry. Empty when level_reached is EMOD.
+          The requirements of the next level up that the record did not meet, one per entry: those of the minimal level when level_reached is BELOW_MINIMAL, those of the EMOD level when it is MINIMAL. Empty when level_reached is EMOD.
         multivalued: true
       checked_on:
         description: >-
@@ -1677,9 +1687,12 @@ enums:
           A final Key Event of the AOP: an adverse effect considered relevant to risk assessment or regulatory decision-making.
   ValidationLevelEnum:
     permissible_values:
+      BELOW_MINIMAL:
+        description: >-
+          The record does not meet the minimal requirements (for an Event, those of MinEvent). It is held as a candidate (for an Event, as a CandidateEvent), to be supplemented or corrected.
       MINIMAL:
         description: >-
-          The record meets the minimal requirements to be stored (for an Event, those of MinEvent) but not those of the EMOD level.
+          The record meets the minimal requirements (for an Event, those of MinEvent) but not those of the EMOD level.
       EMOD:
         description: >-
           The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.
