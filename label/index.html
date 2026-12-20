@@ -356,23 +356,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Schema Source
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -433,8 +416,28 @@ Alias: label</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../OntologyTerm/">OntologyTerm</a></td>
+<td>A reference to a term in an ontology: its identifier and its label</td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../License/">License</a></td>
 <td></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SubcellularTerm/">SubcellularTerm</a></td>
+<td>A location inside the cell, as a cellular component term of the Gene Ontology...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../OrganTerm/">OrganTerm</a></td>
+<td>An organ or tissue, as a term of the Uber-anatomy ontology (UBERON)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../CellTerm/">CellTerm</a></td>
+<td>A cell type, as a term of the Cell Ontology (CL)</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -455,7 +458,7 @@ Alias: label</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../License/">License</a></td>
+<td><a href="../OntologyTerm/">OntologyTerm</a>, <a href="../License/">License</a></td>
 </tr>
 </tbody>
 </table>
@@ -469,30 +472,12 @@ Alias: label</p>
 </thead>
 <tbody>
 <tr>
-<td>### Slot Characteristics</td>
+<td></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../License/">License</a></td>
-</tr>
-</tbody>
-</table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: http://example.org/aopwiki-emod</li>
-</ul>
 <h2 id="mappings">Mappings</h2>
 <table>
 <thead>
@@ -516,11 +501,9 @@ Alias: label</p>
 <details>
 
 <pre><code class="language-yaml">name: label
-from_schema: http://example.org/aopwiki-emod
-rank: 1000
 alias: label
-owner: License
 domain_of:
+- OntologyTerm
 - License
 range: string
 

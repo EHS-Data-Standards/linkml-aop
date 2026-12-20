@@ -617,6 +617,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -627,7 +628,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -636,7 +636,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -650,7 +649,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -672,17 +670,15 @@ attributes:
   description:
     name: description
     from_schema: http://example.org/aopwiki-emod
-    rank: 1000
     domain_of:
+    - MinEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
     - Directness
     - ExperimentSetup
     - License
     - OecdStatus
-    - OrganTerm
   detection_technology:
     name: detection_technology
     from_schema: http://example.org/aopwiki-emod
@@ -822,6 +818,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -832,7 +829,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -841,7 +837,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -855,7 +850,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -880,19 +874,17 @@ attributes:
   description:
     name: description
     from_schema: http://example.org/aopwiki-emod
-    rank: 1000
     alias: description
     owner: Assay
     domain_of:
+    - MinEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
     - Directness
     - ExperimentSetup
     - License
     - OecdStatus
-    - OrganTerm
     range: string
   detection_technology:
     name: detection_technology
@@ -1057,7 +1049,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -1066,7 +1057,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -1080,7 +1070,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -1109,7 +1098,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -1118,7 +1106,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -1132,7 +1119,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon

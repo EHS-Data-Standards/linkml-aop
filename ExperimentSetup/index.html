@@ -409,6 +409,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -419,7 +420,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -428,7 +428,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -442,7 +441,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -473,15 +471,14 @@ attributes:
     name: description
     from_schema: http://example.org/aopwiki-emod
     domain_of:
+    - MinEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
     - Directness
     - ExperimentSetup
     - License
     - OecdStatus
-    - OrganTerm
   cell_terms:
     name: cell_terms
     from_schema: http://example.org/aopwiki-emod
@@ -509,6 +506,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -519,7 +517,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -528,7 +525,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -542,7 +538,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -579,15 +574,14 @@ attributes:
     alias: description
     owner: ExperimentSetup
     domain_of:
+    - MinEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
     - Directness
     - ExperimentSetup
     - License
     - OecdStatus
-    - OrganTerm
     range: string
   cell_terms:
     name: cell_terms
@@ -621,7 +615,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -630,7 +623,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -644,7 +636,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -673,7 +664,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -682,7 +672,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -696,7 +685,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon

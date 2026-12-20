@@ -416,12 +416,22 @@ Alias: description</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../OecdStatus/">OecdStatus</a></td>
+<td><a href="../ExperimentSetup/">ExperimentSetup</a></td>
 <td></td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../BiologicalProcess/">BiologicalProcess</a></td>
+<td><a href="../License/">License</a></td>
+<td></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../OecdStatus/">OecdStatus</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -431,17 +441,12 @@ Alias: description</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../ExperimentSetup/">ExperimentSetup</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../BiologicalObject/">BiologicalObject</a></td>
 <td></td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../CellTerm/">CellTerm</a></td>
+<td><a href="../BiologicalProcess/">BiologicalProcess</a></td>
 <td></td>
 <td>no</td>
 </tr>
@@ -451,14 +456,9 @@ Alias: description</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../OrganTerm/">OrganTerm</a></td>
-<td></td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../License/">License</a></td>
-<td></td>
-<td>no</td>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td>yes</td>
 </tr>
 </tbody>
 </table>
@@ -478,7 +478,7 @@ Alias: description</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Assay/">Assay</a>, <a href="../BiologicalObject/">BiologicalObject</a>, <a href="../BiologicalProcess/">BiologicalProcess</a>, <a href="../CellTerm/">CellTerm</a>, <a href="../Directness/">Directness</a>, <a href="../ExperimentSetup/">ExperimentSetup</a>, <a href="../License/">License</a>, <a href="../OecdStatus/">OecdStatus</a>, <a href="../OrganTerm/">OrganTerm</a></td>
+<td><a href="../MinEvent/">MinEvent</a>, <a href="../Assay/">Assay</a>, <a href="../BiologicalObject/">BiologicalObject</a>, <a href="../BiologicalProcess/">BiologicalProcess</a>, <a href="../Directness/">Directness</a>, <a href="../ExperimentSetup/">ExperimentSetup</a>, <a href="../License/">License</a>, <a href="../OecdStatus/">OecdStatus</a></td>
 </tr>
 </tbody>
 </table>
@@ -523,15 +523,14 @@ Alias: description</p>
 <pre><code class="language-yaml">name: description
 alias: description
 domain_of:
+- MinEvent
 - Assay
 - BiologicalObject
 - BiologicalProcess
-- CellTerm
 - Directness
 - ExperimentSetup
 - License
 - OecdStatus
-- OrganTerm
 range: string
 
 </code></pre>

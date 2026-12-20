@@ -159,6 +159,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#inheritance">
+<span class="md-ellipsis">
+      
+        Inheritance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#slots">
 <span class="md-ellipsis">
       
@@ -246,31 +255,27 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-organterm">Class: OrganTerm</h1>
+<p><em>An organ or tissue, as a term of the Uber-anatomy ontology (UBERON).</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/OrganTerm">http://example.org/aopwiki-emod/OrganTerm</a></p>
 <div class="mermaid"> classDiagram
     class OrganTerm
     click OrganTerm href "../OrganTerm/"
-      OrganTerm : created_at
-
-      OrganTerm : description
+      OntologyTerm &lt;|-- OrganTerm
+        click OntologyTerm href "../OntologyTerm/"
 
       OrganTerm : id
 
-      OrganTerm : official_name
-
-      OrganTerm : source
-
-      OrganTerm : source_id
-
-      OrganTerm : term
-
-      OrganTerm : updated_at
-
-      OrganTerm : url
+      OrganTerm : label
 
 
 </div>
-<!-- no inheritance hierarchy -->
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li><a href="../OntologyTerm/">OntologyTerm</a><ul>
+<li><strong>OrganTerm</strong></li>
+</ul>
+</li>
+</ul>
 <h2 id="slots">Slots</h2>
 <table>
 <thead>
@@ -283,58 +288,16 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../created_at/">created_at</a></td>
-<td>0..1 <br/> <a href="../Datetime/">Datetime</a></td>
-<td>Timestamp of when the record was created</td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../updated_at/">updated_at</a></td>
-<td>0..1 <br/> <a href="../Datetime/">Datetime</a></td>
-<td>Timestamp of when the record was last updated</td>
-<td>direct</td>
-</tr>
-<tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../Integer/">Integer</a></td>
-<td></td>
-<td>direct</td>
+<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
+<td>The identifier of the term, as a CURIE: the ontology's prefix, a colon, and t...</td>
+<td><a href="../OntologyTerm/">OntologyTerm</a></td>
 </tr>
 <tr>
-<td><a href="../source_id/">source_id</a></td>
+<td><a href="../label/">label</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../term/">term</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../official_name/">official_name</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../source/">source</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../description/">description</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../url/">url</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
-<td>direct</td>
+<td>The human-readable label of the term in its ontology</td>
+<td><a href="../OntologyTerm/">OntologyTerm</a></td>
 </tr>
 </tbody>
 </table>
@@ -351,13 +314,13 @@
 <tbody>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
-<td><a href="../organ_term_id/">organ_term_id</a></td>
+<td><a href="../organ_term/">organ_term</a></td>
 <td>range</td>
 <td><a href="./">OrganTerm</a></td>
 </tr>
 <tr>
 <td><a href="../Event/">Event</a></td>
-<td><a href="../organ_term_id/">organ_term_id</a></td>
+<td><a href="../organ_term/">organ_term</a></td>
 <td>range</td>
 <td><a href="./">OrganTerm</a></td>
 </tr>
@@ -392,141 +355,38 @@
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: OrganTerm
+description: An organ or tissue, as a term of the Uber-anatomy ontology (UBERON).
 from_schema: http://example.org/aopwiki-emod
-slots:
-- created_at
-- updated_at
-attributes:
+is_a: OntologyTerm
+slot_usage:
   id:
     name: id
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    - Assay
-    - Observation
-    - EmpiricalEvidence
-    - Stressor
-    - Citation
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - AopToEvent
-    - AopToLifeStage
-    - AopToKeRelationship
-    - AopToSex
-    - AopToPrototypicalStressor
-    - AopToTaxon
-    - AssignedLicense
-    - BioTargetFamily
-    - CellTerm
-    - ConfidenceLevel
-    - Directness
-    - EventToLifeStage
-    - EventToSex
-    - EventToTaxon
-    - ExperimentSetup
-    - ExperimentType
-    - Handbook
-    - HarmonizedAop
-    - HarmonizedEvent
-    - License
-    - LifeStageTerm
-    - OecdStatus
-    - OrganTerm
-    - KeRelationshipToLifeStage
-    - KeRelationshipToSex
-    - KeRelationshipToTaxon
-    - SexTerm
-    - EventComponent
-    - TaxonTerm
-    - TestGuideline
-    - User
-    range: integer
-  source_id:
-    name: source_id
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - OrganTerm
-    - TaxonTerm
-  term:
-    name: term
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - CellTerm
-    - ConfidenceLevel
-    - Directness
-    - LifeStageTerm
-    - OrganTerm
-    - SexTerm
-    - TaxonTerm
-  official_name:
-    name: official_name
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - CellTerm
-    - OrganTerm
-  source:
-    name: source
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - OrganTerm
-    - TaxonTerm
-  description:
-    name: description
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Assay
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - Directness
-    - ExperimentSetup
-    - License
-    - OecdStatus
-    - OrganTerm
-  url:
-    name: url
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - OrganTerm
+    pattern: ^UBERON:\d+$
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: OrganTerm
+description: An organ or tissue, as a term of the Uber-anatomy ontology (UBERON).
 from_schema: http://example.org/aopwiki-emod
+is_a: OntologyTerm
+slot_usage:
+  id:
+    name: id
+    pattern: ^UBERON:\d+$
 attributes:
   id:
     name: id
+    description: 'The identifier of the term, as a CURIE: the ontology''s prefix,
+      a colon, and the term''s number. For example CL:0000255.'
     from_schema: http://example.org/aopwiki-emod
     alias: id
     owner: OrganTerm
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -537,7 +397,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -546,7 +405,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -560,7 +418,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -569,194 +426,21 @@ attributes:
     - TaxonTerm
     - TestGuideline
     - User
-    range: integer
-  source_id:
-    name: source_id
-    from_schema: http://example.org/aopwiki-emod
-    alias: source_id
-    owner: OrganTerm
-    domain_of:
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - OrganTerm
-    - TaxonTerm
-    range: string
-  term:
-    name: term
-    from_schema: http://example.org/aopwiki-emod
-    alias: term
-    owner: OrganTerm
-    domain_of:
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - CellTerm
-    - ConfidenceLevel
-    - Directness
-    - LifeStageTerm
-    - OrganTerm
-    - SexTerm
-    - TaxonTerm
-    range: string
-  official_name:
-    name: official_name
-    from_schema: http://example.org/aopwiki-emod
-    alias: official_name
-    owner: OrganTerm
-    domain_of:
-    - CellTerm
-    - OrganTerm
-    range: string
-  source:
-    name: source
-    from_schema: http://example.org/aopwiki-emod
-    alias: source
-    owner: OrganTerm
-    domain_of:
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - OrganTerm
-    - TaxonTerm
-    range: string
-  description:
-    name: description
-    from_schema: http://example.org/aopwiki-emod
-    alias: description
-    owner: OrganTerm
-    domain_of:
-    - Assay
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - Directness
-    - ExperimentSetup
-    - License
-    - OecdStatus
-    - OrganTerm
-    range: string
-  url:
-    name: url
-    from_schema: http://example.org/aopwiki-emod
-    alias: url
-    owner: OrganTerm
-    domain_of:
-    - BiologicalObject
-    - BiologicalProcess
-    - CellTerm
-    - OrganTerm
-    range: string
-  created_at:
-    name: created_at
-    description: Timestamp of when the record was created
+    range: uriorcurie
+    required: true
+    pattern: ^UBERON:\d+$
+  label:
+    name: label
+    description: The human-readable label of the term in its ontology. For example
+      "eukaryotic cell".
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: created_at
+    alias: label
     owner: OrganTerm
     domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    - Assay
-    - Observation
-    - EmpiricalEvidence
-    - Stressor
-    - Citation
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - AopToEvent
-    - AopToLifeStage
-    - AopToKeRelationship
-    - AopToSex
-    - AopToPrototypicalStressor
-    - AopToTaxon
-    - AssignedLicense
-    - BioTargetFamily
-    - CellTerm
-    - ConfidenceLevel
-    - Directness
-    - EventToLifeStage
-    - EventToSex
-    - EventToTaxon
-    - ExperimentSetup
-    - ExperimentType
-    - Handbook
-    - HarmonizedAop
-    - HarmonizedEvent
+    - OntologyTerm
     - License
-    - LifeStageTerm
-    - OecdStatus
-    - OrganTerm
-    - KeRelationshipToLifeStage
-    - KeRelationshipToSex
-    - KeRelationshipToTaxon
-    - SexTerm
-    - EventComponent
-    - TaxonTerm
-    - TestGuideline
-    range: datetime
-  updated_at:
-    name: updated_at
-    description: Timestamp of when the record was last updated
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    alias: updated_at
-    owner: OrganTerm
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    - Assay
-    - Observation
-    - EmpiricalEvidence
-    - Stressor
-    - Citation
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - AopToEvent
-    - AopToLifeStage
-    - AopToKeRelationship
-    - AopToSex
-    - AopToPrototypicalStressor
-    - AopToTaxon
-    - AssignedLicense
-    - BioTargetFamily
-    - CellTerm
-    - ConfidenceLevel
-    - Directness
-    - EventToLifeStage
-    - EventToSex
-    - EventToTaxon
-    - ExperimentSetup
-    - ExperimentType
-    - Handbook
-    - HarmonizedAop
-    - HarmonizedEvent
-    - License
-    - LifeStageTerm
-    - OecdStatus
-    - OrganTerm
-    - KeRelationshipToLifeStage
-    - KeRelationshipToSex
-    - KeRelationshipToTaxon
-    - SexTerm
-    - EventComponent
-    - TaxonTerm
-    - TestGuideline
-    range: datetime
+    range: string
 
 </code></pre>
 </details>

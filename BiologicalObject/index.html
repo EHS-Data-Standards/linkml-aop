@@ -410,6 +410,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -420,7 +421,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -429,7 +429,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -443,7 +442,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -461,12 +459,9 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - LifeStageTerm
-    - OrganTerm
     - SexTerm
     - TaxonTerm
   source:
@@ -477,8 +472,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
-    - OrganTerm
     - TaxonTerm
     range: BiologicalObjectSourceEnum
   source_id:
@@ -489,22 +482,19 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
-    - OrganTerm
     - TaxonTerm
   description:
     name: description
     from_schema: http://example.org/aopwiki-emod
     domain_of:
+    - MinEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
     - Directness
     - ExperimentSetup
     - License
     - OecdStatus
-    - OrganTerm
   url:
     name: url
     from_schema: http://example.org/aopwiki-emod
@@ -512,8 +502,6 @@ attributes:
     domain_of:
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
-    - OrganTerm
 
 </code></pre>
 </details>
@@ -530,6 +518,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -540,7 +529,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -549,7 +537,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -563,7 +550,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -583,12 +569,9 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - LifeStageTerm
-    - OrganTerm
     - SexTerm
     - TaxonTerm
     range: string
@@ -602,8 +585,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
-    - OrganTerm
     - TaxonTerm
     range: BiologicalObjectSourceEnum
   source_id:
@@ -616,8 +597,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
-    - OrganTerm
     - TaxonTerm
     range: string
   description:
@@ -626,15 +605,14 @@ attributes:
     alias: description
     owner: BiologicalObject
     domain_of:
+    - MinEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
     - Directness
     - ExperimentSetup
     - License
     - OecdStatus
-    - OrganTerm
     range: string
   url:
     name: url
@@ -645,8 +623,6 @@ attributes:
     domain_of:
     - BiologicalObject
     - BiologicalProcess
-    - CellTerm
-    - OrganTerm
     range: string
   created_at:
     name: created_at
@@ -668,7 +644,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -677,7 +652,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -691,7 +665,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -720,7 +693,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -729,7 +701,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -743,7 +714,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon

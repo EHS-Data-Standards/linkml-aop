@@ -542,10 +542,6 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="CellTerm/">CellTerm</a></td>
-<td></td>
-</tr>
-<tr>
 <td><a href="Citation/">Citation</a></td>
 <td></td>
 </tr>
@@ -618,10 +614,6 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="LevelOfBiologicalOrganization/">LevelOfBiologicalOrganization</a></td>
-<td>The scale of biological organisation at which a Key Event occurs, from molecu...</td>
-</tr>
-<tr>
 <td><a href="License/">License</a></td>
 <td></td>
 </tr>
@@ -646,8 +638,20 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="OrganTerm/">OrganTerm</a></td>
-<td></td>
+<td><a href="OntologyTerm/">OntologyTerm</a></td>
+<td>A reference to a term in an ontology: its identifier and its label</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CellTerm/">CellTerm</a></td>
+<td>A cell type, as a term of the Cell Ontology (CL)</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="OrganTerm/">OrganTerm</a></td>
+<td>An organ or tissue, as a term of the Uber-anatomy ontology (UBERON)</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SubcellularTerm/">SubcellularTerm</a></td>
+<td>A location inside the cell, as a cellular component term of the Gene Ontology...</td>
 </tr>
 <tr>
 <td><a href="SexTerm/">SexTerm</a></td>
@@ -753,10 +757,6 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="biological_organization_id/">biological_organization_id</a></td>
-<td>The level of biological organization at which the Key Event occurs (e</td>
-</tr>
-<tr>
 <td><a href="biological_plausibility/">biological_plausibility</a></td>
 <td>The biological rationale for a connection between the upstream and downstream...</td>
 </tr>
@@ -769,8 +769,8 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="cell_term_id/">cell_term_id</a></td>
-<td>The cell type in which the Key Event takes place</td>
+<td><a href="cell_term/">cell_term</a></td>
+<td>The cell type in which the Key Event takes place, as a Cell Ontology term</td>
 </tr>
 <tr>
 <td><a href="cell_terms/">cell_terms</a></td>
@@ -813,12 +813,8 @@
 <td>Timestamp of when the record was created</td>
 </tr>
 <tr>
-<td><a href="definition/">definition</a></td>
-<td>A description of the biological state being observed or measured, the biologi...</td>
-</tr>
-<tr>
 <td><a href="description/">description</a></td>
-<td></td>
+<td>A description of the biological state being observed or measured, the biologi...</td>
 </tr>
 <tr>
 <td><a href="detection_technology/">detection_technology</a></td>
@@ -994,11 +990,15 @@
 </tr>
 <tr>
 <td><a href="label/">label</a></td>
-<td></td>
+<td>The human-readable label of the term in its ontology</td>
 </tr>
 <tr>
 <td><a href="legacy/">legacy</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="level_of_biological_organization/">level_of_biological_organization</a></td>
+<td>The level of biological organization at which the Key Event occurs (e</td>
 </tr>
 <tr>
 <td><a href="level_reached/">level_reached</a></td>
@@ -1033,7 +1033,7 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="measured_or_detected/">measured_or_detected</a></td>
+<td><a href="measurement_method/">measurement_method</a></td>
 <td>A description of the type(s) of measurements that can be employed to evaluate...</td>
 </tr>
 <tr>
@@ -1073,16 +1073,12 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="official_name/">official_name</a></td>
-<td></td>
-</tr>
-<tr>
 <td><a href="optional_considerations/">optional_considerations</a></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="organ_term_id/">organ_term_id</a></td>
-<td>The organ or tissue in which the Key Event takes place</td>
+<td><a href="organ_term/">organ_term</a></td>
+<td>The organ or tissue in which the Key Event takes place, as an UBERON term</td>
 </tr>
 <tr>
 <td><a href="overall_assessment/">overall_assessment</a></td>
@@ -1237,6 +1233,10 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="subcellular_term/">subcellular_term</a></td>
+<td>The location inside the cell at which the Key Event takes place, as a Gene On...</td>
+</tr>
+<tr>
 <td><a href="supporting_tax_evidence/">supporting_tax_evidence</a></td>
 <td>Evidence describing the taxonomic applicability of the Key Event, using Latin...</td>
 </tr>
@@ -1344,6 +1344,10 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="AnatomicalStructureEnum/">AnatomicalStructureEnum</a></td>
+<td>Multicellular anatomical structures in UBERON: organs and tissues alike, and ...</td>
+</tr>
+<tr>
 <td><a href="BiologicalActionEnum/">BiologicalActionEnum</a></td>
 <td></td>
 </tr>
@@ -1353,11 +1357,19 @@
 </tr>
 <tr>
 <td><a href="BiologicalOrganizationEnum/">BiologicalOrganizationEnum</a></td>
-<td></td>
+<td>The scale of biological organisation at which a Key Event occurs, from molecu...</td>
 </tr>
 <tr>
 <td><a href="BiologicalProcessSourceEnum/">BiologicalProcessSourceEnum</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="CellTypeEnum/">CellTypeEnum</a></td>
+<td>Cell types in the Cell Ontology (CL), rooted at its top term, cell</td>
+</tr>
+<tr>
+<td><a href="CellularComponentEnum/">CellularComponentEnum</a></td>
+<td>Locations inside or around the cell in the Gene Ontology (GO), rooted at its ...</td>
 </tr>
 <tr>
 <td><a href="ConcordanceEnum/">ConcordanceEnum</a></td>

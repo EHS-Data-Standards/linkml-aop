@@ -5,6 +5,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/AnatomicalStructureEnum/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/Aop/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -78,6 +82,14 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/CellTerm/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/CellTypeEnum/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/CellularComponentEnum/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -221,10 +233,6 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/LevelOfBiologicalOrganization/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/License/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -265,6 +273,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/OntologyTerm/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/OrganTerm/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -294,6 +306,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/String/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/SubcellularTerm/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -409,10 +425,6 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/biological_organization_id/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/biological_plausibility/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -425,7 +437,7 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/cell_term_id/</loc>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/cell_term/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -466,10 +478,6 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/created_at/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/definition/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -657,6 +665,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/level_of_biological_organization/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/level_reached/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -689,7 +701,7 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/measured_or_detected/</loc>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/measurement_method/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -729,15 +741,11 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/official_name/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/optional_considerations/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/organ_term_id/</loc>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/organ_term/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -890,6 +898,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/stressor_id/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/subcellular_term/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

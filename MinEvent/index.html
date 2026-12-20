@@ -274,7 +274,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-minevent">Class: MinEvent</h1>
-<p><em>An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.</em></p>
+<p><em>An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/MinEvent">http://example.org/aopwiki-emod/MinEvent</a></p>
 <div class="mermaid"> classDiagram
     class MinEvent
@@ -321,24 +321,13 @@
 
 
 
-      MinEvent : biological_organization_id
+      MinEvent : cell_term
 
 
 
 
 
-        MinEvent --&gt; "1" LevelOfBiologicalOrganization : biological_organization_id
-        click LevelOfBiologicalOrganization href "../LevelOfBiologicalOrganization/"
-
-
-
-      MinEvent : cell_term_id
-
-
-
-
-
-        MinEvent --&gt; "0..1" CellTerm : cell_term_id
+        MinEvent --&gt; "0..1" CellTerm : cell_term
         click CellTerm href "../CellTerm/"
 
 
@@ -347,7 +336,7 @@
 
       MinEvent : created_at
 
-      MinEvent : definition
+      MinEvent : description
 
       MinEvent : event_components
 
@@ -372,6 +361,17 @@
 
       MinEvent : integration_score
 
+      MinEvent : level_of_biological_organization
+
+
+
+
+
+        MinEvent --&gt; "1" BiologicalOrganizationEnum : level_of_biological_organization
+        click BiologicalOrganizationEnum href "../BiologicalOrganizationEnum/"
+
+
+
       MinEvent : life_stages
 
 
@@ -383,7 +383,7 @@
 
 
 
-      MinEvent : measured_or_detected
+      MinEvent : measurement_method
 
       MinEvent : observations
 
@@ -396,13 +396,13 @@
 
 
 
-      MinEvent : organ_term_id
+      MinEvent : organ_term
 
 
 
 
 
-        MinEvent --&gt; "0..1" OrganTerm : organ_term_id
+        MinEvent --&gt; "0..1" OrganTerm : organ_term
         click OrganTerm href "../OrganTerm/"
 
 
@@ -421,6 +421,17 @@
 
 
       MinEvent : short_name
+
+      MinEvent : subcellular_term
+
+
+
+
+
+        MinEvent --&gt; "0..1" SubcellularTerm : subcellular_term
+        click SubcellularTerm href "../SubcellularTerm/"
+
+
 
       MinEvent : supporting_tax_evidence
 
@@ -512,8 +523,8 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../biological_organization_id/">biological_organization_id</a></td>
-<td>1 <br/> <a href="../LevelOfBiologicalOrganization/">LevelOfBiologicalOrganization</a></td>
+<td><a href="../level_of_biological_organization/">level_of_biological_organization</a></td>
+<td>1 <br/> <a href="../BiologicalOrganizationEnum/">BiologicalOrganizationEnum</a></td>
 <td>The level of biological organization at which the Key Event occurs (e</td>
 <td>direct</td>
 </tr>
@@ -524,7 +535,7 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../measured_or_detected/">measured_or_detected</a></td>
+<td><a href="../measurement_method/">measurement_method</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>A description of the type(s) of measurements that can be employed to evaluate...</td>
 <td>direct</td>
@@ -554,21 +565,27 @@
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../definition/">definition</a></td>
+<td><a href="../description/">description</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>A description of the biological state being observed or measured, the biologi...</td>
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../organ_term_id/">organ_term_id</a></td>
+<td><a href="../organ_term/">organ_term</a></td>
 <td>0..1 <br/> <a href="../OrganTerm/">OrganTerm</a></td>
-<td>The organ or tissue in which the Key Event takes place</td>
+<td>The organ or tissue in which the Key Event takes place, as an UBERON term</td>
 <td>direct</td>
 </tr>
 <tr>
-<td><a href="../cell_term_id/">cell_term_id</a></td>
+<td><a href="../cell_term/">cell_term</a></td>
 <td>0..1 <br/> <a href="../CellTerm/">CellTerm</a></td>
-<td>The cell type in which the Key Event takes place</td>
+<td>The cell type in which the Key Event takes place, as a Cell Ontology term</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../subcellular_term/">subcellular_term</a></td>
+<td>0..1 <br/> <a href="../SubcellularTerm/">SubcellularTerm</a></td>
+<td>The location inside the cell at which the Key Event takes place, as a Gene On...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -768,7 +785,7 @@
 <tbody>
 <tr>
 <td>slot_conditions</td>
-<td><code>{'measured_or_detected': {'value_presence': 'ABSENT'}}</code></td>
+<td><code>{'measurement_method': {'value_presence': 'ABSENT'}}</code></td>
 <td><code>{'assays': {'required': True}}</code></td>
 <td></td>
 </tr>
@@ -805,10 +822,10 @@
 <pre><code class="language-yaml">name: MinEvent
 description: 'An Event at the minimal level: the requirements any Event must meet
   to be stored. It must have a title, a level of biological organization, and a method
-  of measurement, given either as free text (measured_or_detected) or as at least
-  one linked Assay. MinEvent carries every field of an Event but requires only the
-  minimum; Event inherits from it and adds the stricter requirements for an Event
-  to count as validated. The full definition of an Event is below.'
+  of measurement, given either as free text (measurement_method) or as at least one
+  linked Assay. MinEvent carries every field of an Event but requires only the minimum;
+  Event inherits from it and adds the stricter requirements for an Event to count
+  as validated. The full definition of an Event is below.'
 from_schema: http://example.org/aopwiki-emod
 slots:
 - created_at
@@ -821,6 +838,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -831,7 +849,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -840,7 +857,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -854,7 +870,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -884,17 +899,16 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
-  biological_organization_id:
-    name: biological_organization_id
+  level_of_biological_organization:
+    name: level_of_biological_organization
     description: The level of biological organization at which the Key Event occurs
       (e.g., molecular, cellular, tissue, organ, organism).
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
     - MinEvent
-    range: LevelOfBiologicalOrganization
+    range: BiologicalOrganizationEnum
     required: true
-    inlined: true
   how_it_works:
     name: how_it_works
     description: The mechanistic basis explaining how perturbation of this Key Event
@@ -904,8 +918,8 @@ attributes:
     domain_of:
     - MinEvent
     - KeRelationship
-  measured_or_detected:
-    name: measured_or_detected
+  measurement_method:
+    name: measurement_method
     description: A description of the type(s) of measurements that can be employed
       to evaluate the Key Event and the relative level of scientific confidence in
       those measurements.
@@ -945,8 +959,8 @@ attributes:
     domain_of:
     - MinEvent
     - KeRelationship
-  definition:
-    name: definition
+  description:
+    name: description
     description: A description of the biological state being observed or measured,
       the biological compartment in which it is measured, and its general role in
       the biology.
@@ -954,23 +968,54 @@ attributes:
     rank: 1000
     domain_of:
     - MinEvent
-  organ_term_id:
-    name: organ_term_id
-    description: The organ or tissue in which the Key Event takes place.
+    - Assay
+    - BiologicalObject
+    - BiologicalProcess
+    - Directness
+    - ExperimentSetup
+    - License
+    - OecdStatus
+  organ_term:
+    name: organ_term
+    description: The organ or tissue in which the Key Event takes place, as an UBERON
+      term.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
     - MinEvent
     range: OrganTerm
+    bindings:
+    - range: AnatomicalStructureEnum
+      obligation_level: REQUIRED
+      binds_value_of: id
     inlined: true
-  cell_term_id:
-    name: cell_term_id
-    description: The cell type in which the Key Event takes place.
+  cell_term:
+    name: cell_term
+    description: The cell type in which the Key Event takes place, as a Cell Ontology
+      term.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
     - MinEvent
     range: CellTerm
+    bindings:
+    - range: CellTypeEnum
+      obligation_level: REQUIRED
+      binds_value_of: id
+    inlined: true
+  subcellular_term:
+    name: subcellular_term
+    description: The location inside the cell at which the Key Event takes place,
+      as a Gene Ontology cellular component term.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    domain_of:
+    - MinEvent
+    range: SubcellularTerm
+    bindings:
+    - range: CellularComponentEnum
+      obligation_level: REQUIRED
+      binds_value_of: id
     inlined: true
   completion_score:
     name: completion_score
@@ -1129,15 +1174,15 @@ attributes:
 rules:
 - preconditions:
     slot_conditions:
-      measured_or_detected:
-        name: measured_or_detected
+      measurement_method:
+        name: measurement_method
         value_presence: ABSENT
   postconditions:
     slot_conditions:
       assays:
         name: assays
         required: true
-  description: 'An Event must have a method of measurement: either free text in measured_or_detected,
+  description: 'An Event must have a method of measurement: either free text in measurement_method,
     or at least one linked Assay. If the free text is absent, an Assay is required.'
 
 </code></pre>
@@ -1147,10 +1192,10 @@ rules:
 <pre><code class="language-yaml">name: MinEvent
 description: 'An Event at the minimal level: the requirements any Event must meet
   to be stored. It must have a title, a level of biological organization, and a method
-  of measurement, given either as free text (measured_or_detected) or as at least
-  one linked Assay. MinEvent carries every field of an Event but requires only the
-  minimum; Event inherits from it and adds the stricter requirements for an Event
-  to count as validated. The full definition of an Event is below.'
+  of measurement, given either as free text (measurement_method) or as at least one
+  linked Assay. MinEvent carries every field of an Event but requires only the minimum;
+  Event inherits from it and adds the stricter requirements for an Event to count
+  as validated. The full definition of an Event is below.'
 from_schema: http://example.org/aopwiki-emod
 attributes:
   id:
@@ -1162,6 +1207,7 @@ attributes:
     domain_of:
     - Aop
     - MinEvent
+    - OntologyTerm
     - KeRelationship
     - Assay
     - Observation
@@ -1172,7 +1218,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -1181,7 +1226,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -1195,7 +1239,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -1231,19 +1274,18 @@ attributes:
     - Aop
     - MinEvent
     range: string
-  biological_organization_id:
-    name: biological_organization_id
+  level_of_biological_organization:
+    name: level_of_biological_organization
     description: The level of biological organization at which the Key Event occurs
       (e.g., molecular, cellular, tissue, organ, organism).
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: biological_organization_id
+    alias: level_of_biological_organization
     owner: MinEvent
     domain_of:
     - MinEvent
-    range: LevelOfBiologicalOrganization
+    range: BiologicalOrganizationEnum
     required: true
-    inlined: true
   how_it_works:
     name: how_it_works
     description: The mechanistic basis explaining how perturbation of this Key Event
@@ -1256,14 +1298,14 @@ attributes:
     - MinEvent
     - KeRelationship
     range: string
-  measured_or_detected:
-    name: measured_or_detected
+  measurement_method:
+    name: measurement_method
     description: A description of the type(s) of measurements that can be employed
       to evaluate the Key Event and the relative level of scientific confidence in
       those measurements.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: measured_or_detected
+    alias: measurement_method
     owner: MinEvent
     domain_of:
     - MinEvent
@@ -1312,39 +1354,72 @@ attributes:
     - MinEvent
     - KeRelationship
     range: string
-  definition:
-    name: definition
+  description:
+    name: description
     description: A description of the biological state being observed or measured,
       the biological compartment in which it is measured, and its general role in
       the biology.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: definition
+    alias: description
     owner: MinEvent
     domain_of:
     - MinEvent
+    - Assay
+    - BiologicalObject
+    - BiologicalProcess
+    - Directness
+    - ExperimentSetup
+    - License
+    - OecdStatus
     range: string
-  organ_term_id:
-    name: organ_term_id
-    description: The organ or tissue in which the Key Event takes place.
+  organ_term:
+    name: organ_term
+    description: The organ or tissue in which the Key Event takes place, as an UBERON
+      term.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: organ_term_id
+    alias: organ_term
     owner: MinEvent
     domain_of:
     - MinEvent
     range: OrganTerm
+    bindings:
+    - range: AnatomicalStructureEnum
+      obligation_level: REQUIRED
+      binds_value_of: id
     inlined: true
-  cell_term_id:
-    name: cell_term_id
-    description: The cell type in which the Key Event takes place.
+  cell_term:
+    name: cell_term
+    description: The cell type in which the Key Event takes place, as a Cell Ontology
+      term.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: cell_term_id
+    alias: cell_term
     owner: MinEvent
     domain_of:
     - MinEvent
     range: CellTerm
+    bindings:
+    - range: CellTypeEnum
+      obligation_level: REQUIRED
+      binds_value_of: id
+    inlined: true
+  subcellular_term:
+    name: subcellular_term
+    description: The location inside the cell at which the Key Event takes place,
+      as a Gene Ontology cellular component term.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: subcellular_term
+    owner: MinEvent
+    domain_of:
+    - MinEvent
+    range: SubcellularTerm
+    bindings:
+    - range: CellularComponentEnum
+      obligation_level: REQUIRED
+      binds_value_of: id
     inlined: true
   completion_score:
     name: completion_score
@@ -1553,7 +1628,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -1562,7 +1636,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -1576,7 +1649,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -1605,7 +1677,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -1614,7 +1685,6 @@ attributes:
     - AopToTaxon
     - AssignedLicense
     - BioTargetFamily
-    - CellTerm
     - ConfidenceLevel
     - Directness
     - EventToLifeStage
@@ -1628,7 +1698,6 @@ attributes:
     - License
     - LifeStageTerm
     - OecdStatus
-    - OrganTerm
     - KeRelationshipToLifeStage
     - KeRelationshipToSex
     - KeRelationshipToTaxon
@@ -1640,15 +1709,15 @@ attributes:
 rules:
 - preconditions:
     slot_conditions:
-      measured_or_detected:
-        name: measured_or_detected
+      measurement_method:
+        name: measurement_method
         value_presence: ABSENT
   postconditions:
     slot_conditions:
       assays:
         name: assays
         required: true
-  description: 'An Event must have a method of measurement: either free text in measured_or_detected,
+  description: 'An Event must have a method of measurement: either free text in measurement_method,
     or at least one linked Assay. If the free text is absent, an Assay is required.'
 
 </code></pre>
