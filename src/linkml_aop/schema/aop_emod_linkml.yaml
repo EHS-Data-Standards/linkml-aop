@@ -135,7 +135,7 @@ classes:
         inlined_as_list: true
   MinEvent:
     description: >-
-      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the stricter requirements for an Event to count as validated. See Event for what an Event is.
+      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.
     slots:
       - created_at
       - updated_at
@@ -260,13 +260,13 @@ classes:
   Event:
     is_a: MinEvent
     description: >-
-      An Event is a measurable biological change at a defined level of biological organization, described in the abstract so that it can be measured and supported by evidence. An Event may be described in the AOP-Wiki before it is used anywhere, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those between them are intermediate Key Events. These positions are recorded per pathway and rest on the mechanistic evidence available to the authors of that pathway, so one Event may serve as a Molecular Initiating Event in one Adverse Outcome Pathway and as an intermediate Key Event in another.
+      An Event is a measurable biological change at a defined level of biological organization, described in the abstract so that it can be measured and supported by evidence. An Event may be recorded before it is used in an AOP or a KER, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those between them are intermediate Key Events. These positions are recorded per pathway and rest on the mechanistic evidence available to the authors of that pathway, so one Event may serve as a Molecular Initiating Event in one Adverse Outcome Pathway and as an intermediate Key Event in another.
 
 
       Whether an Event's change can be measured experimentally depends on factors such as the level of biological organization and the species. Molecular and cellular changes can be tested and measured in model organisms in a laboratory context. Changes up to the population level can be observed in model organisms in a lab and in ecological indicator species. Changes at the individual or population level in humans are observed through epidemiological and clinical studies rather than tested.
 
 
-      An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in an open system: the exposure of a population to a pollutant in air or water is not an Event. Such real-world exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence separate from what is inferred.
+      An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in an open system: the exposure of a population to a pollutant in air or water is not the same as an AOP Event. Such real-world exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence separate from what is inferred.
 
 
       This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits every attribute from MinEvent and tightens two of them: an Event must also have a definition and at least one linked Assay. Free text on how the Event is measured is enough for a MinEvent but not for an Event. The EMOD level is built up in stages, and further requirements will be added to it.
