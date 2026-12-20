@@ -229,15 +229,15 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreening/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreeningOutcomeEnum/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventTypeEnum/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/LevelScreening/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/LevelScreeningOutcomeEnum/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -681,10 +681,6 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://ehs-data-standards.github.io/linkml-aop/level_screening/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/license_id/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -694,6 +690,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/life_stages/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/lobo_screening/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

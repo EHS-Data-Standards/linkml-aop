@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/level_screening/">
+        <link rel="canonical" href="https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreeningOutcomeEnum/">
       
       
       
@@ -21,7 +21,7 @@
     
     
       
-        <title>Slot: level_screening - linkml-aop</title>
+        <title>Enum: KeyEventLoBOScreeningOutcomeEnum - linkml-aop</title>
       
     
     
@@ -68,7 +68,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-level_screening" class="md-skip">
+        <a href="#enum-keyeventloboscreeningoutcomeenum" class="md-skip">
           Skip to content
         </a>
       
@@ -104,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: level_screening
+              Enum: KeyEventLoBOScreeningOutcomeEnum
             
           </span>
         </div>
@@ -298,10 +298,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#applicable-classes" class="md-nav__link">
+  <a href="#permissible-values" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applicable Classes
+        Permissible Values
       
     </span>
   </a>
@@ -309,41 +309,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#properties" class="md-nav__link">
+  <a href="#slots" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Properties
+        Slots
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Properties">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-and-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type and Range
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cardinality-and-requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cardinality and Requirements
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -360,17 +332,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#annotations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Annotations
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#schema-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -383,17 +344,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mappings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mappings
-      
-    </span>
-  </a>
   
 </li>
       
@@ -428,148 +378,82 @@
   
 
 
-<h1 id="slot-level_screening">Slot: level_screening</h1>
-<p><em>The result of screening this Event's level of biological organization against its own description. It contributes to the quality score. An Event that has not been screened has none, or one whose outcome is NOT_SCREENED.</em></p>
-<p>URI: <a href="http://example.org/aopwiki-emod/level_screening">http://example.org/aopwiki-emod/level_screening</a>
-Alias: level_screening</p>
-<!-- no inheritance hierarchy -->
-
-<h2 id="applicable-classes">Applicable Classes</h2>
+<h1 id="enum-keyeventloboscreeningoutcomeenum">Enum: KeyEventLoBOScreeningOutcomeEnum</h1>
+<p><em>The outcome of screening an Event's level of biological organization against its own description.</em></p>
+<p>URI: <a href="http://example.org/aopwiki-emod/KeyEventLoBOScreeningOutcomeEnum">http://example.org/aopwiki-emod/KeyEventLoBOScreeningOutcomeEnum</a></p>
+<h2 id="permissible-values">Permissible Values</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT_SCREENED</td>
+<td>None</td>
+<td>No screen has been made</td>
+</tr>
+<tr>
+<td>LEVEL_FITS</td>
+<td>None</td>
+<td>The Event's description fits its assigned level</td>
+</tr>
+<tr>
+<td>LEVEL_DISPUTED</td>
+<td>None</td>
+<td>The description reads as another level, or spans levels</td>
+</tr>
+<tr>
+<td>LEVEL_UNCONFIRMED</td>
+<td>None</td>
+<td>The Event has no description, or the screen could not tell</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
 <table>
 <thead>
 <tr>
 <th>Name</th>
 <th>Description</th>
-<th>Modifies Slot</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../MinEvent/">MinEvent</a></td>
-<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-<h2 id="properties">Properties</h2>
-<h3 id="type-and-range">Type and Range</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Range</td>
-<td><a href="../LevelScreening/">LevelScreening</a></td>
-</tr>
-<tr>
-<td>Domain Of</td>
-<td><a href="../MinEvent/">MinEvent</a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="cardinality-and-requirements">Cardinality and Requirements</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>### Slot Characteristics</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Owner</td>
-<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../outcome/">outcome</a></td>
+<td>What the screen found</td>
 </tr>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="annotations">Annotations</h3>
-<table>
-<thead>
-<tr>
-<th>property</th>
-<th>value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>quality_points</td>
-<td>2</td>
-</tr>
-<tr>
-<td>quality_when</td>
-<td>outcome=LEVEL_FITS</td>
-</tr>
-</tbody>
-</table>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
 <li>from schema: http://example.org/aopwiki-emod</li>
 </ul>
-<h2 id="mappings">Mappings</h2>
-<table>
-<thead>
-<tr>
-<th>Mapping Type</th>
-<th>Mapped Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>self</td>
-<td>http://example.org/aopwiki-emod/level_screening</td>
-</tr>
-<tr>
-<td>native</td>
-<td>http://example.org/aopwiki-emod/level_screening</td>
-</tr>
-</tbody>
-</table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 
-<pre><code class="language-yaml">name: level_screening
-annotations:
-  quality_points:
-    tag: quality_points
-    value: 2
-  quality_when:
-    tag: quality_when
-    value: outcome=LEVEL_FITS
-description: The result of screening this Event's level of biological organization
-  against its own description. It contributes to the quality score. An Event that
-  has not been screened has none, or one whose outcome is NOT_SCREENED.
+<pre><code class="language-yaml">name: KeyEventLoBOScreeningOutcomeEnum
+description: The outcome of screening an Event's level of biological organization
+  against its own description.
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
-alias: level_screening
-owner: MinEvent
-domain_of:
-- MinEvent
-range: LevelScreening
-inlined: true
+permissible_values:
+  NOT_SCREENED:
+    text: NOT_SCREENED
+    description: No screen has been made. The level is as the source assigns it.
+  LEVEL_FITS:
+    text: LEVEL_FITS
+    description: The Event's description fits its assigned level.
+  LEVEL_DISPUTED:
+    text: LEVEL_DISPUTED
+    description: The description reads as another level, or spans levels.
+  LEVEL_UNCONFIRMED:
+    text: LEVEL_UNCONFIRMED
+    description: The Event has no description, or the screen could not tell.
 
 </code></pre>
 

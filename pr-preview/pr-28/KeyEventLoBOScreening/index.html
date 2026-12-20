@@ -5,10 +5,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<link href="https://ehs-data-standards.github.io/linkml-aop/LevelScreening/" rel="canonical"/>
+<link href="https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreening/" rel="canonical"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.6" name="generator"/>
-<title>Class: LevelScreening - linkml-aop</title>
+<title>Class: KeyEventLoBOScreening - linkml-aop</title>
 <link href="../assets/stylesheets/main.484c7ddc.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
@@ -23,7 +23,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#class-levelscreening">
+<a class="md-skip" href="#class-keyeventloboscreening">
           Skip to content
         </a>
 </div>
@@ -47,7 +47,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Class: LevelScreening
+              Class: KeyEventLoBOScreening
             
           </span>
 </div>
@@ -245,28 +245,28 @@
 </div>
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
-<h1 id="class-levelscreening">Class: LevelScreening</h1>
-<p><em>Whether an Event's assigned level of biological organization has been checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level check (just check-event-levels) is a screening report that helps reach it.</em></p>
-<p>URI: <a href="http://example.org/aopwiki-emod/LevelScreening">http://example.org/aopwiki-emod/LevelScreening</a></p>
+<h1 id="class-keyeventloboscreening">Class: KeyEventLoBOScreening</h1>
+<p><em>The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level check (just check-event-levels) is a screening report that helps reach it.</em></p>
+<p>URI: <a href="http://example.org/aopwiki-emod/KeyEventLoBOScreening">http://example.org/aopwiki-emod/KeyEventLoBOScreening</a></p>
 <div class="mermaid"> classDiagram
-    class LevelScreening
-    click LevelScreening href "../LevelScreening/"
-      LevelScreening : method
+    class KeyEventLoBOScreening
+    click KeyEventLoBOScreening href "../KeyEventLoBOScreening/"
+      KeyEventLoBOScreening : method
 
-      LevelScreening : note
+      KeyEventLoBOScreening : note
 
-      LevelScreening : outcome
-
-
+      KeyEventLoBOScreening : outcome
 
 
 
-        LevelScreening --&gt; "1" LevelScreeningOutcomeEnum : outcome
-        click LevelScreeningOutcomeEnum href "../LevelScreeningOutcomeEnum/"
+
+
+        KeyEventLoBOScreening --&gt; "1" KeyEventLoBOScreeningOutcomeEnum : outcome
+        click KeyEventLoBOScreeningOutcomeEnum href "../KeyEventLoBOScreeningOutcomeEnum/"
 
 
 
-      LevelScreening : screened_on
+      KeyEventLoBOScreening : screened_on
 
 
 </div>
@@ -284,7 +284,7 @@
 <tbody>
 <tr>
 <td><a href="../outcome/">outcome</a></td>
-<td>1 <br/> <a href="../LevelScreeningOutcomeEnum/">LevelScreeningOutcomeEnum</a></td>
+<td>1 <br/> <a href="../KeyEventLoBOScreeningOutcomeEnum/">KeyEventLoBOScreeningOutcomeEnum</a></td>
 <td>What the screen found</td>
 <td>direct</td>
 </tr>
@@ -321,15 +321,15 @@
 <tbody>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
-<td><a href="../level_screening/">level_screening</a></td>
+<td><a href="../lobo_screening/">lobo_screening</a></td>
 <td>range</td>
-<td><a href="./">LevelScreening</a></td>
+<td><a href="./">KeyEventLoBOScreening</a></td>
 </tr>
 <tr>
 <td><a href="../Event/">Event</a></td>
-<td><a href="../level_screening/">level_screening</a></td>
+<td><a href="../lobo_screening/">lobo_screening</a></td>
 <td>range</td>
-<td><a href="./">LevelScreening</a></td>
+<td><a href="./">KeyEventLoBOScreening</a></td>
 </tr>
 </tbody>
 </table>
@@ -349,11 +349,11 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>http://example.org/aopwiki-emod/LevelScreening</td>
+<td>http://example.org/aopwiki-emod/KeyEventLoBOScreening</td>
 </tr>
 <tr>
 <td>native</td>
-<td>http://example.org/aopwiki-emod/LevelScreening</td>
+<td>http://example.org/aopwiki-emod/KeyEventLoBOScreening</td>
 </tr>
 </tbody>
 </table>
@@ -361,11 +361,11 @@
 <!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
 <h3 id="direct">Direct</h3>
 <details>
-<pre><code class="language-yaml">name: LevelScreening
-description: Whether an Event's assigned level of biological organization has been
-  checked against its own description, and what was found. The outcome is a reader's
-  conclusion; the Event level check (just check-event-levels) is a screening report
-  that helps reach it.
+<pre><code class="language-yaml">name: KeyEventLoBOScreening
+description: 'The result of screening a Key Event''s level of biological organization
+  (LoBO): whether the assigned level has been checked against its own description,
+  and what was found. The outcome is a reader''s conclusion; the Event level check
+  (just check-event-levels) is a screening report that helps reach it.'
 from_schema: http://example.org/aopwiki-emod
 attributes:
   outcome:
@@ -374,8 +374,8 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
-    - LevelScreening
-    range: LevelScreeningOutcomeEnum
+    - KeyEventLoBOScreening
+    range: KeyEventLoBOScreeningOutcomeEnum
     required: true
   screened_on:
     name: screened_on
@@ -383,7 +383,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
-    - LevelScreening
+    - KeyEventLoBOScreening
     range: date
   method:
     name: method
@@ -392,7 +392,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
-    - LevelScreening
+    - KeyEventLoBOScreening
   note:
     name: note
     description: Anything a later reader needs to understand the outcome, such as
@@ -400,17 +400,17 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
-    - LevelScreening
+    - KeyEventLoBOScreening
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
-<pre><code class="language-yaml">name: LevelScreening
-description: Whether an Event's assigned level of biological organization has been
-  checked against its own description, and what was found. The outcome is a reader's
-  conclusion; the Event level check (just check-event-levels) is a screening report
-  that helps reach it.
+<pre><code class="language-yaml">name: KeyEventLoBOScreening
+description: 'The result of screening a Key Event''s level of biological organization
+  (LoBO): whether the assigned level has been checked against its own description,
+  and what was found. The outcome is a reader''s conclusion; the Event level check
+  (just check-event-levels) is a screening report that helps reach it.'
 from_schema: http://example.org/aopwiki-emod
 attributes:
   outcome:
@@ -419,10 +419,10 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: outcome
-    owner: LevelScreening
+    owner: KeyEventLoBOScreening
     domain_of:
-    - LevelScreening
-    range: LevelScreeningOutcomeEnum
+    - KeyEventLoBOScreening
+    range: KeyEventLoBOScreeningOutcomeEnum
     required: true
   screened_on:
     name: screened_on
@@ -430,9 +430,9 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: screened_on
-    owner: LevelScreening
+    owner: KeyEventLoBOScreening
     domain_of:
-    - LevelScreening
+    - KeyEventLoBOScreening
     range: date
   method:
     name: method
@@ -441,9 +441,9 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: method
-    owner: LevelScreening
+    owner: KeyEventLoBOScreening
     domain_of:
-    - LevelScreening
+    - KeyEventLoBOScreening
     range: string
   note:
     name: note
@@ -452,9 +452,9 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: note
-    owner: LevelScreening
+    owner: KeyEventLoBOScreening
     domain_of:
-    - LevelScreening
+    - KeyEventLoBOScreening
     range: string
 
 </code></pre>
