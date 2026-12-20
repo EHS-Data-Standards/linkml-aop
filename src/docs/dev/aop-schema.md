@@ -20,7 +20,7 @@ Aop
                                                │  │
 Event ◄────────────────────────────────────────┤  │        a measurable biological change, in the abstract
 ├── id, title                                  │  │        integer, string
-├── biological_organization_id                 │  │        LevelOfBiologicalOrganization
+├── level_of_biological_organization           │  │        LevelOfBiologicalOrganization
 ├── assays: [Assay]                            │  │        methods that can measure it
 └── observations: [Observation]                │  │        measurements that have been made of it
                                                │  │

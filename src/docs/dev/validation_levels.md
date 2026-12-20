@@ -24,12 +24,12 @@ that they can point to any stored Event, validated or not.
 | Requirement | `MinEvent` | `Event` |
 | --- | --- | --- |
 | `title` | required | required |
-| `biological_organization_id`, with its `term` | required | required |
-| A method of measurement: `measured_or_detected` (free text) or at least one entry in `assays` | required, either one | required |
-| `definition` | | required |
+| `level_of_biological_organization`, with its `term` | required | required |
+| A method of measurement: `measurement_method` (free text) or at least one entry in `assays` | required, either one | required |
+| `description` | | required |
 | At least one entry in `assays` | | required |
 
-The either-or requirement is a LinkML rule on `MinEvent`: if `measured_or_detected` is
+The either-or requirement is a LinkML rule on `MinEvent`: if `measurement_method` is
 absent, `assays` is required.
 
 The EMOD level is being built up in stages. Not yet part of it:

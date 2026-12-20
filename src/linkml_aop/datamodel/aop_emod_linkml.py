@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T06:25:20
+# Generation date: 2026-12-20T06:43:34
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -382,7 +382,7 @@ class Aop(YAMLRoot):
 class MinEvent(YAMLRoot):
     """
     An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of
-    biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at
+    biological organization, and a method of measurement, given either as free text (measurement_method) or as at
     least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits
     from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is
     below.
@@ -396,17 +396,17 @@ class MinEvent(YAMLRoot):
 
     id: Union[int, MinEventId] = None
     title: str = None
-    biological_organization_id: Union[dict, "LevelOfBiologicalOrganization"] = None
+    level_of_biological_organization: Union[dict, "LevelOfBiologicalOrganization"] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
     short_name: Optional[str] = None
     how_it_works: Optional[str] = None
-    measured_or_detected: Optional[str] = None
+    measurement_method: Optional[str] = None
     supporting_tax_evidence: Optional[str] = None
     evidence_for_chemical_initiation: Optional[str] = None
     examples_using_ao: Optional[str] = None
     references: Optional[str] = None
-    definition: Optional[str] = None
+    description: Optional[str] = None
     organ_term_id: Optional[Union[dict, "OrganTerm"]] = None
     cell_term_id: Optional[Union[dict, "CellTerm"]] = None
     completion_score: Optional[float] = None
@@ -437,10 +437,10 @@ class MinEvent(YAMLRoot):
         if not isinstance(self.title, str):
             self.title = str(self.title)
 
-        if self._is_empty(self.biological_organization_id):
-            self.MissingRequiredField("biological_organization_id")
-        if not isinstance(self.biological_organization_id, LevelOfBiologicalOrganization):
-            self.biological_organization_id = LevelOfBiologicalOrganization(**as_dict(self.biological_organization_id))
+        if self._is_empty(self.level_of_biological_organization):
+            self.MissingRequiredField("level_of_biological_organization")
+        if not isinstance(self.level_of_biological_organization, LevelOfBiologicalOrganization):
+            self.level_of_biological_organization = LevelOfBiologicalOrganization(**as_dict(self.level_of_biological_organization))
 
         if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
             self.created_at = XSDDateTime(self.created_at)
@@ -454,8 +454,8 @@ class MinEvent(YAMLRoot):
         if self.how_it_works is not None and not isinstance(self.how_it_works, str):
             self.how_it_works = str(self.how_it_works)
 
-        if self.measured_or_detected is not None and not isinstance(self.measured_or_detected, str):
-            self.measured_or_detected = str(self.measured_or_detected)
+        if self.measurement_method is not None and not isinstance(self.measurement_method, str):
+            self.measurement_method = str(self.measurement_method)
 
         if self.supporting_tax_evidence is not None and not isinstance(self.supporting_tax_evidence, str):
             self.supporting_tax_evidence = str(self.supporting_tax_evidence)
@@ -469,8 +469,8 @@ class MinEvent(YAMLRoot):
         if self.references is not None and not isinstance(self.references, str):
             self.references = str(self.references)
 
-        if self.definition is not None and not isinstance(self.definition, str):
-            self.definition = str(self.definition)
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
 
         if self.organ_term_id is not None and not isinstance(self.organ_term_id, OrganTerm):
             self.organ_term_id = OrganTerm(**as_dict(self.organ_term_id))
@@ -556,7 +556,7 @@ class Event(MinEvent):
     supporting evidence separate from what is inferred.
 
     This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits
-    every attribute from MinEvent and tightens two of them: an Event must also have a definition and at least one
+    every attribute from MinEvent and tightens two of them: an Event must also have a description and at least one
     linked Assay. Free text on how the Event is measured is enough for a MinEvent but not for an Event. The EMOD level
     is built up in stages, and further requirements will be added to it.
     """
@@ -569,8 +569,8 @@ class Event(MinEvent):
 
     id: Union[int, EventId] = None
     title: str = None
-    biological_organization_id: Union[dict, "LevelOfBiologicalOrganization"] = None
-    definition: str = None
+    level_of_biological_organization: Union[dict, "LevelOfBiologicalOrganization"] = None
+    description: str = None
     assays: Union[Union[int, AssayId], list[Union[int, AssayId]]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -579,10 +579,10 @@ class Event(MinEvent):
         if not isinstance(self.id, EventId):
             self.id = EventId(self.id)
 
-        if self._is_empty(self.definition):
-            self.MissingRequiredField("definition")
-        if not isinstance(self.definition, str):
-            self.definition = str(self.definition)
+        if self._is_empty(self.description):
+            self.MissingRequiredField("description")
+        if not isinstance(self.description, str):
+            self.description = str(self.description)
 
         if self._is_empty(self.assays):
             self.MissingRequiredField("assays")
@@ -3333,14 +3333,14 @@ slots.minEvent__title = Slot(uri=DEFAULT_.title, name="minEvent__title", curie=D
 slots.minEvent__short_name = Slot(uri=DEFAULT_.short_name, name="minEvent__short_name", curie=DEFAULT_.curie('short_name'),
                    model_uri=DEFAULT_.minEvent__short_name, domain=None, range=Optional[str])
 
-slots.minEvent__biological_organization_id = Slot(uri=DEFAULT_.biological_organization_id, name="minEvent__biological_organization_id", curie=DEFAULT_.curie('biological_organization_id'),
-                   model_uri=DEFAULT_.minEvent__biological_organization_id, domain=None, range=Union[dict, LevelOfBiologicalOrganization])
+slots.minEvent__level_of_biological_organization = Slot(uri=DEFAULT_.level_of_biological_organization, name="minEvent__level_of_biological_organization", curie=DEFAULT_.curie('level_of_biological_organization'),
+                   model_uri=DEFAULT_.minEvent__level_of_biological_organization, domain=None, range=Union[dict, LevelOfBiologicalOrganization])
 
 slots.minEvent__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="minEvent__how_it_works", curie=DEFAULT_.curie('how_it_works'),
                    model_uri=DEFAULT_.minEvent__how_it_works, domain=None, range=Optional[str])
 
-slots.minEvent__measured_or_detected = Slot(uri=DEFAULT_.measured_or_detected, name="minEvent__measured_or_detected", curie=DEFAULT_.curie('measured_or_detected'),
-                   model_uri=DEFAULT_.minEvent__measured_or_detected, domain=None, range=Optional[str])
+slots.minEvent__measurement_method = Slot(uri=DEFAULT_.measurement_method, name="minEvent__measurement_method", curie=DEFAULT_.curie('measurement_method'),
+                   model_uri=DEFAULT_.minEvent__measurement_method, domain=None, range=Optional[str])
 
 slots.minEvent__supporting_tax_evidence = Slot(uri=DEFAULT_.supporting_tax_evidence, name="minEvent__supporting_tax_evidence", curie=DEFAULT_.curie('supporting_tax_evidence'),
                    model_uri=DEFAULT_.minEvent__supporting_tax_evidence, domain=None, range=Optional[str])
@@ -3354,8 +3354,8 @@ slots.minEvent__examples_using_ao = Slot(uri=DEFAULT_.examples_using_ao, name="m
 slots.minEvent__references = Slot(uri=DEFAULT_.references, name="minEvent__references", curie=DEFAULT_.curie('references'),
                    model_uri=DEFAULT_.minEvent__references, domain=None, range=Optional[str])
 
-slots.minEvent__definition = Slot(uri=DEFAULT_.definition, name="minEvent__definition", curie=DEFAULT_.curie('definition'),
-                   model_uri=DEFAULT_.minEvent__definition, domain=None, range=Optional[str])
+slots.minEvent__description = Slot(uri=DEFAULT_.description, name="minEvent__description", curie=DEFAULT_.curie('description'),
+                   model_uri=DEFAULT_.minEvent__description, domain=None, range=Optional[str])
 
 slots.minEvent__organ_term_id = Slot(uri=DEFAULT_.organ_term_id, name="minEvent__organ_term_id", curie=DEFAULT_.curie('organ_term_id'),
                    model_uri=DEFAULT_.minEvent__organ_term_id, domain=None, range=Optional[Union[dict, OrganTerm]])
@@ -4158,8 +4158,8 @@ slots.user__id = Slot(uri=DEFAULT_.id, name="user__id", curie=DEFAULT_.curie('id
 slots.user__email = Slot(uri=DEFAULT_.email, name="user__email", curie=DEFAULT_.curie('email'),
                    model_uri=DEFAULT_.user__email, domain=None, range=Optional[str])
 
-slots.Event_definition = Slot(uri=DEFAULT_.definition, name="Event_definition", curie=DEFAULT_.curie('definition'),
-                   model_uri=DEFAULT_.Event_definition, domain=Event, range=str)
+slots.Event_description = Slot(uri=DEFAULT_.description, name="Event_description", curie=DEFAULT_.curie('description'),
+                   model_uri=DEFAULT_.Event_description, domain=Event, range=str)
 
 slots.Event_assays = Slot(uri=DEFAULT_.assays, name="Event_assays", curie=DEFAULT_.curie('assays'),
                    model_uri=DEFAULT_.Event_assays, domain=Event, range=Union[Union[int, AssayId], list[Union[int, AssayId]]])
