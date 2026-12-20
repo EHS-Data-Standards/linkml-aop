@@ -85,6 +85,11 @@ the level at which it is measured. Each finding has a severity:
 
 From Python: `linkml_aop.checks.event_level.check_events(events)`.
 
+## Quality score
+
+`just score-events path/to/events` scores each Event against the quality criteria
+annotated in the schema. See [Quality and maturity](quality_and_maturity.md).
+
 ## Not here yet
 
 - Writing the Event level result onto the Event. The field for it exists

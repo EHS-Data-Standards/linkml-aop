@@ -1,5 +1,6 @@
 # Event #887 at the EMOD level: on top of the minimal requirements it has a
-# description and a linked Assay, so it counts as validated.
+# description and a linked Assay, so it counts as validated. Its quality score is 9 of
+# 11 points: it has not been screened for its level.
 id: 887
 title: "Inhibition, mitochondrial complex I"
 short_name: "Inhibition, complex I"
@@ -18,6 +19,7 @@ measurement_method: >-
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
 assays:
   - 1
+quality_score: 81.8
 validation:
   level_reached: EMOD
   checked_on: "2026-12-20"

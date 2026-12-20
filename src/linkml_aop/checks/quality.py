@@ -1,0 +1,145 @@
+"""Score the quality of an Event, from criteria written in the schema.
+
+    python -m linkml_aop.checks.quality PATH [PATH ...]
+
+Each PATH is a YAML file holding one Event, or a directory of them, in the
+schema's shape (``Event`` or ``MinEvent``).
+
+The criteria are not written here. They are the attributes of ``MinEvent`` that
+carry a ``quality_points`` annotation in the schema, so changing what counts, or
+how much, is an edit to the schema:
+
+- ``quality_points``: the points the attribute is worth when the record has it.
+  A blank string or an empty list does not count as having it.
+- ``quality_group``: attributes that share a group are one criterion, met when
+  the record has any of them (an Event's location is its organ, cell or
+  subcellular term).
+- ``quality_when``: ``field=value``. The attribute counts only when that field
+  inside it has that value (a level screening counts only when its outcome is
+  LEVEL_FITS).
+
+The score is the points earned over the points available, as a percentage. It is
+separate from the validation marker, which says which level of the schema a
+record reached, and from the maturity status, which is free text.
+"""
+from __future__ import annotations
+
+import sys
+from functools import lru_cache
+from typing import Iterable
+
+from linkml_runtime.utils.schemaview import SchemaView
+
+from linkml_aop.checks.records import load_records
+from linkml_aop.datamodel import MAIN_SCHEMA_PATH
+
+EVENT_CLASS = "MinEvent"
+POINTS = "quality_points"
+GROUP = "quality_group"
+WHEN = "quality_when"
+
+
+def _annotation(slot, name: str):
+    annotations = slot.annotations
+    annotation = annotations[name] if annotations and name in annotations else None
+    return getattr(annotation, "value", annotation)
+
+
+@lru_cache(maxsize=None)
+def quality_criteria(class_name: str = EVENT_CLASS) -> tuple[dict, ...]:
+    """The quality criteria of a class, read from the schema, in schema order.
+
+    Each criterion is ``{"criterion", "fields", "points", "when"}``. ``fields``
+    has more than one entry for a group; ``when`` is ``(field, value)`` or None.
+    """
+    view = SchemaView(str(MAIN_SCHEMA_PATH))
+    criteria: dict[str, dict] = {}
+    for slot in view.class_induced_slots(class_name):
+        points = _annotation(slot, POINTS)
+        if points is None:
+            continue
+        name = _annotation(slot, GROUP) or slot.name
+        when = _annotation(slot, WHEN)
+        criterion = criteria.setdefault(name, {"criterion": name, "fields": [], "points": int(points), "when": None})
+        criterion["fields"].append(slot.name)
+        if when:
+            criterion["when"] = tuple(part.strip() for part in str(when).split("=", 1))
+    return tuple(criteria.values())
+
+
+def _has(value) -> bool:
+    """Whether a value counts as present: a blank string and an empty list or mapping do not."""
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, dict)):
+        return bool(value)
+    return True
+
+
+def _met(record: dict, criterion: dict) -> bool:
+    for field in criterion["fields"]:
+        value = record.get(field)
+        if not _has(value):
+            continue
+        if criterion["when"] is None:
+            return True
+        key, wanted = criterion["when"]
+        if isinstance(value, dict) and str(value.get(key)) == wanted:
+            return True
+    return False
+
+
+def score_event(event: dict) -> dict:
+    """An Event's quality score, and how it was reached.
+
+    Returns ``{"event_id", "score", "earned", "available", "criteria"}``, where
+    ``score`` is a percentage from 0 to 100 rounded to one decimal place and
+    ``criteria`` lists each criterion with its points and whether it was met.
+    """
+    criteria = [
+        {
+            "criterion": criterion["criterion"],
+            "fields": list(criterion["fields"]),
+            "points": criterion["points"],
+            "met": _met(event, criterion),
+        }
+        for criterion in quality_criteria()
+    ]
+    available = sum(c["points"] for c in criteria)
+    earned = sum(c["points"] for c in criteria if c["met"])
+    return {
+        "event_id": event.get("id"),
+        "score": round(100 * earned / available, 1) if available else 0.0,
+        "earned": earned,
+        "available": available,
+        "criteria": criteria,
+    }
+
+
+def score_events(events: Iterable[dict]) -> list[dict]:
+    """The quality score of each Event, in the order given."""
+    return [score_event(event) for event in events]
+
+
+def main(argv: list[str] | None = None) -> int:
+    paths = sys.argv[1:] if argv is None else argv
+    if not paths:
+        print(__doc__.strip().split("\n\n")[1].strip(), file=sys.stderr)
+        return 2
+    results = score_events(load_records(paths))
+    for result in results:
+        unmet = ", ".join(c["criterion"] for c in result["criteria"] if not c["met"]) or "none"
+        print(
+            f"Event {result['event_id']}: {result['score']} "
+            f"({result['earned']} of {result['available']} points; not met: {unmet})"
+        )
+    if results:
+        mean = sum(result["score"] for result in results) / len(results)
+        print(f"{len(results)} Event(s) scored, mean {mean:.1f}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

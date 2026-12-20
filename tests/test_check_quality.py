@@ -1,0 +1,101 @@
+"""The quality score of an Event, from the criteria annotated in the schema."""
+from pathlib import Path
+
+from linkml_aop.checks.quality import main, quality_criteria, score_event, score_events
+from linkml_aop.checks.records import load_records
+
+MINIMAL = {
+    "id": 1,
+    "title": "t",
+    "level_of_biological_organization": "Cellular",
+    "measurement_method": "m",
+}
+FULL = {
+    **MINIMAL,
+    "description": "d",
+    "assays": [1],
+    "cell_term": {"id": "CL:0000182", "label": "hepatocyte"},
+    "lobo_screening": {"outcome": "LEVEL_FITS"},
+}
+
+
+def met(result):
+    return [c["criterion"] for c in result["criteria"] if c["met"]]
+
+
+def test_criteria_are_read_from_the_schema():
+    criteria = {c["criterion"]: c for c in quality_criteria()}
+    assert {name: c["points"] for name, c in criteria.items()} == {
+        "title": 1,
+        "level_of_biological_organization": 1,
+        "measurement_method": 1,
+        "description": 2,
+        "location": 1,
+        "lobo_screening": 2,
+        "assays": 3,
+    }
+    assert criteria["location"]["fields"] == ["organ_term", "cell_term", "subcellular_term"]
+    assert criteria["lobo_screening"]["when"] == ("outcome", "LEVEL_FITS")
+
+
+def test_full_event_scores_100():
+    result = score_event(FULL)
+    assert (result["score"], result["earned"], result["available"]) == (100.0, 11, 11)
+    assert result["event_id"] == 1
+
+
+def test_minimal_event_earns_only_the_minimal_criteria():
+    result = score_event(MINIMAL)
+    assert met(result) == ["title", "level_of_biological_organization", "measurement_method"]
+    assert (result["earned"], result["score"]) == (3, 27.3)
+
+
+def test_empty_record_scores_zero():
+    assert score_event({})["score"] == 0.0
+
+
+def test_blank_and_empty_values_do_not_count():
+    result = score_event({**FULL, "description": "  ", "assays": [], "cell_term": {}})
+    assert not {"description", "assays", "location"} & set(met(result))
+
+
+def test_any_one_location_term_meets_the_location_criterion_once():
+    for field in ("organ_term", "cell_term", "subcellular_term"):
+        assert "location" in met(score_event({**MINIMAL, field: {"id": "X:1"}}))
+    both = score_event({**MINIMAL, "organ_term": {"id": "X:1"}, "cell_term": {"id": "X:2"}})
+    assert both["earned"] == 4
+
+
+def test_lobo_screening_counts_only_when_the_level_fits():
+    for outcome in ("NOT_SCREENED", "LEVEL_DISPUTED", "LEVEL_UNCONFIRMED"):
+        result = score_event({**MINIMAL, "lobo_screening": {"outcome": outcome}})
+        assert "lobo_screening" not in met(result)
+    assert "lobo_screening" in met(score_event({**MINIMAL, "lobo_screening": {"outcome": "LEVEL_FITS"}}))
+
+
+def test_an_event_at_the_emod_level_scores_above_one_at_the_minimal_level():
+    emod = score_event({**MINIMAL, "description": "d", "assays": [1]})
+    assert emod["score"] > score_event(MINIMAL)["score"]
+
+
+def test_example_events_are_scored():
+    examples = Path(__file__).parent.parent / "src" / "data" / "examples" / "valid"
+    results = score_events(load_records(sorted(examples.glob("*Event-*.yaml"))))
+    assert results and all(0 <= result["score"] <= 100 for result in results)
+
+
+def test_the_score_recorded_in_an_example_is_the_computed_one():
+    examples = Path(__file__).parent.parent / "src" / "data" / "examples" / "valid"
+    (event,) = load_records([examples / "Event-887.yaml"])
+    assert event["quality_score"] == score_event(event)["score"]
+
+
+def test_command_prints_each_score(tmp_path, capsys):
+    (tmp_path / "KE-1.yaml").write_text(
+        "id: 1\ntitle: t\nlevel_of_biological_organization: Cellular\nmeasurement_method: m\n"
+    )
+    assert main([str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "Event 1: 27.3 (3 of 11 points; not met: description, location, lobo_screening, assays)" in out
+    assert "1 Event(s) scored, mean 27.3." in out
+    assert main([]) == 2

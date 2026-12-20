@@ -64,3 +64,9 @@ check-event-levels +paths:
 # Usage: just check-aops path/to/aops path/to/events
 check-aops aops events:
     uv run python -m linkml_aop.checks.aop_rules {{aops}} {{events}}
+
+# Quality score of each Event, from the criteria annotated in the schema
+# (quality_points on the attributes of MinEvent). See src/docs/dev/quality_and_maturity.md.
+# Usage: just score-events path/to/events   (a file or a directory of YAML records)
+score-events +paths:
+    uv run python -m linkml_aop.checks.quality {{paths}}

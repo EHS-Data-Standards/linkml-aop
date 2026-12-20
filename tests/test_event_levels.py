@@ -76,3 +76,11 @@ def test_location_terms():
     assert not passes({**base, "organ_term": {"label": "liver"}}, "MinEvent")
     assert not passes({**base, "cell_term": {"id": "UBERON:0002107"}}, "MinEvent")
     assert not passes({**base, "subcellular_term": {"id": "CL:0000255"}}, "MinEvent")
+
+
+def test_quality_score_is_a_percentage():
+    """The range is checked by the schema validator; the Python datamodel does not enforce it."""
+    record = {**BASE, **LEVEL, **TEXT}
+    assert passes({**record, "quality_score": 81.8}, "MinEvent")
+    assert not passes({**record, "quality_score": 120}, "MinEvent")
+    assert not passes({**record, "quality_score": -1}, "MinEvent")

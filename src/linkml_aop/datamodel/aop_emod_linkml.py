@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T19:55:29
+# Generation date: 2026-12-20T19:56:10
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -426,6 +426,7 @@ class MinEvent(YAMLRoot):
     aop_oecd_program_count: Optional[int] = None
     aop_oecd_endorsed_count: Optional[int] = None
     validation: Optional[Union[dict, "ValidationResult"]] = None
+    quality_score: Optional[float] = None
     lobo_screening: Optional[Union[dict, "KeyEventLoBOScreening"]] = None
     maturity_status: Optional[str] = None
     event_components: Optional[Union[dict[Union[int, EventComponentId], Union[dict, "EventComponent"]], list[Union[dict, "EventComponent"]]]] = empty_dict()
@@ -513,6 +514,9 @@ class MinEvent(YAMLRoot):
 
         if self.validation is not None and not isinstance(self.validation, ValidationResult):
             self.validation = ValidationResult(**as_dict(self.validation))
+
+        if self.quality_score is not None and not isinstance(self.quality_score, float):
+            self.quality_score = float(self.quality_score)
 
         if self.lobo_screening is not None and not isinstance(self.lobo_screening, KeyEventLoBOScreening):
             self.lobo_screening = KeyEventLoBOScreening(**as_dict(self.lobo_screening))
@@ -3459,6 +3463,9 @@ slots.minEvent__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_co
 
 slots.minEvent__validation = Slot(uri=DEFAULT_.validation, name="minEvent__validation", curie=DEFAULT_.curie('validation'),
                    model_uri=DEFAULT_.minEvent__validation, domain=None, range=Optional[Union[dict, ValidationResult]])
+
+slots.minEvent__quality_score = Slot(uri=DEFAULT_.quality_score, name="minEvent__quality_score", curie=DEFAULT_.curie('quality_score'),
+                   model_uri=DEFAULT_.minEvent__quality_score, domain=None, range=Optional[float])
 
 slots.minEvent__lobo_screening = Slot(uri=DEFAULT_.lobo_screening, name="minEvent__lobo_screening", curie=DEFAULT_.curie('lobo_screening'),
                    model_uri=DEFAULT_.minEvent__lobo_screening, domain=None, range=Optional[Union[dict, KeyEventLoBOScreening]])

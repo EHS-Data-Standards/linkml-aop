@@ -166,6 +166,8 @@ classes:
         description: >-
           A descriptive phrase which defines a discrete biological change that can be measured.
         required: true
+        annotations:
+          quality_points: 1
       short_name:
         description: >-
           A reasonable abbreviation of the Key Event title, used in labelling throughout AOP-Wiki.
@@ -174,12 +176,16 @@ classes:
           The level of biological organization at which the Key Event occurs (e.g., molecular, cellular, tissue, organ, organism).
         range: BiologicalOrganizationEnum
         required: true
+        annotations:
+          quality_points: 1
       how_it_works:
         description: >-
           The mechanistic basis explaining how perturbation of this Key Event leads to downstream effects.
       measurement_method:
         description: >-
           A description of the type(s) of measurements that can be employed to evaluate the Key Event and the relative level of scientific confidence in those measurements.
+        annotations:
+          quality_points: 1
       supporting_tax_evidence:
         description: >-
           Evidence describing the taxonomic applicability of the Key Event, using Latin or common names of species or broader taxonomic groupings.
@@ -195,6 +201,8 @@ classes:
       description:
         description: >-
           A description of the biological state being observed or measured, the biological compartment in which it is measured, and its general role in the biology.
+        annotations:
+          quality_points: 2
       organ_term:
         description: >-
           The organ or tissue in which the Key Event takes place, as an UBERON term.
@@ -204,6 +212,9 @@ classes:
           - binds_value_of: id
             range: AnatomicalStructureEnum
             obligation_level: REQUIRED
+        annotations:
+          quality_points: 1
+          quality_group: location
       cell_term:
         description: >-
           The cell type in which the Key Event takes place, as a Cell Ontology term.
@@ -213,6 +224,9 @@ classes:
           - binds_value_of: id
             range: CellTypeEnum
             obligation_level: REQUIRED
+        annotations:
+          quality_points: 1
+          quality_group: location
       subcellular_term:
         description: >-
           The location inside the cell at which the Key Event takes place, as a Gene Ontology cellular component term.
@@ -222,6 +236,9 @@ classes:
           - binds_value_of: id
             range: CellularComponentEnum
             obligation_level: REQUIRED
+        annotations:
+          quality_points: 1
+          quality_group: location
       completion_score:
         description: >-
           Calculated metric indicating how complete the Key Event documentation is.
@@ -244,11 +261,20 @@ classes:
           The validation marker: the result of checking this record against the two levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.
         range: ValidationResult
         inlined: true
+      quality_score:
+        description: >-
+          How well this Event meets the quality criteria, as a percentage from 0 to 100. The criteria are the attributes of this class that carry a quality_points annotation; the score is the points earned over the points available. It is written by the quality scoring (just score-events) and not by hand. It is separate from the validation marker and from the maturity status.
+        range: float
+        minimum_value: 0
+        maximum_value: 100
       lobo_screening:
         description: >-
           The result of screening this Event's level of biological organization against its own description. It contributes to the quality score. An Event that has not been screened has none, or one whose outcome is NOT_SCREENED.
         range: KeyEventLoBOScreening
         inlined: true
+        annotations:
+          quality_points: 2
+          quality_when: outcome=LEVEL_FITS
       maturity_status:
         description: >-
           How established this Event is in the field, in free text: for example how widely it is used, and the review or endorsement status of the AOPs it belongs to. Maturity rests on factors that are hard to quantify, so it is recorded as text and not scored. It is separate from the quality score: an Event can be regarded as mature without meeting quality criteria.
@@ -260,6 +286,8 @@ classes:
       assays:
         multivalued: true
         range: Assay
+        annotations:
+          quality_points: 3
       observations:
         multivalued: true
         range: Observation
