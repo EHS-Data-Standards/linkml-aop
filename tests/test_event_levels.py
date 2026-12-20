@@ -11,7 +11,7 @@ from linkml.validator import validate
 from linkml_aop.datamodel import MAIN_SCHEMA_PATH
 
 BASE = {"id": 887, "title": "Inhibition, mitochondrial complex I"}
-LEVEL = {"level_of_biological_organization": {"term": "Molecular"}}
+LEVEL = {"level_of_biological_organization": "Molecular"}
 TEXT = {"measurement_method": "Measured spectrophotometrically."}
 ASSAY = {"assays": [1]}
 DESCRIPTION = {"description": "A decrease in complex I activity."}
@@ -25,7 +25,7 @@ CASES = [
     ("text only", {**BASE, **LEVEL, **TEXT}, True, False),
     ("no text and no assay", {**BASE, **LEVEL}, False, False),
     ("no level", {**BASE, **TEXT}, False, False),
-    ("level without a term", {**BASE, "level_of_biological_organization": {}, **TEXT}, False, False),
+    ("level not in the list", {**BASE, "level_of_biological_organization": "Subcellular", **TEXT}, False, False),
     ("no title", {"id": 887, **LEVEL, **TEXT}, False, False),
 ]
 

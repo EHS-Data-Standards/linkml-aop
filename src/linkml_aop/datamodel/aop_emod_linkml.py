@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T07:01:13
+# Generation date: 2026-12-20T07:09:10
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -401,7 +401,7 @@ class MinEvent(YAMLRoot):
 
     id: Union[int, MinEventId] = None
     title: str = None
-    level_of_biological_organization: Union[dict, "LevelOfBiologicalOrganization"] = None
+    level_of_biological_organization: Union[str, "BiologicalOrganizationEnum"] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
     short_name: Optional[str] = None
@@ -445,8 +445,8 @@ class MinEvent(YAMLRoot):
 
         if self._is_empty(self.level_of_biological_organization):
             self.MissingRequiredField("level_of_biological_organization")
-        if not isinstance(self.level_of_biological_organization, LevelOfBiologicalOrganization):
-            self.level_of_biological_organization = LevelOfBiologicalOrganization(**as_dict(self.level_of_biological_organization))
+        if not isinstance(self.level_of_biological_organization, BiologicalOrganizationEnum):
+            self.level_of_biological_organization = BiologicalOrganizationEnum(self.level_of_biological_organization)
 
         if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
             self.created_at = XSDDateTime(self.created_at)
@@ -578,7 +578,7 @@ class Event(MinEvent):
 
     id: Union[int, EventId] = None
     title: str = None
-    level_of_biological_organization: Union[dict, "LevelOfBiologicalOrganization"] = None
+    level_of_biological_organization: Union[str, "BiologicalOrganizationEnum"] = None
     description: str = None
     assays: Union[Union[int, AssayId], list[Union[int, AssayId]]] = None
 
@@ -1398,46 +1398,6 @@ class BiologicalProcess(YAMLRoot):
 
         if self.url is not None and not isinstance(self.url, str):
             self.url = str(self.url)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class LevelOfBiologicalOrganization(YAMLRoot):
-    """
-    The scale of biological organisation at which a Key Event occurs, from molecular to population level. The AOP-Wiki
-    records it as one structured term selected from a fixed list; the permitted values and their definitions are
-    BiologicalOrganizationEnum. A Key Event is defined within a single level, and only a Key Event Relationship
-    transitions from one level to another. The level selected also determines which structured terms are available for
-    describing the Key Event's components. The AOP Developers' Handbook recommends that an AOP include at least one
-    Key Event at each major level: molecular, cellular, tissue, organ, and individual.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/LevelOfBiologicalOrganization")
-    class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "LevelOfBiologicalOrganization"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/LevelOfBiologicalOrganization")
-
-    term: Union[str, "BiologicalOrganizationEnum"] = None
-    created_at: Optional[Union[str, XSDDateTime]] = None
-    updated_at: Optional[Union[str, XSDDateTime]] = None
-    id: Optional[int] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.term):
-            self.MissingRequiredField("term")
-        if not isinstance(self.term, BiologicalOrganizationEnum):
-            self.term = BiologicalOrganizationEnum(self.term)
-
-        if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
-            self.created_at = XSDDateTime(self.created_at)
-
-        if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
-            self.updated_at = XSDDateTime(self.updated_at)
-
-        if self.id is not None and not isinstance(self.id, int):
-            self.id = int(self.id)
 
         super().__post_init__(**kwargs)
 
@@ -2804,7 +2764,14 @@ class EventComponentBiologicalActionEnum(EnumDefinitionImpl):
                 description="""A change in the form or structure of a biological object, such as a deformation, a malformation, or an accumulation."""))
 
 class BiologicalOrganizationEnum(EnumDefinitionImpl):
-
+    """
+    The scale of biological organisation at which a Key Event occurs, from molecular to population level. The AOP-Wiki
+    records it as one structured term selected from a fixed list; the permitted values and their definitions are the
+    values of this enum. A Key Event is defined within a single level, and only a Key Event Relationship transitions
+    from one level to another. The level selected also determines which structured terms are available for describing
+    the Key Event's components. The AOP Developers' Handbook recommends that an AOP include at least one Key Event at
+    each major level: molecular, cellular, tissue, organ, and individual.
+    """
     Molecular = PermissibleValue(
         text="Molecular",
         description="""The level of molecules and molecular interactions: receptors, enzymes, proteins, genes and transcripts, and the binding, phosphorylation, and other reactions between them. A Key Event at this level occurs in the state, amount, or activity of a molecule, described without regard to the cell it occurs in. Examples: \"Binding of antagonist, PPAR alpha\"; \"Increase, Nuclear receptor E75b gene expression\". Molecular Initiating Events sit at this level.""")
@@ -2826,6 +2793,7 @@ class BiologicalOrganizationEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="BiologicalOrganizationEnum",
+        description="""The scale of biological organisation at which a Key Event occurs, from molecular to population level. The AOP-Wiki records it as one structured term selected from a fixed list; the permitted values and their definitions are the values of this enum. A Key Event is defined within a single level, and only a Key Event Relationship transitions from one level to another. The level selected also determines which structured terms are available for describing the Key Event's components. The AOP Developers' Handbook recommends that an AOP include at least one Key Event at each major level: molecular, cellular, tissue, organ, and individual.""",
     )
 
 class BiologicalObjectSourceEnum(EnumDefinitionImpl):
@@ -3365,7 +3333,7 @@ slots.minEvent__short_name = Slot(uri=DEFAULT_.short_name, name="minEvent__short
                    model_uri=DEFAULT_.minEvent__short_name, domain=None, range=Optional[str])
 
 slots.minEvent__level_of_biological_organization = Slot(uri=DEFAULT_.level_of_biological_organization, name="minEvent__level_of_biological_organization", curie=DEFAULT_.curie('level_of_biological_organization'),
-                   model_uri=DEFAULT_.minEvent__level_of_biological_organization, domain=None, range=Union[dict, LevelOfBiologicalOrganization])
+                   model_uri=DEFAULT_.minEvent__level_of_biological_organization, domain=None, range=Union[str, "BiologicalOrganizationEnum"])
 
 slots.minEvent__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="minEvent__how_it_works", curie=DEFAULT_.curie('how_it_works'),
                    model_uri=DEFAULT_.minEvent__how_it_works, domain=None, range=Optional[str])
@@ -3753,12 +3721,6 @@ slots.biologicalProcess__description = Slot(uri=DEFAULT_.description, name="biol
 
 slots.biologicalProcess__url = Slot(uri=DEFAULT_.url, name="biologicalProcess__url", curie=DEFAULT_.curie('url'),
                    model_uri=DEFAULT_.biologicalProcess__url, domain=None, range=Optional[str])
-
-slots.levelOfBiologicalOrganization__id = Slot(uri=DEFAULT_.id, name="levelOfBiologicalOrganization__id", curie=DEFAULT_.curie('id'),
-                   model_uri=DEFAULT_.levelOfBiologicalOrganization__id, domain=None, range=Optional[int])
-
-slots.levelOfBiologicalOrganization__term = Slot(uri=DEFAULT_.term, name="levelOfBiologicalOrganization__term", curie=DEFAULT_.curie('term'),
-                   model_uri=DEFAULT_.levelOfBiologicalOrganization__term, domain=None, range=Union[str, "BiologicalOrganizationEnum"])
 
 slots.aopToEvent__id = Slot(uri=DEFAULT_.id, name="aopToEvent__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.aopToEvent__id, domain=None, range=Optional[int])

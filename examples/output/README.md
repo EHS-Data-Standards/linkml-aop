@@ -20,8 +20,7 @@ cell_term:
 description: A decrease in the NADH:ubiquinone oxidoreductase activity of complex
   I of the mitochondrial electron transport chain, measured in mitochondria.
 id: 887
-level_of_biological_organization:
-  term: Molecular
+level_of_biological_organization: Molecular
 measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
 short_name: Inhibition, complex I
@@ -67,8 +66,7 @@ title: Inhibition of the mitochondrial complex III of nigro-striatal neurons lea
 ### Input
 ```yaml
 id: 887
-level_of_biological_organization:
-  term: Molecular
+level_of_biological_organization: Molecular
 measurement_method: Complex I activity is measured spectrophotometrically as the rotenone-sensitive
   oxidation of NADH in isolated mitochondria or submitochondrial particles.
 short_name: Inhibition, complex I
@@ -81,8 +79,7 @@ title: Inhibition, mitochondrial complex I
 assays:
 - 1
 id: 177
-level_of_biological_organization:
-  term: Cellular
+level_of_biological_organization: Cellular
 title: Increase, Mitochondrial dysfunction
 
 ```
@@ -106,8 +103,7 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
 ### Input
 ```yaml
 id: 887
-level_of_biological_organization:
-  term: Molecular
+level_of_biological_organization: Molecular
 measurement_method: Complex I activity is measured spectrophotometrically.
 title: Inhibition, mitochondrial complex I
 
