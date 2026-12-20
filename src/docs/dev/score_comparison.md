@@ -6,7 +6,7 @@ they agree and where they differ.
 - The **event integration score** is calculated by aop_wiki_cli on the data it
   parses from the AOP-Wiki export (its JSON). It is the score shown in AOP-Wiki
   EMOD 3.0. The version compared here is aop_wiki_cli `main` as of 2026-12-20
-  (commit `59ddd8e`).
+  (tag `v0.1.0`).
 - The **quality score** is calculated here, on the Event once it is converted to
   this schema's shape (its YAML). Its criteria are written in the schema; see
   [Quality and maturity](quality_and_maturity.md).

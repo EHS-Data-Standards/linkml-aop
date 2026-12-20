@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T22:12:33
+# Generation date: 2026-12-20T23:08:20
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -85,7 +85,11 @@ class AopId(extended_int):
     pass
 
 
-class MinEventId(extended_int):
+class CandidateEventId(extended_int):
+    pass
+
+
+class MinEventId(CandidateEventId):
     pass
 
 
@@ -388,27 +392,27 @@ class Aop(YAMLRoot):
 
 
 @dataclass(repr=False)
-class MinEvent(YAMLRoot):
+class CandidateEvent(YAMLRoot):
     """
-    An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of
-    biological organization, and a method of measurement, given either as free text (measurement_method) or as at
-    least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits
-    from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is
-    below.
+    An Event record with nothing required but its fields' own types: the class for a record that is held although it
+    has not met the minimal level, for example a Key Event whose source gives no description and no method of
+    measurement, kept as a candidate for content from other resources. CandidateEvent carries every field of an Event.
+    MinEvent inherits from it and adds the minimal requirements, and Event inherits from MinEvent. The full definition
+    of an Event is on Event.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/MinEvent")
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/CandidateEvent")
     class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "MinEvent"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/MinEvent")
+    class_name: ClassVar[str] = "CandidateEvent"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/CandidateEvent")
 
-    id: Union[int, MinEventId] = None
-    title: str = None
-    level_of_biological_organization: Union[str, "BiologicalOrganizationEnum"] = None
+    id: Union[int, CandidateEventId] = None
     created_at: Optional[Union[str, XSDDateTime]] = None
     updated_at: Optional[Union[str, XSDDateTime]] = None
+    title: Optional[str] = None
     short_name: Optional[str] = None
+    level_of_biological_organization: Optional[Union[str, "BiologicalOrganizationEnum"]] = None
     how_it_works: Optional[str] = None
     measurement_method: Optional[str] = None
     supporting_tax_evidence: Optional[str] = None
@@ -446,18 +450,8 @@ class MinEvent(YAMLRoot):
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
-        if not isinstance(self.id, MinEventId):
-            self.id = MinEventId(self.id)
-
-        if self._is_empty(self.title):
-            self.MissingRequiredField("title")
-        if not isinstance(self.title, str):
-            self.title = str(self.title)
-
-        if self._is_empty(self.level_of_biological_organization):
-            self.MissingRequiredField("level_of_biological_organization")
-        if not isinstance(self.level_of_biological_organization, BiologicalOrganizationEnum):
-            self.level_of_biological_organization = BiologicalOrganizationEnum(self.level_of_biological_organization)
+        if not isinstance(self.id, CandidateEventId):
+            self.id = CandidateEventId(self.id)
 
         if self.created_at is not None and not isinstance(self.created_at, XSDDateTime):
             self.created_at = XSDDateTime(self.created_at)
@@ -465,8 +459,14 @@ class MinEvent(YAMLRoot):
         if self.updated_at is not None and not isinstance(self.updated_at, XSDDateTime):
             self.updated_at = XSDDateTime(self.updated_at)
 
+        if self.title is not None and not isinstance(self.title, str):
+            self.title = str(self.title)
+
         if self.short_name is not None and not isinstance(self.short_name, str):
             self.short_name = str(self.short_name)
+
+        if self.level_of_biological_organization is not None and not isinstance(self.level_of_biological_organization, BiologicalOrganizationEnum):
+            self.level_of_biological_organization = BiologicalOrganizationEnum(self.level_of_biological_organization)
 
         if self.how_it_works is not None and not isinstance(self.how_it_works, str):
             self.how_it_works = str(self.how_it_works)
@@ -568,6 +568,44 @@ class MinEvent(YAMLRoot):
         self._normalize_inlined_as_list(slot_name="sexes", slot_type=EventToSex, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="taxons", slot_type=EventToTaxon, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class MinEvent(CandidateEvent):
+    """
+    An Event at the minimal level. It must have a title, a level of biological organization, and a method of
+    measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent inherits
+    every field from CandidateEvent and requires only the minimum; Event inherits from it and adds the stricter
+    requirements for an Event to count as validated. The full definition of an Event is on Event.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/MinEvent")
+    class_class_curie: ClassVar[str] = None
+    class_name: ClassVar[str] = "MinEvent"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/MinEvent")
+
+    id: Union[int, MinEventId] = None
+    title: str = None
+    level_of_biological_organization: Union[str, "BiologicalOrganizationEnum"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, MinEventId):
+            self.id = MinEventId(self.id)
+
+        if self._is_empty(self.title):
+            self.MissingRequiredField("title")
+        if not isinstance(self.title, str):
+            self.title = str(self.title)
+
+        if self._is_empty(self.level_of_biological_organization):
+            self.MissingRequiredField("level_of_biological_organization")
+        if not isinstance(self.level_of_biological_organization, BiologicalOrganizationEnum):
+            self.level_of_biological_organization = BiologicalOrganizationEnum(self.level_of_biological_organization)
 
         super().__post_init__(**kwargs)
 
@@ -3304,9 +3342,12 @@ class KeyEventTypeEnum(EnumDefinitionImpl):
 
 class ValidationLevelEnum(EnumDefinitionImpl):
 
+    BELOW_MINIMAL = PermissibleValue(
+        text="BELOW_MINIMAL",
+        description="""The record does not meet the minimal requirements (for an Event, those of MinEvent). It is held as a candidate (for an Event, as a CandidateEvent), to be supplemented or corrected.""")
     MINIMAL = PermissibleValue(
         text="MINIMAL",
-        description="""The record meets the minimal requirements to be stored (for an Event, those of MinEvent) but not those of the EMOD level.""")
+        description="""The record meets the minimal requirements (for an Event, those of MinEvent) but not those of the EMOD level.""")
     EMOD = PermissibleValue(
         text="EMOD",
         description="""The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.""")
@@ -3504,116 +3545,116 @@ slots.aop__sexes = Slot(uri=DEFAULT_.sexes, name="aop__sexes", curie=DEFAULT_.cu
 slots.aop__taxons = Slot(uri=DEFAULT_.taxons, name="aop__taxons", curie=DEFAULT_.curie('taxons'),
                    model_uri=DEFAULT_.aop__taxons, domain=None, range=Optional[Union[dict[Union[int, AopToTaxonId], Union[dict, AopToTaxon]], list[Union[dict, AopToTaxon]]]])
 
-slots.minEvent__id = Slot(uri=DEFAULT_.id, name="minEvent__id", curie=DEFAULT_.curie('id'),
-                   model_uri=DEFAULT_.minEvent__id, domain=None, range=URIRef)
+slots.candidateEvent__id = Slot(uri=DEFAULT_.id, name="candidateEvent__id", curie=DEFAULT_.curie('id'),
+                   model_uri=DEFAULT_.candidateEvent__id, domain=None, range=URIRef)
 
-slots.minEvent__title = Slot(uri=DEFAULT_.title, name="minEvent__title", curie=DEFAULT_.curie('title'),
-                   model_uri=DEFAULT_.minEvent__title, domain=None, range=str)
+slots.candidateEvent__title = Slot(uri=DEFAULT_.title, name="candidateEvent__title", curie=DEFAULT_.curie('title'),
+                   model_uri=DEFAULT_.candidateEvent__title, domain=None, range=Optional[str])
 
-slots.minEvent__short_name = Slot(uri=DEFAULT_.short_name, name="minEvent__short_name", curie=DEFAULT_.curie('short_name'),
-                   model_uri=DEFAULT_.minEvent__short_name, domain=None, range=Optional[str])
+slots.candidateEvent__short_name = Slot(uri=DEFAULT_.short_name, name="candidateEvent__short_name", curie=DEFAULT_.curie('short_name'),
+                   model_uri=DEFAULT_.candidateEvent__short_name, domain=None, range=Optional[str])
 
-slots.minEvent__level_of_biological_organization = Slot(uri=DEFAULT_.level_of_biological_organization, name="minEvent__level_of_biological_organization", curie=DEFAULT_.curie('level_of_biological_organization'),
-                   model_uri=DEFAULT_.minEvent__level_of_biological_organization, domain=None, range=Union[str, "BiologicalOrganizationEnum"])
+slots.candidateEvent__level_of_biological_organization = Slot(uri=DEFAULT_.level_of_biological_organization, name="candidateEvent__level_of_biological_organization", curie=DEFAULT_.curie('level_of_biological_organization'),
+                   model_uri=DEFAULT_.candidateEvent__level_of_biological_organization, domain=None, range=Optional[Union[str, "BiologicalOrganizationEnum"]])
 
-slots.minEvent__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="minEvent__how_it_works", curie=DEFAULT_.curie('how_it_works'),
-                   model_uri=DEFAULT_.minEvent__how_it_works, domain=None, range=Optional[str])
+slots.candidateEvent__how_it_works = Slot(uri=DEFAULT_.how_it_works, name="candidateEvent__how_it_works", curie=DEFAULT_.curie('how_it_works'),
+                   model_uri=DEFAULT_.candidateEvent__how_it_works, domain=None, range=Optional[str])
 
-slots.minEvent__measurement_method = Slot(uri=DEFAULT_.measurement_method, name="minEvent__measurement_method", curie=DEFAULT_.curie('measurement_method'),
-                   model_uri=DEFAULT_.minEvent__measurement_method, domain=None, range=Optional[str])
+slots.candidateEvent__measurement_method = Slot(uri=DEFAULT_.measurement_method, name="candidateEvent__measurement_method", curie=DEFAULT_.curie('measurement_method'),
+                   model_uri=DEFAULT_.candidateEvent__measurement_method, domain=None, range=Optional[str])
 
-slots.minEvent__supporting_tax_evidence = Slot(uri=DEFAULT_.supporting_tax_evidence, name="minEvent__supporting_tax_evidence", curie=DEFAULT_.curie('supporting_tax_evidence'),
-                   model_uri=DEFAULT_.minEvent__supporting_tax_evidence, domain=None, range=Optional[str])
+slots.candidateEvent__supporting_tax_evidence = Slot(uri=DEFAULT_.supporting_tax_evidence, name="candidateEvent__supporting_tax_evidence", curie=DEFAULT_.curie('supporting_tax_evidence'),
+                   model_uri=DEFAULT_.candidateEvent__supporting_tax_evidence, domain=None, range=Optional[str])
 
-slots.minEvent__evidence_for_chemical_initiation = Slot(uri=DEFAULT_.evidence_for_chemical_initiation, name="minEvent__evidence_for_chemical_initiation", curie=DEFAULT_.curie('evidence_for_chemical_initiation'),
-                   model_uri=DEFAULT_.minEvent__evidence_for_chemical_initiation, domain=None, range=Optional[str])
+slots.candidateEvent__evidence_for_chemical_initiation = Slot(uri=DEFAULT_.evidence_for_chemical_initiation, name="candidateEvent__evidence_for_chemical_initiation", curie=DEFAULT_.curie('evidence_for_chemical_initiation'),
+                   model_uri=DEFAULT_.candidateEvent__evidence_for_chemical_initiation, domain=None, range=Optional[str])
 
-slots.minEvent__examples_using_ao = Slot(uri=DEFAULT_.examples_using_ao, name="minEvent__examples_using_ao", curie=DEFAULT_.curie('examples_using_ao'),
-                   model_uri=DEFAULT_.minEvent__examples_using_ao, domain=None, range=Optional[str])
+slots.candidateEvent__examples_using_ao = Slot(uri=DEFAULT_.examples_using_ao, name="candidateEvent__examples_using_ao", curie=DEFAULT_.curie('examples_using_ao'),
+                   model_uri=DEFAULT_.candidateEvent__examples_using_ao, domain=None, range=Optional[str])
 
-slots.minEvent__references = Slot(uri=DEFAULT_.references, name="minEvent__references", curie=DEFAULT_.curie('references'),
-                   model_uri=DEFAULT_.minEvent__references, domain=None, range=Optional[str])
+slots.candidateEvent__references = Slot(uri=DEFAULT_.references, name="candidateEvent__references", curie=DEFAULT_.curie('references'),
+                   model_uri=DEFAULT_.candidateEvent__references, domain=None, range=Optional[str])
 
-slots.minEvent__description = Slot(uri=DEFAULT_.description, name="minEvent__description", curie=DEFAULT_.curie('description'),
-                   model_uri=DEFAULT_.minEvent__description, domain=None, range=Optional[str])
+slots.candidateEvent__description = Slot(uri=DEFAULT_.description, name="candidateEvent__description", curie=DEFAULT_.curie('description'),
+                   model_uri=DEFAULT_.candidateEvent__description, domain=None, range=Optional[str])
 
-slots.minEvent__organ_term = Slot(uri=DEFAULT_.organ_term, name="minEvent__organ_term", curie=DEFAULT_.curie('organ_term'),
-                   model_uri=DEFAULT_.minEvent__organ_term, domain=None, range=Optional[Union[dict, OrganTerm]])
+slots.candidateEvent__organ_term = Slot(uri=DEFAULT_.organ_term, name="candidateEvent__organ_term", curie=DEFAULT_.curie('organ_term'),
+                   model_uri=DEFAULT_.candidateEvent__organ_term, domain=None, range=Optional[Union[dict, OrganTerm]])
 
-slots.minEvent__cell_term = Slot(uri=DEFAULT_.cell_term, name="minEvent__cell_term", curie=DEFAULT_.curie('cell_term'),
-                   model_uri=DEFAULT_.minEvent__cell_term, domain=None, range=Optional[Union[dict, CellTerm]])
+slots.candidateEvent__cell_term = Slot(uri=DEFAULT_.cell_term, name="candidateEvent__cell_term", curie=DEFAULT_.curie('cell_term'),
+                   model_uri=DEFAULT_.candidateEvent__cell_term, domain=None, range=Optional[Union[dict, CellTerm]])
 
-slots.minEvent__subcellular_term = Slot(uri=DEFAULT_.subcellular_term, name="minEvent__subcellular_term", curie=DEFAULT_.curie('subcellular_term'),
-                   model_uri=DEFAULT_.minEvent__subcellular_term, domain=None, range=Optional[Union[dict, SubcellularTerm]])
+slots.candidateEvent__subcellular_term = Slot(uri=DEFAULT_.subcellular_term, name="candidateEvent__subcellular_term", curie=DEFAULT_.curie('subcellular_term'),
+                   model_uri=DEFAULT_.candidateEvent__subcellular_term, domain=None, range=Optional[Union[dict, SubcellularTerm]])
 
-slots.minEvent__completion_score = Slot(uri=DEFAULT_.completion_score, name="minEvent__completion_score", curie=DEFAULT_.curie('completion_score'),
-                   model_uri=DEFAULT_.minEvent__completion_score, domain=None, range=Optional[float])
+slots.candidateEvent__completion_score = Slot(uri=DEFAULT_.completion_score, name="candidateEvent__completion_score", curie=DEFAULT_.curie('completion_score'),
+                   model_uri=DEFAULT_.candidateEvent__completion_score, domain=None, range=Optional[float])
 
-slots.minEvent__integration_score = Slot(uri=DEFAULT_.integration_score, name="minEvent__integration_score", curie=DEFAULT_.curie('integration_score'),
-                   model_uri=DEFAULT_.minEvent__integration_score, domain=None, range=Optional[float])
+slots.candidateEvent__integration_score = Slot(uri=DEFAULT_.integration_score, name="candidateEvent__integration_score", curie=DEFAULT_.curie('integration_score'),
+                   model_uri=DEFAULT_.candidateEvent__integration_score, domain=None, range=Optional[float])
 
-slots.minEvent__has_method_text = Slot(uri=DEFAULT_.has_method_text, name="minEvent__has_method_text", curie=DEFAULT_.curie('has_method_text'),
-                   model_uri=DEFAULT_.minEvent__has_method_text, domain=None, range=Optional[str])
+slots.candidateEvent__has_method_text = Slot(uri=DEFAULT_.has_method_text, name="candidateEvent__has_method_text", curie=DEFAULT_.curie('has_method_text'),
+                   model_uri=DEFAULT_.candidateEvent__has_method_text, domain=None, range=Optional[str])
 
-slots.minEvent__aop_open_for_adoption_count = Slot(uri=DEFAULT_.aop_open_for_adoption_count, name="minEvent__aop_open_for_adoption_count", curie=DEFAULT_.curie('aop_open_for_adoption_count'),
-                   model_uri=DEFAULT_.minEvent__aop_open_for_adoption_count, domain=None, range=Optional[int])
+slots.candidateEvent__aop_open_for_adoption_count = Slot(uri=DEFAULT_.aop_open_for_adoption_count, name="candidateEvent__aop_open_for_adoption_count", curie=DEFAULT_.curie('aop_open_for_adoption_count'),
+                   model_uri=DEFAULT_.candidateEvent__aop_open_for_adoption_count, domain=None, range=Optional[int])
 
-slots.minEvent__aop_oecd_program_count = Slot(uri=DEFAULT_.aop_oecd_program_count, name="minEvent__aop_oecd_program_count", curie=DEFAULT_.curie('aop_oecd_program_count'),
-                   model_uri=DEFAULT_.minEvent__aop_oecd_program_count, domain=None, range=Optional[int])
+slots.candidateEvent__aop_oecd_program_count = Slot(uri=DEFAULT_.aop_oecd_program_count, name="candidateEvent__aop_oecd_program_count", curie=DEFAULT_.curie('aop_oecd_program_count'),
+                   model_uri=DEFAULT_.candidateEvent__aop_oecd_program_count, domain=None, range=Optional[int])
 
-slots.minEvent__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_count, name="minEvent__aop_oecd_endorsed_count", curie=DEFAULT_.curie('aop_oecd_endorsed_count'),
-                   model_uri=DEFAULT_.minEvent__aop_oecd_endorsed_count, domain=None, range=Optional[int])
+slots.candidateEvent__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_count, name="candidateEvent__aop_oecd_endorsed_count", curie=DEFAULT_.curie('aop_oecd_endorsed_count'),
+                   model_uri=DEFAULT_.candidateEvent__aop_oecd_endorsed_count, domain=None, range=Optional[int])
 
-slots.minEvent__aop_count = Slot(uri=DEFAULT_.aop_count, name="minEvent__aop_count", curie=DEFAULT_.curie('aop_count'),
-                   model_uri=DEFAULT_.minEvent__aop_count, domain=None, range=Optional[int])
+slots.candidateEvent__aop_count = Slot(uri=DEFAULT_.aop_count, name="candidateEvent__aop_count", curie=DEFAULT_.curie('aop_count'),
+                   model_uri=DEFAULT_.candidateEvent__aop_count, domain=None, range=Optional[int])
 
-slots.minEvent__aop_ids = Slot(uri=DEFAULT_.aop_ids, name="minEvent__aop_ids", curie=DEFAULT_.curie('aop_ids'),
-                   model_uri=DEFAULT_.minEvent__aop_ids, domain=None, range=Optional[Union[int, list[int]]])
+slots.candidateEvent__aop_ids = Slot(uri=DEFAULT_.aop_ids, name="candidateEvent__aop_ids", curie=DEFAULT_.curie('aop_ids'),
+                   model_uri=DEFAULT_.candidateEvent__aop_ids, domain=None, range=Optional[Union[int, list[int]]])
 
-slots.minEvent__summary_oecd_statuses = Slot(uri=DEFAULT_.summary_oecd_statuses, name="minEvent__summary_oecd_statuses", curie=DEFAULT_.curie('summary_oecd_statuses'),
-                   model_uri=DEFAULT_.minEvent__summary_oecd_statuses, domain=None, range=Optional[Union[dict, EventOecdStatusSummary]])
+slots.candidateEvent__summary_oecd_statuses = Slot(uri=DEFAULT_.summary_oecd_statuses, name="candidateEvent__summary_oecd_statuses", curie=DEFAULT_.curie('summary_oecd_statuses'),
+                   model_uri=DEFAULT_.candidateEvent__summary_oecd_statuses, domain=None, range=Optional[Union[dict, EventOecdStatusSummary]])
 
-slots.minEvent__summary_licenses = Slot(uri=DEFAULT_.summary_licenses, name="minEvent__summary_licenses", curie=DEFAULT_.curie('summary_licenses'),
-                   model_uri=DEFAULT_.minEvent__summary_licenses, domain=None, range=Optional[Union[dict, EventLicenseSummary]])
+slots.candidateEvent__summary_licenses = Slot(uri=DEFAULT_.summary_licenses, name="candidateEvent__summary_licenses", curie=DEFAULT_.curie('summary_licenses'),
+                   model_uri=DEFAULT_.candidateEvent__summary_licenses, domain=None, range=Optional[Union[dict, EventLicenseSummary]])
 
-slots.minEvent__validation = Slot(uri=DEFAULT_.validation, name="minEvent__validation", curie=DEFAULT_.curie('validation'),
-                   model_uri=DEFAULT_.minEvent__validation, domain=None, range=Optional[Union[dict, ValidationResult]])
+slots.candidateEvent__validation = Slot(uri=DEFAULT_.validation, name="candidateEvent__validation", curie=DEFAULT_.curie('validation'),
+                   model_uri=DEFAULT_.candidateEvent__validation, domain=None, range=Optional[Union[dict, ValidationResult]])
 
-slots.minEvent__quality_score = Slot(uri=DEFAULT_.quality_score, name="minEvent__quality_score", curie=DEFAULT_.curie('quality_score'),
-                   model_uri=DEFAULT_.minEvent__quality_score, domain=None, range=Optional[float])
+slots.candidateEvent__quality_score = Slot(uri=DEFAULT_.quality_score, name="candidateEvent__quality_score", curie=DEFAULT_.curie('quality_score'),
+                   model_uri=DEFAULT_.candidateEvent__quality_score, domain=None, range=Optional[float])
 
-slots.minEvent__lobo_screening = Slot(uri=DEFAULT_.lobo_screening, name="minEvent__lobo_screening", curie=DEFAULT_.curie('lobo_screening'),
-                   model_uri=DEFAULT_.minEvent__lobo_screening, domain=None, range=Optional[Union[dict, KeyEventLoBOScreening]])
+slots.candidateEvent__lobo_screening = Slot(uri=DEFAULT_.lobo_screening, name="candidateEvent__lobo_screening", curie=DEFAULT_.curie('lobo_screening'),
+                   model_uri=DEFAULT_.candidateEvent__lobo_screening, domain=None, range=Optional[Union[dict, KeyEventLoBOScreening]])
 
-slots.minEvent__maturity_status = Slot(uri=DEFAULT_.maturity_status, name="minEvent__maturity_status", curie=DEFAULT_.curie('maturity_status'),
-                   model_uri=DEFAULT_.minEvent__maturity_status, domain=None, range=Optional[str])
+slots.candidateEvent__maturity_status = Slot(uri=DEFAULT_.maturity_status, name="candidateEvent__maturity_status", curie=DEFAULT_.curie('maturity_status'),
+                   model_uri=DEFAULT_.candidateEvent__maturity_status, domain=None, range=Optional[str])
 
-slots.minEvent__event_components = Slot(uri=DEFAULT_.event_components, name="minEvent__event_components", curie=DEFAULT_.curie('event_components'),
-                   model_uri=DEFAULT_.minEvent__event_components, domain=None, range=Optional[Union[dict[Union[int, EventComponentId], Union[dict, EventComponent]], list[Union[dict, EventComponent]]]])
+slots.candidateEvent__event_components = Slot(uri=DEFAULT_.event_components, name="candidateEvent__event_components", curie=DEFAULT_.curie('event_components'),
+                   model_uri=DEFAULT_.candidateEvent__event_components, domain=None, range=Optional[Union[dict[Union[int, EventComponentId], Union[dict, EventComponent]], list[Union[dict, EventComponent]]]])
 
-slots.minEvent__assays = Slot(uri=DEFAULT_.assays, name="minEvent__assays", curie=DEFAULT_.curie('assays'),
-                   model_uri=DEFAULT_.minEvent__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
+slots.candidateEvent__assays = Slot(uri=DEFAULT_.assays, name="candidateEvent__assays", curie=DEFAULT_.curie('assays'),
+                   model_uri=DEFAULT_.candidateEvent__assays, domain=None, range=Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]])
 
-slots.minEvent__observations = Slot(uri=DEFAULT_.observations, name="minEvent__observations", curie=DEFAULT_.curie('observations'),
-                   model_uri=DEFAULT_.minEvent__observations, domain=None, range=Optional[Union[Union[int, ObservationId], list[Union[int, ObservationId]]]])
+slots.candidateEvent__observations = Slot(uri=DEFAULT_.observations, name="candidateEvent__observations", curie=DEFAULT_.curie('observations'),
+                   model_uri=DEFAULT_.candidateEvent__observations, domain=None, range=Optional[Union[Union[int, ObservationId], list[Union[int, ObservationId]]]])
 
-slots.minEvent__bio_target_families = Slot(uri=DEFAULT_.bio_target_families, name="minEvent__bio_target_families", curie=DEFAULT_.curie('bio_target_families'),
-                   model_uri=DEFAULT_.minEvent__bio_target_families, domain=None, range=Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]])
+slots.candidateEvent__bio_target_families = Slot(uri=DEFAULT_.bio_target_families, name="candidateEvent__bio_target_families", curie=DEFAULT_.curie('bio_target_families'),
+                   model_uri=DEFAULT_.candidateEvent__bio_target_families, domain=None, range=Optional[Union[Union[int, BioTargetFamilyId], list[Union[int, BioTargetFamilyId]]]])
 
-slots.minEvent__test_guidelines = Slot(uri=DEFAULT_.test_guidelines, name="minEvent__test_guidelines", curie=DEFAULT_.curie('test_guidelines'),
-                   model_uri=DEFAULT_.minEvent__test_guidelines, domain=None, range=Optional[Union[Union[int, TestGuidelineId], list[Union[int, TestGuidelineId]]]])
+slots.candidateEvent__test_guidelines = Slot(uri=DEFAULT_.test_guidelines, name="candidateEvent__test_guidelines", curie=DEFAULT_.curie('test_guidelines'),
+                   model_uri=DEFAULT_.candidateEvent__test_guidelines, domain=None, range=Optional[Union[Union[int, TestGuidelineId], list[Union[int, TestGuidelineId]]]])
 
-slots.minEvent__aops = Slot(uri=DEFAULT_.aops, name="minEvent__aops", curie=DEFAULT_.curie('aops'),
-                   model_uri=DEFAULT_.minEvent__aops, domain=None, range=Optional[Union[Union[dict, AopToEvent], list[Union[dict, AopToEvent]]]])
+slots.candidateEvent__aops = Slot(uri=DEFAULT_.aops, name="candidateEvent__aops", curie=DEFAULT_.curie('aops'),
+                   model_uri=DEFAULT_.candidateEvent__aops, domain=None, range=Optional[Union[Union[dict, AopToEvent], list[Union[dict, AopToEvent]]]])
 
-slots.minEvent__life_stages = Slot(uri=DEFAULT_.life_stages, name="minEvent__life_stages", curie=DEFAULT_.curie('life_stages'),
-                   model_uri=DEFAULT_.minEvent__life_stages, domain=None, range=Optional[Union[dict[Union[int, EventToLifeStageId], Union[dict, EventToLifeStage]], list[Union[dict, EventToLifeStage]]]])
+slots.candidateEvent__life_stages = Slot(uri=DEFAULT_.life_stages, name="candidateEvent__life_stages", curie=DEFAULT_.curie('life_stages'),
+                   model_uri=DEFAULT_.candidateEvent__life_stages, domain=None, range=Optional[Union[dict[Union[int, EventToLifeStageId], Union[dict, EventToLifeStage]], list[Union[dict, EventToLifeStage]]]])
 
-slots.minEvent__sexes = Slot(uri=DEFAULT_.sexes, name="minEvent__sexes", curie=DEFAULT_.curie('sexes'),
-                   model_uri=DEFAULT_.minEvent__sexes, domain=None, range=Optional[Union[dict[Union[int, EventToSexId], Union[dict, EventToSex]], list[Union[dict, EventToSex]]]])
+slots.candidateEvent__sexes = Slot(uri=DEFAULT_.sexes, name="candidateEvent__sexes", curie=DEFAULT_.curie('sexes'),
+                   model_uri=DEFAULT_.candidateEvent__sexes, domain=None, range=Optional[Union[dict[Union[int, EventToSexId], Union[dict, EventToSex]], list[Union[dict, EventToSex]]]])
 
-slots.minEvent__taxons = Slot(uri=DEFAULT_.taxons, name="minEvent__taxons", curie=DEFAULT_.curie('taxons'),
-                   model_uri=DEFAULT_.minEvent__taxons, domain=None, range=Optional[Union[dict[Union[int, EventToTaxonId], Union[dict, EventToTaxon]], list[Union[dict, EventToTaxon]]]])
+slots.candidateEvent__taxons = Slot(uri=DEFAULT_.taxons, name="candidateEvent__taxons", curie=DEFAULT_.curie('taxons'),
+                   model_uri=DEFAULT_.candidateEvent__taxons, domain=None, range=Optional[Union[dict[Union[int, EventToTaxonId], Union[dict, EventToTaxon]], list[Union[dict, EventToTaxon]]]])
 
 slots.ontologyTerm__id = Slot(uri=DEFAULT_.id, name="ontologyTerm__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.ontologyTerm__id, domain=None, range=Union[str, URIorCURIE])
@@ -4355,6 +4396,18 @@ slots.user__id = Slot(uri=DEFAULT_.id, name="user__id", curie=DEFAULT_.curie('id
 
 slots.user__email = Slot(uri=DEFAULT_.email, name="user__email", curie=DEFAULT_.curie('email'),
                    model_uri=DEFAULT_.user__email, domain=None, range=Optional[str])
+
+slots.description = Slot(uri=DEFAULT_.description, name="description", curie=DEFAULT_.curie('description'),
+                   model_uri=DEFAULT_.description, domain=None, range=str)
+
+slots.assays = Slot(uri=DEFAULT_.assays, name="assays", curie=DEFAULT_.curie('assays'),
+                   model_uri=DEFAULT_.assays, domain=None, range=Union[Union[int, AssayId], list[Union[int, AssayId]]])
+
+slots.MinEvent_title = Slot(uri=DEFAULT_.title, name="MinEvent_title", curie=DEFAULT_.curie('title'),
+                   model_uri=DEFAULT_.MinEvent_title, domain=MinEvent, range=str)
+
+slots.MinEvent_level_of_biological_organization = Slot(uri=DEFAULT_.level_of_biological_organization, name="MinEvent_level_of_biological_organization", curie=DEFAULT_.curie('level_of_biological_organization'),
+                   model_uri=DEFAULT_.MinEvent_level_of_biological_organization, domain=MinEvent, range=Union[str, "BiologicalOrganizationEnum"])
 
 slots.Event_description = Slot(uri=DEFAULT_.description, name="Event_description", curie=DEFAULT_.curie('description'),
                    model_uri=DEFAULT_.Event_description, domain=Event, range=str)
