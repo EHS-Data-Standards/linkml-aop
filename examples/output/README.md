@@ -16,7 +16,7 @@ description: Mucus is cleared more slowly from the trachea and the small airways
 id: 1909
 level_of_biological_organization: Individual
 lobo_screening:
-  method: Read by a curator, starting from the Event level check's report.
+  method: MANUAL_REVIEW
   note: The description is about the airways, which reads as the Organ level.
   outcome: LEVEL_DISPUTED
   screened_on: '2026-12-20'

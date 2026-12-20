@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T21:50:02
+# Generation date: 2026-12-20T22:12:33
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -844,7 +844,7 @@ class KeyEventLoBOScreening(YAMLRoot):
     """
     The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been
     checked against its own description, and what was found. The outcome comes either from the Event level check
-    alone, a keyword screen, or from a reader who has reviewed the description; the method says which.
+    alone, an automated keyword screen, or from a person who has reviewed the description; the method says which.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -855,7 +855,7 @@ class KeyEventLoBOScreening(YAMLRoot):
 
     outcome: Union[str, "KeyEventLoBOScreeningOutcomeEnum"] = None
     screened_on: Optional[Union[str, XSDDate]] = None
-    method: Optional[str] = None
+    method: Optional[Union[str, "KeyEventLoBOScreeningMethodEnum"]] = None
     note: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -867,8 +867,8 @@ class KeyEventLoBOScreening(YAMLRoot):
         if self.screened_on is not None and not isinstance(self.screened_on, XSDDate):
             self.screened_on = XSDDate(self.screened_on)
 
-        if self.method is not None and not isinstance(self.method, str):
-            self.method = str(self.method)
+        if self.method is not None and not isinstance(self.method, KeyEventLoBOScreeningMethodEnum):
+            self.method = KeyEventLoBOScreeningMethodEnum(self.method)
 
         if self.note is not None and not isinstance(self.note, str):
             self.note = str(self.note)
@@ -3315,6 +3315,22 @@ class ValidationLevelEnum(EnumDefinitionImpl):
         name="ValidationLevelEnum",
     )
 
+class KeyEventLoBOScreeningMethodEnum(EnumDefinitionImpl):
+    """
+    How a LoBO screening outcome was reached.
+    """
+    AUTOMATED_SCREEN = PermissibleValue(
+        text="AUTOMATED_SCREEN",
+        description="""The outcome was written by the Event level check, a keyword screen of the description, with no person's review. LEVEL_FITS then means the screen found nothing against the level.""")
+    MANUAL_REVIEW = PermissibleValue(
+        text="MANUAL_REVIEW",
+        description="""A person read the description and reached the outcome, with or without the automated screen's report.""")
+
+    _defn = EnumDefinition(
+        name="KeyEventLoBOScreeningMethodEnum",
+        description="How a LoBO screening outcome was reached.",
+    )
+
 class KeyEventLoBOScreeningOutcomeEnum(EnumDefinitionImpl):
     """
     The outcome of screening an Event's level of biological organization against its own description.
@@ -3648,7 +3664,7 @@ slots.keyEventLoBOScreening__screened_on = Slot(uri=DEFAULT_.screened_on, name="
                    model_uri=DEFAULT_.keyEventLoBOScreening__screened_on, domain=None, range=Optional[Union[str, XSDDate]])
 
 slots.keyEventLoBOScreening__method = Slot(uri=DEFAULT_.method, name="keyEventLoBOScreening__method", curie=DEFAULT_.curie('method'),
-                   model_uri=DEFAULT_.keyEventLoBOScreening__method, domain=None, range=Optional[str])
+                   model_uri=DEFAULT_.keyEventLoBOScreening__method, domain=None, range=Optional[Union[str, "KeyEventLoBOScreeningMethodEnum"]])
 
 slots.keyEventLoBOScreening__note = Slot(uri=DEFAULT_.note, name="keyEventLoBOScreening__note", curie=DEFAULT_.curie('note'),
                    model_uri=DEFAULT_.keyEventLoBOScreening__note, domain=None, range=Optional[str])

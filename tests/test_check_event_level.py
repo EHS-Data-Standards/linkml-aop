@@ -176,7 +176,7 @@ def test_screen_fits_when_the_check_finds_nothing():
     result = screen_level(event("Cellular", CELL_TEXT), screened_on="2026-12-20")
     assert result["outcome"] == "LEVEL_FITS"
     assert result["screened_on"] == "2026-12-20"
-    assert "Keyword screen" in result["method"] and "note" not in result
+    assert result["method"] == "AUTOMATED_SCREEN" and "note" not in result
 
 
 def test_screen_is_disputed_when_the_check_flags_the_description():
