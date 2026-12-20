@@ -220,6 +220,10 @@ of another. The definitions therefore say "of the AOP".
 
 ## LevelOfBiologicalOrganization
 
+*Since v0.3.0 this class no longer exists. An Event's `level_of_biological_organization`
+is a plain value of `BiologicalOrganizationEnum`, and the definition below is that enum's
+description.*
+
 **Definition** (`CLASS_DESCRIPTIONS["biological_organizations"]`, adopted 2026-09-22):
 
 > The scale of biological organisation at which a Key Event occurs, from molecular to

@@ -24,7 +24,7 @@ that they can point to any stored Event, validated or not.
 | Requirement | `MinEvent` | `Event` |
 | --- | --- | --- |
 | `title` | required | required |
-| `level_of_biological_organization`, with its `term` | required | required |
+| `level_of_biological_organization`, one of the values of `BiologicalOrganizationEnum` | required | required |
 | A method of measurement: `measurement_method` (free text) or at least one entry in `assays` | required, either one | required |
 | `description` | | required |
 | At least one entry in `assays` | | required |

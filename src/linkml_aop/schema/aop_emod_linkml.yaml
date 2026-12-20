@@ -169,8 +169,7 @@ classes:
       level_of_biological_organization:
         description: >-
           The level of biological organization at which the Key Event occurs (e.g., molecular, cellular, tissue, organ, organism).
-        range: LevelOfBiologicalOrganization
-        inlined: true
+        range: BiologicalOrganizationEnum
         required: true
       how_it_works:
         description: >-
@@ -663,18 +662,6 @@ classes:
       source_id:
       description:
       url:
-  LevelOfBiologicalOrganization:
-    description: >-
-      The scale of biological organisation at which a Key Event occurs, from molecular to population level. The AOP-Wiki records it as one structured term selected from a fixed list; the permitted values and their definitions are BiologicalOrganizationEnum. A Key Event is defined within a single level, and only a Key Event Relationship transitions from one level to another. The level selected also determines which structured terms are available for describing the Key Event's components. The AOP Developers' Handbook recommends that an AOP include at least one Key Event at each major level: molecular, cellular, tissue, organ, and individual.
-    slots:
-      - created_at
-      - updated_at
-    attributes:
-      id:
-        range: integer
-      term:
-        range: BiologicalOrganizationEnum
-        required: true
   AopToEvent:
     slots:
       - created_at
@@ -1290,6 +1277,8 @@ enums:
         related_mappings:
           - PATO:0001028
   BiologicalOrganizationEnum:
+    description: >-
+      The scale of biological organisation at which a Key Event occurs, from molecular to population level. The AOP-Wiki records it as one structured term selected from a fixed list; the permitted values and their definitions are the values of this enum. A Key Event is defined within a single level, and only a Key Event Relationship transitions from one level to another. The level selected also determines which structured terms are available for describing the Key Event's components. The AOP Developers' Handbook recommends that an AOP include at least one Key Event at each major level: molecular, cellular, tissue, organ, and individual.
     permissible_values:
       Molecular:
         description: >-

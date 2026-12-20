@@ -2,7 +2,6 @@
 # text. The Assay is referenced by its id.
 id: 177
 title: "Increase, Mitochondrial dysfunction"
-level_of_biological_organization:
-  term: Cellular
+level_of_biological_organization: Cellular
 assays:
   - 1
