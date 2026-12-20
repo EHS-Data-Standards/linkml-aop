@@ -632,7 +632,7 @@
 <tr>
 <td><a href="../completion_score/">completion_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
-<td>Calculated metric indicating how complete the Key Event documentation is</td>
+<td>Calculated metric indicating how complete the Key Event documentation is, as ...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -1139,8 +1139,16 @@ attributes:
     inlined: true
   completion_score:
     name: completion_score
+    annotations:
+      quality_points:
+        tag: quality_points
+        value: 3
+      quality_thresholds:
+        tag: quality_thresholds
+        value: 25=1, 50=2, 80=3
     description: Calculated metric indicating how complete the Key Event documentation
-      is.
+      is, as a percentage of the fields counted. It is worked out before the record
+      is written, from more fields than this record holds.
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Aop
@@ -1678,8 +1686,16 @@ attributes:
     inlined: true
   completion_score:
     name: completion_score
+    annotations:
+      quality_points:
+        tag: quality_points
+        value: 3
+      quality_thresholds:
+        tag: quality_thresholds
+        value: 25=1, 50=2, 80=3
     description: Calculated metric indicating how complete the Key Event documentation
-      is.
+      is, as a percentage of the fields counted. It is worked out before the record
+      is written, from more fields than this record holds.
     from_schema: http://example.org/aopwiki-emod
     alias: completion_score
     owner: MinEvent
