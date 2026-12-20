@@ -24,7 +24,8 @@ score in aop_wiki_cli is the starting point it is measured against.
 | Only open for adoption: minus 4 | yes | yes, same points |
 | Number of AOPs using the Event: 1 point each, no upper limit | yes | no |
 | Title, level, description, location: 1 point each | no | yes |
-| LoBO screening, linked Assays: 1 point each | no | yes |
+| LoBO screening: 1 point when the level fits the description | no | yes |
+| Linked Assays: 1 point | no | yes |
 | Points available, apart from the AOP count | 8 | 14 |
 
 The first four rows are shared. For those four, the two scores give every Event
@@ -51,13 +52,14 @@ All three are from the AOP-Wiki export of 2026-12-20.
 | Method text | +2 | +2 |
 | Only open for adoption (no) | 0 | 0 |
 | Title, level, description, location | not counted | +4 |
-| LoBO screening, Assays (neither) | not counted | 0 of 2 |
-| **Total** | **17** | **12 of 14** |
-| **As a percentage** | **100** (8 of 8, without the AOP count) | **85.7** |
+| LoBO screening (level fits) | not counted | +1 |
+| Assays (none linked) | not counted | 0 |
+| **Total** | **17** | **13 of 14** |
+| **As a percentage** | **100** (8 of 8, without the AOP count) | **92.9** |
 
-The Event has everything the integration score asks for. The quality score is
-lower because it also asks for a level screening and a linked Assay, which no
-Event in the export has yet.
+The Event has everything the integration score asks for. The keyword screen finds
+nothing against its Cellular level, so it earns the screening point. The one
+point it lacks is for a linked Assay, which no Event in the export has yet.
 
 ### Event 9: points and penalty cancel
 
@@ -71,7 +73,9 @@ Event in the export has yet.
 | Method text (none) | 0 | 0 |
 | Only open for adoption (yes) | −4 | −4 |
 | Title, level, location | not counted | +3 |
-| Description, LoBO screening, Assays (none) | not counted | 0 of 3 |
+| Description (none) | not counted | 0 |
+| LoBO screening (unconfirmed: no description to screen) | not counted | 0 |
+| Assays (none linked) | not counted | 0 |
 | **Total** | **−2** | **0 of 14** |
 | **As a percentage** | **−37.5** (−3 of 8, without the AOP count) | **0** |
 
@@ -90,7 +94,9 @@ the title, the level and the location term, which brings it back to exactly 0.
 | Method text (none) | 0 | 0 |
 | Only open for adoption (yes) | −4 | −4 |
 | Title, level | not counted | +2 |
-| Location, description, LoBO screening, Assays (none) | not counted | 0 of 4 |
+| Location, description (none) | not counted | 0 |
+| LoBO screening (unconfirmed: no description to screen) | not counted | 0 |
+| Assays (none linked) | not counted | 0 |
 | **Total** | **−2** | **−1 of 14** |
 | **As a percentage** | **−37.5** (−3 of 8, without the AOP count) | **−7.1** |
 
@@ -104,12 +110,17 @@ with the integration score as a percentage (without the AOP count):
 
 | | Integration score | Quality score |
 | --- | --- | --- |
-| Mean | 35.7 | 40.5 |
-| Highest | 100 | 85.7 |
+| Mean | 35.7 | 42.9 |
+| Highest | 100 | 92.9 |
 | Events below 0 | 126 | 103 |
 
-The correlation between the two is 0.99. 124 Events are 25 or more percentage
+The correlation between the two is 0.98. 138 Events are 25 or more percentage
 points apart.
+
+The LoBO screening behind these figures is the keyword screen alone, written by
+aop_wiki_cli when it converts each Event: the level fits for 551 Events, is
+disputed for 75, and is unconfirmed for 985, nearly all because the Event has no
+description.
 
 ## Running the comparison
 
