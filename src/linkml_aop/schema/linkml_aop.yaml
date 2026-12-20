@@ -1,8 +1,9 @@
 ---
 # ARCHIVED. This is the original hand-written AOP schema for linkml-aop. It is kept for
 # reference and is no longer built, tested, or maintained. The current schema is
-# aop_emod_linkml.yaml in this directory, generated from the AOP-Wiki EMOD 3.0 database
-# and curated by src/linkml_aop/scripts/curate_emod_linkml.py.
+# aop_emod_linkml.yaml in this directory. Up to v0.1.0 it was generated from the AOP-Wiki
+# EMOD 3.0 database by archive/emod_3_0_curation_pipeline/curate_emod_linkml.py; since
+# then it is edited by hand.
 id: https://w3id.org/caufieldjh/linkml-aop
 name: linkml-aop
 title: linkml-aop
