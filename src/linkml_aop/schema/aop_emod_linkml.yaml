@@ -458,7 +458,7 @@ classes:
         range: boolean
   KeyEventLoBOScreening:
     description: >-
-      The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome comes either from the Event level check alone, a keyword screen, or from a reader who has reviewed the description; the method says which.
+      The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome comes either from the Event level check alone, an automated keyword screen, or from a person who has reviewed the description; the method says which.
     attributes:
       outcome:
         description: >-
@@ -471,7 +471,8 @@ classes:
         range: date
       method:
         description: >-
-          How the outcome was reached, in free text: for example by a curator reading the description, with or without the Event level check's report.
+          How the outcome was reached: by the automated screen alone, or by a person's review.
+        range: KeyEventLoBOScreeningMethodEnum
       note:
         description: >-
           Anything a later reader needs to understand the outcome, such as the level the description reads as.
@@ -1682,6 +1683,16 @@ enums:
       EMOD:
         description: >-
           The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.
+  KeyEventLoBOScreeningMethodEnum:
+    description: >-
+      How a LoBO screening outcome was reached.
+    permissible_values:
+      AUTOMATED_SCREEN:
+        description: >-
+          The outcome was written by the Event level check, a keyword screen of the description, with no person's review. LEVEL_FITS then means the screen found nothing against the level.
+      MANUAL_REVIEW:
+        description: >-
+          A person read the description and reached the outcome, with or without the automated screen's report.
   KeyEventLoBOScreeningOutcomeEnum:
     description: >-
       The outcome of screening an Event's level of biological organization against its own description.

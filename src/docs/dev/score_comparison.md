@@ -11,8 +11,8 @@ they agree and where they differ.
   this schema's shape (its YAML). Its criteria are written in the schema; see
   [Quality and maturity](quality_and_maturity.md).
 
-This repository is where the scoring is refined from here on. The integration
-score in aop_wiki_cli is the starting point it is measured against.
+This repository is where the scoring is refined. The integration score in
+aop_wiki_cli is the starting point it is measured against.
 
 ## What each score counts
 
@@ -59,7 +59,7 @@ All three are from the AOP-Wiki export of 2026-12-20.
 
 The Event has everything the integration score asks for. The keyword screen finds
 nothing against its Cellular level, so it earns the screening point. The one
-point it lacks is for a linked Assay, which no Event in the export has yet.
+point it lacks is for a linked Assay, which no Event in this export has.
 
 ### Event 9: points and penalty cancel
 
@@ -117,7 +117,7 @@ with the integration score as a percentage (without the AOP count):
 The correlation between the two is 0.98. 138 Events are 25 or more percentage
 points apart.
 
-The LoBO screening behind these figures is the keyword screen alone, written by
+The LoBO screening behind these figures is the automated screen alone, written by
 aop_wiki_cli when it converts each Event: the level fits for 551 Events, is
 disputed for 75, and is unconfirmed for 985, nearly all because the Event has no
 description.

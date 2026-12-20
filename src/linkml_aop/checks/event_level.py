@@ -256,7 +256,7 @@ def check_level(event: dict) -> list[dict]:
     return findings
 
 
-SCREEN_METHOD = "Keyword screen: the linkml-aop Event level check, with no reader's review."
+SCREEN_METHOD = "AUTOMATED_SCREEN"
 LEVEL_FITS = "LEVEL_FITS"
 LEVEL_DISPUTED = "LEVEL_DISPUTED"
 LEVEL_UNCONFIRMED = "LEVEL_UNCONFIRMED"
@@ -273,8 +273,8 @@ def screen_level(event: dict, screened_on: str | None = None) -> dict:
     - ``LEVEL_FITS`` otherwise: the description has cue words for the assigned
       level, or for no other level.
 
-    ``method`` says the outcome comes from the keyword screen alone, so it can be
-    told apart from one a reader reached. ``note`` carries the finding that
+    ``method`` is ``AUTOMATED_SCREEN``, so the outcome can be told apart from one
+    a person reached (``MANUAL_REVIEW``). ``note`` carries the finding that
     decided a disputed or unconfirmed outcome. A note about the cell term does
     not change the outcome; it is about the term, not the level.
     """

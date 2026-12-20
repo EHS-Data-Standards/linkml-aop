@@ -85,18 +85,18 @@ replaces them for schema-shaped records, taking completeness in as one aspect.
 | Existing score | Where | Proposal |
 | --- | --- | --- |
 | Completion score | aop_wiki_cli | Stays in the CLI for now, applied to raw AOP-Wiki data. Moving it is deferred. |
-| Event integration score | aop_wiki_cli | Split between quality and maturity; see below. |
+| Event integration score | aop_wiki_cli | Its bounded criteria are quality criteria here; see below. |
 | Compliance | AOP Repo (`compliance.py`) | Replaced by the quality score once AOP Repo updates. |
 
-The event integration score mixes aspects of both measures:
+How each aspect of the event integration score is treated here:
 
 | Aspect of the integration score | Belongs to | Why |
 | --- | --- | --- |
-| Percent complete | Quality | Now a quality criterion, with the same points. The completion score itself is still worked out in aop_wiki_cli. |
-| Has measurement method text | Quality | Already a quality criterion. |
-| AOP is in the OECD programme, or endorsed | Quality | Now a quality criterion, with the same points. |
-| Only in AOPs that are open for adoption | Quality | Now a quality penalty, with the same points. |
-| Number of AOPs the Event is in | Maturity | Says how widely it is used. |
+| Percent complete | Quality | A quality criterion with the same points. The completion score itself is worked out in aop_wiki_cli. |
+| Has measurement method text | Quality | A quality criterion with the same points. |
+| AOP is in the OECD programme, or endorsed | Quality | A quality criterion with the same points. |
+| Only in AOPs that are open for adoption | Quality | A quality penalty with the same points. |
+| Number of AOPs the Event is in | Neither | Says how widely the Event is used, which does not make the Event itself mature or of high quality. Carried on the record as `aop_count`. |
 | Match to a search | Neither | Relevance to one task. |
 
 ## Maturity status
@@ -116,7 +116,7 @@ organization has been checked against its own description, and what was found.
 | --- | --- |
 | `outcome` | Required. One of the four values below. |
 | `screened_on` | The date of the screen. |
-| `method` | How the outcome was reached, in free text. |
+| `method` | How the outcome was reached: `AUTOMATED_SCREEN` or `MANUAL_REVIEW`. |
 | `note` | What a later reader needs to understand the outcome. |
 
 | Outcome | Meaning |
@@ -128,15 +128,15 @@ organization has been checked against its own description, and what was found.
 
 The outcome can come from two places, and `method` says which:
 
-- **The keyword screen alone.** `linkml_aop.checks.event_level.screen_level(event)`
+- **`AUTOMATED_SCREEN`: the keyword screen alone.** `linkml_aop.checks.event_level.screen_level(event)`
   turns the Event level check's findings into an outcome: disputed when the check
   flags the description against the level, unconfirmed when it could not judge (no
   description, no cue words, or no valid level), and fits otherwise. aop_wiki_cli
   writes this onto every Event it converts.
-- **A reader.** A person who has read the description can replace the screen's
-  outcome with their own conclusion and say so in `method`.
+- **`MANUAL_REVIEW`: a person.** Someone who has read the description can replace
+  the screen's outcome with their own conclusion.
 
-`LEVEL_FITS` from the keyword screen means the screen found nothing against the
+`LEVEL_FITS` from the automated screen means the screen found nothing against the
 level, not that a person confirmed it. Either way it earns the quality point.
 
 The keyword screen is the [Event level check](checks.md#event-level).
