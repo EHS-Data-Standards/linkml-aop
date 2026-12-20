@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T21:25:55
+# Generation date: 2026-12-20T21:50:02
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -843,8 +843,8 @@ class EventLicenseSummary(YAMLRoot):
 class KeyEventLoBOScreening(YAMLRoot):
     """
     The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been
-    checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level
-    check (just check-event-levels) is a screening report that helps reach it.
+    checked against its own description, and what was found. The outcome comes either from the Event level check
+    alone, a keyword screen, or from a reader who has reviewed the description; the method says which.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

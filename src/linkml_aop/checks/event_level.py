@@ -256,6 +256,44 @@ def check_level(event: dict) -> list[dict]:
     return findings
 
 
+SCREEN_METHOD = "Keyword screen: the linkml-aop Event level check, with no reader's review."
+LEVEL_FITS = "LEVEL_FITS"
+LEVEL_DISPUTED = "LEVEL_DISPUTED"
+LEVEL_UNCONFIRMED = "LEVEL_UNCONFIRMED"
+
+
+def screen_level(event: dict, screened_on: str | None = None) -> dict:
+    """The LoBO screening result for an Event, from the Event level check.
+
+    Returns a ``KeyEventLoBOScreening`` to put in the Event's ``lobo_screening``:
+
+    - ``LEVEL_DISPUTED`` when the check flags the description against the level.
+    - ``LEVEL_UNCONFIRMED`` when the check could not judge: no description, a
+      description with no cue words, or no valid level assigned.
+    - ``LEVEL_FITS`` otherwise: the description has cue words for the assigned
+      level, or for no other level.
+
+    ``method`` says the outcome comes from the keyword screen alone, so it can be
+    told apart from one a reader reached. ``note`` carries the finding that
+    decided a disputed or unconfirmed outcome. A note about the cell term does
+    not change the outcome; it is about the term, not the level.
+    """
+    outcome, note = LEVEL_FITS, None
+    for finding in check_level(event):
+        if finding["field"] == DESCRIPTION and finding["severity"] == FLAG:
+            outcome, note = LEVEL_DISPUTED, finding["message"]
+            break
+        if finding["field"] in (DESCRIPTION, LEVEL):
+            outcome, note = LEVEL_UNCONFIRMED, finding["message"]
+    result = {"outcome": outcome}
+    if screened_on:
+        result["screened_on"] = str(screened_on)
+    result["method"] = SCREEN_METHOD
+    if note:
+        result["note"] = note
+    return result
+
+
 def check_events(events: Iterable[dict]) -> dict:
     """Run the check on a collection of Events.
 

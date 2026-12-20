@@ -83,7 +83,9 @@ the level at which it is measured. Each finding has a severity:
 | `note` | Weaker. One of three things, and the message says which: the description has no cue words at all; the cell term field holds a term that is not a cell type, such as an organ recorded in the wrong field; or a cell type is attached to an Event above the tissue level. |
 | `unchecked` | The Event has no description, so nothing was compared. |
 
-From Python: `linkml_aop.checks.event_level.check_events(events)`.
+From Python: `linkml_aop.checks.event_level.check_events(events)`. To turn one
+Event's findings into a [LoBO screening result](quality_and_maturity.md#lobo-screening-result)
+for the record: `screen_level(event)`.
 
 ## Quality score
 
@@ -92,8 +94,5 @@ annotated in the schema. See [Quality and maturity](quality_and_maturity.md).
 
 ## Not here yet
 
-- Writing the Event level result onto the Event. The field for it exists
-  ([level screening result](quality_and_maturity.md#lobo-screening-result)), and
-  a reader fills it in.
 - Filling the [validation marker](validation_levels.md) from a check of a record
   against the two levels.
