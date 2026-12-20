@@ -19,9 +19,10 @@ on factors that are hard to quantify, so it is written, not scored. It can say,
 for example, how widely the record is used and what review or endorsement the
 AOPs involved have had.
 
-## Level screening result
+## LoBO screening result
 
-`level_screening` on an Event records whether its level of biological
+LoBO stands for level of biological organization. `lobo_screening` on an Event,
+of class `KeyEventLoBOScreening`, records whether the Event's level of biological
 organization has been checked against its own description, and what was found.
 
 | Field | Holds |

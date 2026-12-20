@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T14:38:14
+# Generation date: 2026-12-20T19:55:29
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -426,7 +426,7 @@ class MinEvent(YAMLRoot):
     aop_oecd_program_count: Optional[int] = None
     aop_oecd_endorsed_count: Optional[int] = None
     validation: Optional[Union[dict, "ValidationResult"]] = None
-    level_screening: Optional[Union[dict, "LevelScreening"]] = None
+    lobo_screening: Optional[Union[dict, "KeyEventLoBOScreening"]] = None
     maturity_status: Optional[str] = None
     event_components: Optional[Union[dict[Union[int, EventComponentId], Union[dict, "EventComponent"]], list[Union[dict, "EventComponent"]]]] = empty_dict()
     assays: Optional[Union[Union[int, AssayId], list[Union[int, AssayId]]]] = empty_list()
@@ -514,8 +514,8 @@ class MinEvent(YAMLRoot):
         if self.validation is not None and not isinstance(self.validation, ValidationResult):
             self.validation = ValidationResult(**as_dict(self.validation))
 
-        if self.level_screening is not None and not isinstance(self.level_screening, LevelScreening):
-            self.level_screening = LevelScreening(**as_dict(self.level_screening))
+        if self.lobo_screening is not None and not isinstance(self.lobo_screening, KeyEventLoBOScreening):
+            self.lobo_screening = KeyEventLoBOScreening(**as_dict(self.lobo_screening))
 
         if self.maturity_status is not None and not isinstance(self.maturity_status, str):
             self.maturity_status = str(self.maturity_status)
@@ -749,20 +749,20 @@ class ValidationResult(YAMLRoot):
 
 
 @dataclass(repr=False)
-class LevelScreening(YAMLRoot):
+class KeyEventLoBOScreening(YAMLRoot):
     """
-    Whether an Event's assigned level of biological organization has been checked against its own description, and
-    what was found. The outcome is a reader's conclusion; the Event level check (just check-event-levels) is a
-    screening report that helps reach it.
+    The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been
+    checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level
+    check (just check-event-levels) is a screening report that helps reach it.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
-    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/LevelScreening")
+    class_class_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/KeyEventLoBOScreening")
     class_class_curie: ClassVar[str] = None
-    class_name: ClassVar[str] = "LevelScreening"
-    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/LevelScreening")
+    class_name: ClassVar[str] = "KeyEventLoBOScreening"
+    class_model_uri: ClassVar[URIRef] = URIRef("http://example.org/aopwiki-emod/KeyEventLoBOScreening")
 
-    outcome: Union[str, "LevelScreeningOutcomeEnum"] = None
+    outcome: Union[str, "KeyEventLoBOScreeningOutcomeEnum"] = None
     screened_on: Optional[Union[str, XSDDate]] = None
     method: Optional[str] = None
     note: Optional[str] = None
@@ -770,8 +770,8 @@ class LevelScreening(YAMLRoot):
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.outcome):
             self.MissingRequiredField("outcome")
-        if not isinstance(self.outcome, LevelScreeningOutcomeEnum):
-            self.outcome = LevelScreeningOutcomeEnum(self.outcome)
+        if not isinstance(self.outcome, KeyEventLoBOScreeningOutcomeEnum):
+            self.outcome = KeyEventLoBOScreeningOutcomeEnum(self.outcome)
 
         if self.screened_on is not None and not isinstance(self.screened_on, XSDDate):
             self.screened_on = XSDDate(self.screened_on)
@@ -3224,7 +3224,7 @@ class ValidationLevelEnum(EnumDefinitionImpl):
         name="ValidationLevelEnum",
     )
 
-class LevelScreeningOutcomeEnum(EnumDefinitionImpl):
+class KeyEventLoBOScreeningOutcomeEnum(EnumDefinitionImpl):
     """
     The outcome of screening an Event's level of biological organization against its own description.
     """
@@ -3242,7 +3242,7 @@ class LevelScreeningOutcomeEnum(EnumDefinitionImpl):
         description="The Event has no description, or the screen could not tell.")
 
     _defn = EnumDefinition(
-        name="LevelScreeningOutcomeEnum",
+        name="KeyEventLoBOScreeningOutcomeEnum",
         description="The outcome of screening an Event's level of biological organization against its own description.",
     )
 
@@ -3460,8 +3460,8 @@ slots.minEvent__aop_oecd_endorsed_count = Slot(uri=DEFAULT_.aop_oecd_endorsed_co
 slots.minEvent__validation = Slot(uri=DEFAULT_.validation, name="minEvent__validation", curie=DEFAULT_.curie('validation'),
                    model_uri=DEFAULT_.minEvent__validation, domain=None, range=Optional[Union[dict, ValidationResult]])
 
-slots.minEvent__level_screening = Slot(uri=DEFAULT_.level_screening, name="minEvent__level_screening", curie=DEFAULT_.curie('level_screening'),
-                   model_uri=DEFAULT_.minEvent__level_screening, domain=None, range=Optional[Union[dict, LevelScreening]])
+slots.minEvent__lobo_screening = Slot(uri=DEFAULT_.lobo_screening, name="minEvent__lobo_screening", curie=DEFAULT_.curie('lobo_screening'),
+                   model_uri=DEFAULT_.minEvent__lobo_screening, domain=None, range=Optional[Union[dict, KeyEventLoBOScreening]])
 
 slots.minEvent__maturity_status = Slot(uri=DEFAULT_.maturity_status, name="minEvent__maturity_status", curie=DEFAULT_.curie('maturity_status'),
                    model_uri=DEFAULT_.minEvent__maturity_status, domain=None, range=Optional[str])
@@ -3511,17 +3511,17 @@ slots.validationResult__checked_on = Slot(uri=DEFAULT_.checked_on, name="validat
 slots.validationResult__schema_version = Slot(uri=DEFAULT_.schema_version, name="validationResult__schema_version", curie=DEFAULT_.curie('schema_version'),
                    model_uri=DEFAULT_.validationResult__schema_version, domain=None, range=Optional[str])
 
-slots.levelScreening__outcome = Slot(uri=DEFAULT_.outcome, name="levelScreening__outcome", curie=DEFAULT_.curie('outcome'),
-                   model_uri=DEFAULT_.levelScreening__outcome, domain=None, range=Union[str, "LevelScreeningOutcomeEnum"])
+slots.keyEventLoBOScreening__outcome = Slot(uri=DEFAULT_.outcome, name="keyEventLoBOScreening__outcome", curie=DEFAULT_.curie('outcome'),
+                   model_uri=DEFAULT_.keyEventLoBOScreening__outcome, domain=None, range=Union[str, "KeyEventLoBOScreeningOutcomeEnum"])
 
-slots.levelScreening__screened_on = Slot(uri=DEFAULT_.screened_on, name="levelScreening__screened_on", curie=DEFAULT_.curie('screened_on'),
-                   model_uri=DEFAULT_.levelScreening__screened_on, domain=None, range=Optional[Union[str, XSDDate]])
+slots.keyEventLoBOScreening__screened_on = Slot(uri=DEFAULT_.screened_on, name="keyEventLoBOScreening__screened_on", curie=DEFAULT_.curie('screened_on'),
+                   model_uri=DEFAULT_.keyEventLoBOScreening__screened_on, domain=None, range=Optional[Union[str, XSDDate]])
 
-slots.levelScreening__method = Slot(uri=DEFAULT_.method, name="levelScreening__method", curie=DEFAULT_.curie('method'),
-                   model_uri=DEFAULT_.levelScreening__method, domain=None, range=Optional[str])
+slots.keyEventLoBOScreening__method = Slot(uri=DEFAULT_.method, name="keyEventLoBOScreening__method", curie=DEFAULT_.curie('method'),
+                   model_uri=DEFAULT_.keyEventLoBOScreening__method, domain=None, range=Optional[str])
 
-slots.levelScreening__note = Slot(uri=DEFAULT_.note, name="levelScreening__note", curie=DEFAULT_.curie('note'),
-                   model_uri=DEFAULT_.levelScreening__note, domain=None, range=Optional[str])
+slots.keyEventLoBOScreening__note = Slot(uri=DEFAULT_.note, name="keyEventLoBOScreening__note", curie=DEFAULT_.curie('note'),
+                   model_uri=DEFAULT_.keyEventLoBOScreening__note, domain=None, range=Optional[str])
 
 slots.keRelationship__id = Slot(uri=DEFAULT_.id, name="keRelationship__id", curie=DEFAULT_.curie('id'),
                    model_uri=DEFAULT_.keRelationship__id, domain=None, range=URIRef)
