@@ -1,0 +1,8 @@
+# Invalid: the level screening outcome is not one of the permitted values.
+id: 1909
+title: "Decrease, Mucociliary clearance"
+level_of_biological_organization: Individual
+measurement_method: >-
+  Clearance is followed by imaging an inhaled radiolabelled tracer over time.
+level_screening:
+  outcome: WRONG_LEVEL

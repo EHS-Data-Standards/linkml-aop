@@ -87,6 +87,8 @@ From Python: `linkml_aop.checks.event_level.check_events(events)`.
 
 ## Not here yet
 
-- Recording the Event level result on the Event itself.
+- Writing the Event level result onto the Event. The field for it exists
+  ([level screening result](quality_and_maturity.md#level-screening-result)), and
+  a reader fills it in.
 - Filling the [validation marker](validation_levels.md) from a check of a record
   against the two levels.

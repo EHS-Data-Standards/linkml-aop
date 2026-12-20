@@ -105,6 +105,9 @@ classes:
         range: boolean
       has_structured_methods:
         range: boolean
+      maturity_status:
+        description: >-
+          How established this AOP is in the field, in free text: for example how widely it is used, and its review or endorsement status. Maturity rests on factors that are hard to quantify, so it is recorded as text and not scored. It is separate from any quality score: an AOP can be used, established and regarded as mature without meeting quality criteria.
       assays:
         multivalued: true
         range: Assay
@@ -241,6 +244,14 @@ classes:
           The validation marker: the result of checking this record against the two levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.
         range: ValidationResult
         inlined: true
+      level_screening:
+        description: >-
+          The result of screening this Event's level of biological organization against its own description. It contributes to the quality score. An Event that has not been screened has none, or one whose outcome is NOT_SCREENED.
+        range: LevelScreening
+        inlined: true
+      maturity_status:
+        description: >-
+          How established this Event is in the field, in free text: for example how widely it is used, and the review or endorsement status of the AOPs it belongs to. Maturity rests on factors that are hard to quantify, so it is recorded as text and not scored. It is separate from the quality score: an Event can be regarded as mature without meeting quality criteria.
       event_components:
         multivalued: true
         range: EventComponent
@@ -350,6 +361,25 @@ classes:
       schema_version:
         description: >-
           The release of this schema that the record was checked against, for example v0.1.0. The requirements of the EMOD level change between releases, so a result is only meaningful together with its version.
+  LevelScreening:
+    description: >-
+      Whether an Event's assigned level of biological organization has been checked against its own description, and what was found. The outcome is a reader's conclusion; the Event level check (just check-event-levels) is a screening report that helps reach it.
+    attributes:
+      outcome:
+        description: >-
+          What the screen found.
+        range: LevelScreeningOutcomeEnum
+        required: true
+      screened_on:
+        description: >-
+          The date the screen was made.
+        range: date
+      method:
+        description: >-
+          How the outcome was reached, in free text: for example by a curator reading the description, with or without the Event level check's report.
+      note:
+        description: >-
+          Anything a later reader needs to understand the outcome, such as the level the description reads as.
   KeRelationship:
     description: >-
       A scientifically-based relationship that connects one key event to another, defines a causal and predictive relationship between the upstream and downstream event, and thereby facilitates inference or extrapolation of the state of the downstream key event from the known, measured, or predicted state of the upstream key event.
@@ -1557,6 +1587,22 @@ enums:
       EMOD:
         description: >-
           The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.
+  LevelScreeningOutcomeEnum:
+    description: >-
+      The outcome of screening an Event's level of biological organization against its own description.
+    permissible_values:
+      NOT_SCREENED:
+        description: >-
+          No screen has been made. The level is as the source assigns it.
+      LEVEL_FITS:
+        description: >-
+          The Event's description fits its assigned level.
+      LEVEL_DISPUTED:
+        description: >-
+          The description reads as another level, or spans levels.
+      LEVEL_UNCONFIRMED:
+        description: >-
+          The Event has no description, or the screen could not tell.
   CellTypeEnum:
     description: >-
       Cell types in the Cell Ontology (CL): its top term, cell, and everything under it.

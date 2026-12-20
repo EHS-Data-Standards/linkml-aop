@@ -1,0 +1,16 @@
+# A MinEvent that has been screened: a curator read its description against its
+# assigned level and disputes the level. It also carries a maturity status.
+id: 1909
+title: "Decrease, Mucociliary clearance"
+level_of_biological_organization: Individual
+description: >-
+  Mucus is cleared more slowly from the trachea and the small airways.
+measurement_method: >-
+  Clearance is followed by imaging an inhaled radiolabelled tracer over time.
+level_screening:
+  outcome: LEVEL_DISPUTED
+  screened_on: "2026-12-20"
+  method: Read by a curator, starting from the Event level check's report.
+  note: The description is about the airways, which reads as the Organ level.
+maturity_status: >-
+  Used in two AOPs, neither of them endorsed.
