@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T06:20:28
+# Generation date: 2026-12-20T06:25:20
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -383,8 +383,9 @@ class MinEvent(YAMLRoot):
     """
     An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of
     biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at
-    least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the
-    stricter requirements for an Event to count as validated. The full definition of an Event is below.
+    least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits
+    from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is
+    below.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

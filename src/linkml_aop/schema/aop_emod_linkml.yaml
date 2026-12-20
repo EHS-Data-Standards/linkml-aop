@@ -135,7 +135,7 @@ classes:
         inlined_as_list: true
   MinEvent:
     description: >-
-      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.
+      An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.
     slots:
       - created_at
       - updated_at
