@@ -9,6 +9,23 @@ title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads
   parkinsonian motor deficits
 
 ```
+## MinEvent-1909
+### Input
+```yaml
+description: Mucus is cleared more slowly from the trachea and the small airways.
+id: 1909
+level_of_biological_organization: Individual
+level_screening:
+  method: Read by a curator, starting from the Event level check's report.
+  note: The description is about the airways, which reads as the Organ level.
+  outcome: LEVEL_DISPUTED
+  screened_on: '2026-12-20'
+maturity_status: Used in two AOPs, neither of them endorsed.
+measurement_method: Clearance is followed by imaging an inhaled radiolabelled tracer
+  over time.
+title: Decrease, Mucociliary clearance
+
+```
 ## Event-887
 ### Input
 ```yaml
@@ -110,6 +127,18 @@ title: Increase, Liver steatosis
 id: three
 title: Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to
   parkinsonian motor deficits
+
+```
+## MinEvent-1909
+### Input
+```yaml
+id: 1909
+level_of_biological_organization: Individual
+level_screening:
+  outcome: WRONG_LEVEL
+measurement_method: Clearance is followed by imaging an inhaled radiolabelled tracer
+  over time.
+title: Decrease, Mucociliary clearance
 
 ```
 ## Event-887

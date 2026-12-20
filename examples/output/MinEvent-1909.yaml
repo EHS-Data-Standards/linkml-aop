@@ -1,0 +1,12 @@
+id: 1909
+title: Decrease, Mucociliary clearance
+level_of_biological_organization: Individual
+measurement_method: Clearance is followed by imaging an inhaled radiolabelled tracer
+  over time.
+description: Mucus is cleared more slowly from the trachea and the small airways.
+level_screening:
+  outcome: LEVEL_DISPUTED
+  screened_on: '2026-12-20'
+  method: Read by a curator, starting from the Event level check's report.
+  note: The description is about the airways, which reads as the Organ level.
+maturity_status: Used in two AOPs, neither of them endorsed.
