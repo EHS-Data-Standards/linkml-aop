@@ -10,7 +10,8 @@ A LinkML schema for Adverse Outcome Pathways, with EMOD - Evidence Model - expan
 ## Repository Structure
 
 * [examples/](examples/) - example data
-* [archive/](archive/) - the retired EMOD 3.0 curation pipeline: script, helpers and schemauto input dumps
+* [archive/](archive/) - retired material, kept for reference
+  * [emod_3_0_curation_pipeline](archive/emod_3_0_curation_pipeline) -- the curation script, its helpers and the schemauto input dumps
 * `project/` - generated schema artifacts, written by `just site` (gitignored; do not edit)
 * [src/](src/) - source files (edit these)
   * [linkml_aop](src/linkml_aop)

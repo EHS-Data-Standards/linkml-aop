@@ -18,8 +18,8 @@ nav:
   # - Home: home.md
   - Index: index.md
   - About: about.md
-site_url: https://caufieldjh.github.io/linkml-aop
-repo_url: https://github.com/caufieldjh/linkml-aop
+site_url: https://ehs-data-standards.github.io/linkml-aop
+repo_url: https://github.com/EHS-Data-Standards/linkml-aop
 markdown_extensions:
   - tables
 extra_javascript:
