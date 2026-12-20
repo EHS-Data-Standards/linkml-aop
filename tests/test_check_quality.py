@@ -29,7 +29,7 @@ def test_criteria_are_read_from_the_schema():
         "title": 1,
         "level_of_biological_organization": 1,
         "measurement_method": 2,
-        "description": 2,
+        "description": 1,
         "location": 1,
         "lobo_screening": 2,
         "assays": 3,
@@ -40,14 +40,14 @@ def test_criteria_are_read_from_the_schema():
 
 def test_full_event_scores_100():
     result = score_event(FULL)
-    assert (result["score"], result["earned"], result["available"]) == (100.0, 12, 12)
+    assert (result["score"], result["earned"], result["available"]) == (100.0, 11, 11)
     assert result["event_id"] == 1
 
 
 def test_minimal_event_earns_only_the_minimal_criteria():
     result = score_event(MINIMAL)
     assert met(result) == ["title", "level_of_biological_organization", "measurement_method"]
-    assert (result["earned"], result["score"]) == (4, 33.3)
+    assert (result["earned"], result["score"]) == (4, 36.4)
 
 
 def test_empty_record_scores_zero():
@@ -96,6 +96,6 @@ def test_command_prints_each_score(tmp_path, capsys):
     )
     assert main([str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "Event 1: 33.3 (4 of 12 points; not met: description, location, lobo_screening, assays)" in out
-    assert "1 Event(s) scored, mean 33.3." in out
+    assert "Event 1: 36.4 (4 of 11 points; not met: description, location, lobo_screening, assays)" in out
+    assert "1 Event(s) scored, mean 36.4." in out
     assert main([]) == 2

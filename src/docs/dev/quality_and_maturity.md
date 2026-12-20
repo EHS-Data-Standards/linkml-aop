@@ -30,7 +30,7 @@ or how much, is an edit to the schema.
 | Title | 1 | The Event has a title. |
 | Level of biological organization | 1 | The Event has a level. |
 | Measurement method | 2 | The Event has text on how it is measured. |
-| Description | 2 | The Event has a description. |
+| Description | 1 | The Event has a description. |
 | Location | 1 | The Event has an organ, cell or subcellular term. |
 | LoBO screening | 2 | The Event was screened and its level fits its description. |
 | Assays | 3 | The Event has at least one linked Assay. |
@@ -40,7 +40,7 @@ points, as it does in the EMOD 3.0 web app's Event scoring.
 
 How this relates to the validation marker: the first three criteria are the
 minimal level's requirements, and the description and Assays are what the EMOD
-level adds. So an Event at the EMOD level scores at least 75, and the remaining
+level adds. So an Event at the EMOD level scores at least 72.7, and the remaining
 points come from its location and its level screening.
 
 ### Where the existing scores go

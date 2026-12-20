@@ -202,7 +202,7 @@ classes:
         description: >-
           A description of the biological state being observed or measured, the biological compartment in which it is measured, and its general role in the biology.
         annotations:
-          quality_points: 2
+          quality_points: 1
       organ_term:
         description: >-
           The organ or tissue in which the Key Event takes place, as an UBERON term.
