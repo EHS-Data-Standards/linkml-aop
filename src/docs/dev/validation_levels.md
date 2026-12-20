@@ -14,8 +14,9 @@ The minimal-level class carries the prefix `Min`; the EMOD-level class keeps the
 standard name and inherits from it (`Event` is a `MinEvent`). A class gets a `Min`
 version only where its two levels differ. So far that is `Event` alone.
 
-Attributes are defined once, on the `Min` class. The EMOD class states only what it
-tightens, in `slot_usage`. Other classes refer to an Event with `range: MinEvent`, so
+The `Min` class carries every field but requires only the minimum. The EMOD class adds
+no fields; it states only what it tightens, in `slot_usage`. A stored record that has not
+been validated can therefore still hold everything it has. Other classes refer to an Event with `range: MinEvent`, so
 that they can point to any stored Event, validated or not.
 
 ## What an Event must have
