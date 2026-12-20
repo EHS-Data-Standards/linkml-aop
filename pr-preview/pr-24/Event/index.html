@@ -345,8 +345,8 @@
 
 
 
-        Event --&gt; "1" LevelOfBiologicalOrganization : level_of_biological_organization
-        click LevelOfBiologicalOrganization href "../LevelOfBiologicalOrganization/"
+        Event --&gt; "1" BiologicalOrganizationEnum : level_of_biological_organization
+        click BiologicalOrganizationEnum href "../BiologicalOrganizationEnum/"
 
 
 
@@ -502,7 +502,7 @@
 </tr>
 <tr>
 <td><a href="../level_of_biological_organization/">level_of_biological_organization</a></td>
-<td>1 <br/> <a href="../LevelOfBiologicalOrganization/">LevelOfBiologicalOrganization</a></td>
+<td>1 <br/> <a href="../BiologicalOrganizationEnum/">BiologicalOrganizationEnum</a></td>
 <td>The level of biological organization at which the Key Event occurs (e</td>
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
@@ -812,7 +812,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -862,7 +861,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -912,7 +910,6 @@ attributes:
     - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - LevelOfBiologicalOrganization
     - AopToEvent
     - AopToLifeStage
     - AopToKeRelationship
@@ -979,9 +976,8 @@ attributes:
     owner: Event
     domain_of:
     - MinEvent
-    range: LevelOfBiologicalOrganization
+    range: BiologicalOrganizationEnum
     required: true
-    inlined: true
   how_it_works:
     name: how_it_works
     description: The mechanistic basis explaining how perturbation of this Key Event

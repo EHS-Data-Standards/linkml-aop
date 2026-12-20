@@ -309,6 +309,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -368,6 +379,7 @@
 
 
 <h1 id="enum-biologicalorganizationenum">Enum: BiologicalOrganizationEnum</h1>
+<p><em>The scale of biological organisation at which a Key Event occurs, from molecular to population level. The AOP-Wiki records it as one structured term selected from a fixed list; the permitted values and their definitions are the values of this enum. A Key Event is defined within a single level, and only a Key Event Relationship transitions from one level to another. The level selected also determines which structured terms are available for describing the Key Event's components. The AOP Developers' Handbook recommends that an AOP include at least one Key Event at each major level: molecular, cellular, tissue, organ, and individual.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/BiologicalOrganizationEnum">http://example.org/aopwiki-emod/BiologicalOrganizationEnum</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
 <table>
@@ -411,6 +423,21 @@
 </tr>
 </tbody>
 </table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../level_of_biological_organization/">level_of_biological_organization</a></td>
+<td>The level of biological organization at which the Key Event occurs (e</td>
+</tr>
+</tbody>
+</table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -420,6 +447,14 @@
 <details>
 
 <pre><code class="language-yaml">name: BiologicalOrganizationEnum
+description: 'The scale of biological organisation at which a Key Event occurs, from
+  molecular to population level. The AOP-Wiki records it as one structured term selected
+  from a fixed list; the permitted values and their definitions are the values of
+  this enum. A Key Event is defined within a single level, and only a Key Event Relationship
+  transitions from one level to another. The level selected also determines which
+  structured terms are available for describing the Key Event''s components. The AOP
+  Developers'' Handbook recommends that an AOP include at least one Key Event at each
+  major level: molecular, cellular, tissue, organ, and individual.'
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 permissible_values:
