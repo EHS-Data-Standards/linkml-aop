@@ -22,7 +22,7 @@ prefixes:
   CL: http://purl.obolibrary.org/obo/CL_
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   GO: http://purl.obolibrary.org/obo/GO_
-  obo: http://purl.obolibrary.org/obo/
+  BFO: http://purl.obolibrary.org/obo/BFO_
   rdfs: http://www.w3.org/2000/01/rdf-schema#
 default_range: string
 
@@ -200,7 +200,7 @@ classes:
         inlined: true
         bindings:
           - binds_value_of: id
-            range: AnatomicalEntityTermEnum
+            range: AnatomicalStructureEnum
             obligation_level: REQUIRED
       cell_term:
         description: >-
@@ -209,7 +209,7 @@ classes:
         inlined: true
         bindings:
           - binds_value_of: id
-            range: CellTypeTermEnum
+            range: CellTypeEnum
             obligation_level: REQUIRED
       subcellular_term:
         description: >-
@@ -218,7 +218,7 @@ classes:
         inlined: true
         bindings:
           - binds_value_of: id
-            range: CellularComponentTermEnum
+            range: CellularComponentEnum
             obligation_level: REQUIRED
       completion_score:
         description: >-
@@ -1568,33 +1568,32 @@ enums:
       EMOD:
         description: >-
           The record meets the requirements of the EMOD level (for an Event, those of Event) and counts as validated.
-  CellTypeTermEnum:
+  CellTypeEnum:
     description: >-
-      Any term of the Cell Ontology.
+      Cell types in the Cell Ontology (CL), rooted at its top term, cell.
     reachable_from:
-      source_ontology: obo:cl
       source_nodes:
-        - CL:0000000
+        - CL:0000000          # cell
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
-  AnatomicalEntityTermEnum:
+  AnatomicalStructureEnum:
     description: >-
-      Any anatomical entity in UBERON.
+      Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.
     reachable_from:
-      source_ontology: obo:uberon
       source_nodes:
-        - UBERON:0001062
+        - UBERON:0010000      # multicellular anatomical structure
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
-  CellularComponentTermEnum:
+        - BFO:0000050         # part_of
+  CellularComponentEnum:
     description: >-
-      Any cellular component in the Gene Ontology.
+      Locations inside or around the cell in the Gene Ontology (GO), rooted at its cellular component branch.
     reachable_from:
-      source_ontology: obo:go
       source_nodes:
-        - GO:0005575
+        - GO:0005575          # cellular_component
       is_direct: false
       relationship_types:
         - rdfs:subClassOf
+        - BFO:0000050         # part_of
