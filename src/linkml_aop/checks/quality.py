@@ -21,6 +21,10 @@ how much, is an edit to the schema:
   points of the highest-scoring field inside it that is true, up to its
   ``quality_points`` (an Event whose AOPs are in the OECD programme earns 2,
   one with an endorsed AOP earns 3).
+- ``quality_thresholds``: ``number=points, number=points``. For an attribute
+  that holds a number: it earns the points of the highest threshold it reaches,
+  up to its ``quality_points`` (a completion score of 25 earns 1, 50 earns 2,
+  80 earns 3).
 - ``quality_penalty``: ``field=points``. Points are taken off when that field
   inside the attribute is true (an Event whose AOPs are all open for adoption
   loses 4). A penalty adds nothing to the points available.
@@ -47,6 +51,7 @@ GROUP = "quality_group"
 WHEN = "quality_when"
 LEVELS = "quality_levels"
 PENALTY = "quality_penalty"
+THRESHOLDS = "quality_thresholds"
 
 
 def _annotation(slot, name: str):
@@ -59,9 +64,10 @@ def _annotation(slot, name: str):
 def quality_criteria(class_name: str = EVENT_CLASS) -> tuple[dict, ...]:
     """The quality criteria of a class, read from the schema, in schema order.
 
-    Each criterion is ``{"criterion", "fields", "points", "when", "levels"}``.
-    ``fields`` has more than one entry for a group; ``when`` is ``(field, value)``
-    or None; ``levels`` is ``((field, points), ...)`` or None.
+    Each criterion is ``{"criterion", "fields", "points", "when", "levels",
+    "thresholds"}``. ``fields`` has more than one entry for a group; ``when`` is
+    ``(field, value)`` or None; ``levels`` is ``((field, points), ...)`` or None;
+    ``thresholds`` is ``((number, points), ...)`` or None.
     """
     view = SchemaView(str(MAIN_SCHEMA_PATH))
     criteria: dict[str, dict] = {}
@@ -71,13 +77,16 @@ def quality_criteria(class_name: str = EVENT_CLASS) -> tuple[dict, ...]:
             continue
         name = _annotation(slot, GROUP) or slot.name
         when = _annotation(slot, WHEN)
-        criterion = criteria.setdefault(name, {"criterion": name, "fields": [], "points": int(points), "when": None, "levels": None})
+        criterion = criteria.setdefault(name, {"criterion": name, "fields": [], "points": int(points), "when": None, "levels": None, "thresholds": None})
         criterion["fields"].append(slot.name)
         if when:
             criterion["when"] = tuple(part.strip() for part in str(when).split("=", 1))
         levels = _annotation(slot, LEVELS)
         if levels:
             criterion["levels"] = tuple((key, int(value)) for key, value in _pairs(levels))
+        thresholds = _annotation(slot, THRESHOLDS)
+        if thresholds:
+            criterion["thresholds"] = tuple((float(key), int(value)) for key, value in _pairs(thresholds))
     return tuple(criteria.values())
 
 
@@ -118,6 +127,10 @@ def _earned(record: dict, criterion: dict) -> int:
     for field in criterion["fields"]:
         value = record.get(field)
         if not _has(value):
+            continue
+        if criterion["thresholds"] is not None:
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                best = max([best] + [points for at, points in criterion["thresholds"] if value >= at])
             continue
         if criterion["levels"] is not None:
             if isinstance(value, dict):

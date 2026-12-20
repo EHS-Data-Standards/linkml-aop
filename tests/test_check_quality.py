@@ -17,6 +17,7 @@ FULL = {
     "cell_term": {"id": "CL:0000182", "label": "hepatocyte"},
     "lobo_screening": {"outcome": "LEVEL_FITS"},
     "summary_oecd_statuses": {"in_oecd_aop_program": True, "any_oecd_endorsed": True},
+    "completion_score": 100.0,
 }
 
 
@@ -32,6 +33,7 @@ def test_criteria_are_read_from_the_schema():
         "measurement_method": 2,
         "description": 1,
         "location": 1,
+        "completion_score": 3,
         "summary_oecd_statuses": 3,
         "lobo_screening": 1,
         "assays": 1,
@@ -42,14 +44,14 @@ def test_criteria_are_read_from_the_schema():
 
 def test_full_event_scores_100():
     result = score_event(FULL)
-    assert (result["score"], result["earned"], result["available"]) == (100.0, 11, 11)
+    assert (result["score"], result["earned"], result["available"]) == (100.0, 14, 14)
     assert result["event_id"] == 1
 
 
 def test_minimal_event_earns_only_the_minimal_criteria():
     result = score_event(MINIMAL)
     assert met(result) == ["title", "level_of_biological_organization", "measurement_method"]
-    assert (result["earned"], result["score"]) == (4, 36.4)
+    assert (result["earned"], result["score"]) == (4, 28.6)
 
 
 def test_empty_record_scores_zero():
@@ -85,12 +87,20 @@ def test_oecd_standing_earns_2_in_the_programme_and_3_when_endorsed():
     assert oecd({"in_oecd_aop_program": True, "any_oecd_endorsed": True}) == 3
 
 
+def test_completion_score_earns_points_by_the_threshold_it_reaches():
+    def completion(value):
+        result = score_event({**MINIMAL, "completion_score": value})
+        return next(c for c in result["criteria"] if c["criterion"] == "completion_score")["earned"]
+
+    assert [completion(v) for v in (0, 24.9, 25, 49.9, 50, 79.9, 80, 100)] == [0, 0, 1, 1, 2, 2, 3, 3]
+
+
 def test_only_open_for_adoption_takes_4_points_off():
     assert quality_penalties() == (
         {"penalty": "only_open_for_adoption", "field": "summary_licenses", "points": 4},
     )
     result = score_event({**FULL, "summary_licenses": {"only_open_for_adoption": True}})
-    assert (result["earned"], result["available"], result["score"]) == (7, 11, 63.6)
+    assert (result["earned"], result["available"], result["score"]) == (10, 14, 71.4)
     assert [p["applied"] for p in result["penalties"]] == [True]
     other = score_event({**FULL, "summary_licenses": {"only_open_for_adoption": False, "any_open_for_adoption": True}})
     assert other["score"] == 100.0
@@ -133,8 +143,8 @@ def test_command_prints_each_score(tmp_path, capsys):
     assert main([str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert (
-        "Event 1: 36.4 (4 of 11 points; not met: description, location, "
-        "summary_oecd_statuses, lobo_screening, assays)"
+        "Event 1: 28.6 (4 of 14 points; not met: description, location, "
+        "completion_score, summary_oecd_statuses, lobo_screening, assays)"
     ) in out
-    assert "1 Event(s) scored, mean 36.4." in out
+    assert "1 Event(s) scored, mean 28.6." in out
     assert main([]) == 2
