@@ -350,17 +350,6 @@
 
 
 
-      Event : level_screening
-
-
-
-
-
-        Event --&gt; "0..1" LevelScreening : level_screening
-        click LevelScreening href "../LevelScreening/"
-
-
-
       Event : life_stages
 
 
@@ -369,6 +358,17 @@
 
         Event --&gt; "*" EventToLifeStage : life_stages
         click EventToLifeStage href "../EventToLifeStage/"
+
+
+
+      Event : lobo_screening
+
+
+
+
+
+        Event --&gt; "0..1" KeyEventLoBOScreening : lobo_screening
+        click KeyEventLoBOScreening href "../KeyEventLoBOScreening/"
 
 
 
@@ -622,8 +622,8 @@
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
 <tr>
-<td><a href="../level_screening/">level_screening</a></td>
-<td>0..1 <br/> <a href="../LevelScreening/">LevelScreening</a></td>
+<td><a href="../lobo_screening/">lobo_screening</a></td>
+<td>0..1 <br/> <a href="../KeyEventLoBOScreening/">KeyEventLoBOScreening</a></td>
 <td>The result of screening this Event's level of biological organization against...</td>
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
@@ -1212,18 +1212,18 @@ attributes:
     - MinEvent
     range: ValidationResult
     inlined: true
-  level_screening:
-    name: level_screening
+  lobo_screening:
+    name: lobo_screening
     description: The result of screening this Event's level of biological organization
       against its own description. It contributes to the quality score. An Event that
       has not been screened has none, or one whose outcome is NOT_SCREENED.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
-    alias: level_screening
+    alias: lobo_screening
     owner: Event
     domain_of:
     - MinEvent
-    range: LevelScreening
+    range: KeyEventLoBOScreening
     inlined: true
   maturity_status:
     name: maturity_status
