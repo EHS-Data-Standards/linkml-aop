@@ -241,8 +241,11 @@ classes:
           quality_group: location
       completion_score:
         description: >-
-          Calculated metric indicating how complete the Key Event documentation is.
+          Calculated metric indicating how complete the Key Event documentation is, as a percentage of the fields counted. It is worked out before the record is written, from more fields than this record holds.
         range: float
+        annotations:
+          quality_points: 3
+          quality_thresholds: 25=1, 50=2, 80=3
       integration_score:
         description: >-
           Calculated metric for integration and priority assessment of the Key Event.
