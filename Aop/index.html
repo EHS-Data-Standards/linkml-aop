@@ -358,6 +358,8 @@
 
 
 
+      Aop : maturity_status
+
       Aop : mean_event_score
 
       Aop : mean_ker_score
@@ -624,6 +626,12 @@
 <td><a href="../has_structured_methods/">has_structured_methods</a></td>
 <td>0..1 <br/> <a href="../Boolean/">Boolean</a></td>
 <td></td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../maturity_status/">maturity_status</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>How established this AOP is in the field, in free text: for example how widel...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -1022,6 +1030,18 @@ attributes:
     domain_of:
     - Aop
     range: boolean
+  maturity_status:
+    name: maturity_status
+    description: 'How established this AOP is in the field, in free text: for example
+      how widely it is used, and its review or endorsement status. Maturity rests
+      on factors that are hard to quantify, so it is recorded as text and not scored.
+      It is separate from any quality score: an AOP can be used, established and regarded
+      as mature without meeting quality criteria.'
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    domain_of:
+    - Aop
+    - MinEvent
   assays:
     name: assays
     from_schema: http://example.org/aopwiki-emod
@@ -1439,6 +1459,21 @@ attributes:
     domain_of:
     - Aop
     range: boolean
+  maturity_status:
+    name: maturity_status
+    description: 'How established this AOP is in the field, in free text: for example
+      how widely it is used, and its review or endorsement status. Maturity rests
+      on factors that are hard to quantify, so it is recorded as text and not scored.
+      It is separate from any quality score: an AOP can be used, established and regarded
+      as mature without meeting quality criteria.'
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: maturity_status
+    owner: Aop
+    domain_of:
+    - Aop
+    - MinEvent
+    range: string
   assays:
     name: assays
     from_schema: http://example.org/aopwiki-emod

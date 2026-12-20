@@ -229,6 +229,14 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreening/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventLoBOScreeningOutcomeEnum/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/KeyEventTypeEnum/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -685,11 +693,19 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/lobo_screening/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/logo_uid/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/mapping_status/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/maturity_status/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -702,6 +718,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/measurement_method/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/method/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -718,6 +738,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/new_aop_id/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/note/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -746,6 +770,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/organ_term/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/outcome/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -842,6 +870,10 @@
     </url>
     <url>
          <loc>https://ehs-data-standards.github.io/linkml-aop/scientific_term/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://ehs-data-standards.github.io/linkml-aop/screened_on/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

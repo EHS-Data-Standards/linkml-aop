@@ -361,6 +361,19 @@
 
 
 
+      Event : lobo_screening
+
+
+
+
+
+        Event --&gt; "0..1" KeyEventLoBOScreening : lobo_screening
+        click KeyEventLoBOScreening href "../KeyEventLoBOScreening/"
+
+
+
+      Event : maturity_status
+
       Event : measurement_method
 
       Event : observations
@@ -606,6 +619,18 @@
 <td><a href="../validation/">validation</a></td>
 <td>0..1 <br/> <a href="../ValidationResult/">ValidationResult</a></td>
 <td>The validation marker: the result of checking this record against the two lev...</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+</tr>
+<tr>
+<td><a href="../lobo_screening/">lobo_screening</a></td>
+<td>0..1 <br/> <a href="../KeyEventLoBOScreening/">KeyEventLoBOScreening</a></td>
+<td>The result of screening this Event's level of biological organization against...</td>
+<td><a href="../MinEvent/">MinEvent</a></td>
+</tr>
+<tr>
+<td><a href="../maturity_status/">maturity_status</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>How established this Event is in the field, in free text: for example how wid...</td>
 <td><a href="../MinEvent/">MinEvent</a></td>
 </tr>
 <tr>
@@ -1187,6 +1212,33 @@ attributes:
     - MinEvent
     range: ValidationResult
     inlined: true
+  lobo_screening:
+    name: lobo_screening
+    description: The result of screening this Event's level of biological organization
+      against its own description. It contributes to the quality score. An Event that
+      has not been screened has none, or one whose outcome is NOT_SCREENED.
+    from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: lobo_screening
+    owner: Event
+    domain_of:
+    - MinEvent
+    range: KeyEventLoBOScreening
+    inlined: true
+  maturity_status:
+    name: maturity_status
+    description: 'How established this Event is in the field, in free text: for example
+      how widely it is used, and the review or endorsement status of the AOPs it belongs
+      to. Maturity rests on factors that are hard to quantify, so it is recorded as
+      text and not scored. It is separate from the quality score: an Event can be
+      regarded as mature without meeting quality criteria.'
+    from_schema: http://example.org/aopwiki-emod
+    alias: maturity_status
+    owner: Event
+    domain_of:
+    - Aop
+    - MinEvent
+    range: string
   event_components:
     name: event_components
     from_schema: http://example.org/aopwiki-emod
