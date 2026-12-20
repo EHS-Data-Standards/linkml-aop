@@ -1,8 +1,10 @@
 # Definition rationale
 
 Background, sources, and reasoning for the class and attribute definitions in
-[`aop_definitions_and_enums.py`](../../linkml_aop/curation_helpers/aop_definitions_and_enums.py). The Python file holds the
-text that goes into the schema; this file records why that text says what it says.
+[`aop_definitions_and_enums.py`](../../../archive/emod_3_0_curation_pipeline/curation_helpers/aop_definitions_and_enums.py).
+Up to v0.1.0 the Python file held the text that went into the schema; it is now archived,
+and the definitions are edited in the schema itself. This file records why that text says
+what it says.
 
 A general aim of the schema is to give structure to what the AOP-Wiki holds as free text.
 Where EMOD adds a typed attribute or an enum for something the AOP-Wiki records in prose,

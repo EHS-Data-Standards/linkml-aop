@@ -3,7 +3,11 @@ Build a curated emod_linkml.yml from a raw schemauto-generated file that is gene
 from the AOP-Wiki EMOD 3.0 MySQL database.
 
 Usage:
-    uv run python -m linkml_aop.scripts.curate_emod_linkml <sql_based_file> <output_file>
+    just curate-from-emod-3-0
+    python archive/emod_3_0_curation_pipeline/curate_emod_linkml.py <sql_based_file> <output_file>
+
+ARCHIVED: aop_emod_linkml.yaml is edited by hand from v0.1.0 on. This script no longer
+writes the schema; its output is for comparison only. See README.md in this folder.
 
     sql_based_file  Raw output from `schemauto import-sql` (e.g. aop_emod_linkml.yml)
     output_file     Destination file for the curated schema
@@ -44,7 +48,7 @@ import re
 import sys
 from pathlib import Path
 
-from linkml_aop.curation_helpers.aop_definitions_and_enums import (
+from curation_helpers.aop_definitions_and_enums import (
     ATTRIBUTE_DESCRIPTIONS,
     ATTRIBUTE_SUBSETS,
     SUBSET_DEFINITIONS,
@@ -52,7 +56,7 @@ from linkml_aop.curation_helpers.aop_definitions_and_enums import (
     CLASS_DESCRIPTIONS,
     CLASS_TO_ENUM,
 )
-from linkml_aop.curation_helpers.sql_to_linkml_helpers import *
+from curation_helpers.sql_to_linkml_helpers import *
 
 def to_pascal_case(name: str) -> str:
     return "".join(word.capitalize() for word in name.split("_"))
