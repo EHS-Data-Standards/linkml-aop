@@ -281,8 +281,8 @@
 
 
 
-        TestGuideline --&gt; "*" MinEvent : events
-        click MinEvent href "../MinEvent/"
+        TestGuideline --&gt; "*" CandidateEvent : events
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -352,7 +352,7 @@
 </tr>
 <tr>
 <td><a href="../events/">events</a></td>
-<td>* <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>* <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -369,6 +369,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td><a href="../test_guidelines/">test_guidelines</a></td>
+<td>range</td>
+<td><a href="./">TestGuideline</a></td>
+</tr>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
 <td><a href="../test_guidelines/">test_guidelines</a></td>
@@ -434,7 +440,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -509,7 +515,7 @@ attributes:
     from_schema: http://example.org/aopwiki-emod
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Citation
     - BioTargetFamily
@@ -525,7 +531,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: MinEvent
+    range: CandidateEvent
     multivalued: true
 
 </code></pre>
@@ -548,7 +554,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -633,7 +639,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Citation
     - BioTargetFamily
@@ -651,7 +657,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: MinEvent
+    range: CandidateEvent
     multivalued: true
   created_at:
     name: created_at
@@ -662,7 +668,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation
@@ -711,7 +717,7 @@ attributes:
     owner: TestGuideline
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation

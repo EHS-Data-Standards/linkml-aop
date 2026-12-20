@@ -445,13 +445,18 @@ Alias: lobo_screening</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../MinEvent/">MinEvent</a></td>
-<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td>An Event record with nothing required but its fields' own types: the class fo...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -472,7 +477,7 @@ Alias: lobo_screening</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 </tbody>
 </table>
@@ -501,7 +506,7 @@ Alias: lobo_screening</p>
 <tbody>
 <tr>
 <td>Owner</td>
-<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 </tbody>
 </table>
@@ -565,9 +570,9 @@ description: The result of screening this Event's level of biological organizati
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: lobo_screening
-owner: MinEvent
+owner: CandidateEvent
 domain_of:
-- MinEvent
+- CandidateEvent
 range: KeyEventLoBOScreening
 inlined: true
 

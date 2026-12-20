@@ -416,13 +416,23 @@ Alias: aops</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../KeRelationship/">KeRelationship</a></td>
-<td>A scientifically-based relationship that connects one key event to another, d...</td>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td>An Event record with nothing required but its fields' own types: the class fo...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Assay/">Assay</a></td>
+<td>A defined experimental method for measuring a biological change, structured s...</td>
 <td>no</td>
 </tr>
 <tr>
@@ -431,13 +441,8 @@ Alias: aops</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../MinEvent/">MinEvent</a></td>
-<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Assay/">Assay</a></td>
-<td>A defined experimental method for measuring a biological change, structured s...</td>
+<td><a href="../KeRelationship/">KeRelationship</a></td>
+<td>A scientifically-based relationship that connects one key event to another, d...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -458,7 +463,7 @@ Alias: aops</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MinEvent/">MinEvent</a>, <a href="../KeRelationship/">KeRelationship</a>, <a href="../Assay/">Assay</a>, <a href="../Stressor/">Stressor</a></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a>, <a href="../KeRelationship/">KeRelationship</a>, <a href="../Assay/">Assay</a>, <a href="../Stressor/">Stressor</a></td>
 </tr>
 </tbody>
 </table>
@@ -503,7 +508,7 @@ Alias: aops</p>
 <pre><code class="language-yaml">name: aops
 alias: aops
 domain_of:
-- MinEvent
+- CandidateEvent
 - KeRelationship
 - Assay
 - Stressor

@@ -269,8 +269,8 @@
 
 
 
-        EventToSex --&gt; "0..1" MinEvent : event_id
-        click MinEvent href "../MinEvent/"
+        EventToSex --&gt; "0..1" CandidateEvent : event_id
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -323,7 +323,7 @@
 </tr>
 <tr>
 <td><a href="../event_id/">event_id</a></td>
-<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>0..1 <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -352,6 +352,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td><a href="../sexes/">sexes</a></td>
+<td>range</td>
+<td><a href="./">EventToSex</a></td>
+</tr>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
 <td><a href="../sexes/">sexes</a></td>
@@ -406,7 +412,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -457,7 +463,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: MinEvent
+    range: CandidateEvent
     inlined: true
   sex_term_id:
     name: sex_term_id
@@ -502,7 +508,7 @@ attributes:
     owner: EventToSex
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -555,7 +561,7 @@ attributes:
     - EventToLifeStage
     - EventToSex
     - EventToTaxon
-    range: MinEvent
+    range: CandidateEvent
     inlined: true
   sex_term_id:
     name: sex_term_id
@@ -597,7 +603,7 @@ attributes:
     owner: EventToSex
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation
@@ -646,7 +652,7 @@ attributes:
     owner: EventToSex
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation

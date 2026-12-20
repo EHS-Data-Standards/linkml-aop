@@ -418,7 +418,7 @@
 
 
 <h1 id="slot-level_reached">Slot: level_reached</h1>
-<p><em>The highest level whose requirements the record met.</em></p>
+<p><em>The highest level whose requirements the record met, or BELOW_MINIMAL when it met none.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/level_reached">http://example.org/aopwiki-emod/level_reached</a>
 Alias: level_reached</p>
 <!-- no inheritance hierarchy -->
@@ -521,7 +521,8 @@ Alias: level_reached</p>
 <details>
 
 <pre><code class="language-yaml">name: level_reached
-description: The highest level whose requirements the record met.
+description: The highest level whose requirements the record met, or BELOW_MINIMAL
+  when it met none.
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: level_reached

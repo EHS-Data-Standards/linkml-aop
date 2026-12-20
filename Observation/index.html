@@ -315,8 +315,8 @@
 
 
 
-        Observation --&gt; "*" MinEvent : events
-        click MinEvent href "../MinEvent/"
+        Observation --&gt; "*" CandidateEvent : events
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -430,7 +430,7 @@
 </tr>
 <tr>
 <td><a href="../events/">events</a></td>
-<td>* <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>* <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -453,6 +453,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td><a href="../observations/">observations</a></td>
+<td>range</td>
+<td><a href="./">Observation</a></td>
+</tr>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
 <td><a href="../observations/">observations</a></td>
@@ -525,7 +531,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -647,7 +653,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: MinEvent
+    range: CandidateEvent
     multivalued: true
   citations:
     name: citations
@@ -674,7 +680,7 @@ attributes:
     owner: Observation
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -816,7 +822,7 @@ attributes:
     - Observation
     - BioTargetFamily
     - TestGuideline
-    range: MinEvent
+    range: CandidateEvent
     multivalued: true
   citations:
     name: citations
@@ -838,7 +844,7 @@ attributes:
     owner: Observation
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation
@@ -887,7 +893,7 @@ attributes:
     owner: Observation
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation

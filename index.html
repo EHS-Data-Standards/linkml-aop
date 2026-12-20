@@ -542,6 +542,18 @@
 <td></td>
 </tr>
 <tr>
+<td><a href="CandidateEvent/">CandidateEvent</a></td>
+<td>An Event record with nothing required but its fields' own types: the class fo...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
+</tr>
+<tr>
 <td><a href="Citation/">Citation</a></td>
 <td></td>
 </tr>
@@ -632,14 +644,6 @@
 <tr>
 <td><a href="LifeStageTerm/">LifeStageTerm</a></td>
 <td>A term stating the life stage of the organisms to which a biological observat...</td>
-</tr>
-<tr>
-<td><a href="MinEvent/">MinEvent</a></td>
-<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
-</tr>
-<tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
 </tr>
 <tr>
 <td><a href="Observation/">Observation</a></td>
@@ -1038,7 +1042,7 @@
 </tr>
 <tr>
 <td><a href="level_reached/">level_reached</a></td>
-<td>The highest level whose requirements the record met</td>
+<td>The highest level whose requirements the record met, or BELOW_MINIMAL when it...</td>
 </tr>
 <tr>
 <td><a href="license_id/">license_id</a></td>
@@ -1382,7 +1386,7 @@
 </tr>
 <tr>
 <td><a href="unmet_requirements/">unmet_requirements</a></td>
-<td>The requirements of the EMOD level that the record did not meet, one per entr...</td>
+<td>The requirements of the next level up that the record did not meet, one per e...</td>
 </tr>
 <tr>
 <td><a href="updated_at/">updated_at</a></td>
@@ -1402,7 +1406,7 @@
 </tr>
 <tr>
 <td><a href="validation/">validation</a></td>
-<td>The validation marker: the result of checking this record against the two lev...</td>
+<td>The validation marker: the result of checking this record against the levels ...</td>
 </tr>
 <tr>
 <td><a href="version/">version</a></td>

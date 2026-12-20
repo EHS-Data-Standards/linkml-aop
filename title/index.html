@@ -416,6 +416,11 @@ Alias: title</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="../Citation/">Citation</a></td>
+<td></td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../Aop/">Aop</a></td>
 <td>An AOP describes a sequence of events commencing with initial interaction(s) ...</td>
 <td>no</td>
@@ -427,8 +432,8 @@ Alias: title</p>
 </tr>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
-<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
-<td>no</td>
+<td>An Event at the minimal level</td>
+<td>yes</td>
 </tr>
 <tr>
 <td><a href="../Assay/">Assay</a></td>
@@ -436,8 +441,8 @@ Alias: title</p>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Citation/">Citation</a></td>
-<td></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td>An Event record with nothing required but its fields' own types: the class fo...</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -458,7 +463,7 @@ Alias: title</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Aop/">Aop</a>, <a href="../MinEvent/">MinEvent</a>, <a href="../Assay/">Assay</a>, <a href="../Citation/">Citation</a></td>
+<td><a href="../Aop/">Aop</a>, <a href="../CandidateEvent/">CandidateEvent</a>, <a href="../Assay/">Assay</a>, <a href="../Citation/">Citation</a></td>
 </tr>
 </tbody>
 </table>
@@ -504,7 +509,7 @@ Alias: title</p>
 alias: title
 domain_of:
 - Aop
-- MinEvent
+- CandidateEvent
 - Assay
 - Citation
 range: string

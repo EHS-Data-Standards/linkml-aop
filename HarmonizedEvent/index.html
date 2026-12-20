@@ -250,8 +250,8 @@
 
 
 
-        HarmonizedEvent --&gt; "0..1" MinEvent : harmonized_event_id
-        click MinEvent href "../MinEvent/"
+        HarmonizedEvent --&gt; "0..1" CandidateEvent : harmonized_event_id
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -271,8 +271,8 @@
 
 
 
-        HarmonizedEvent --&gt; "0..1" MinEvent : source_event_id
-        click MinEvent href "../MinEvent/"
+        HarmonizedEvent --&gt; "0..1" CandidateEvent : source_event_id
+        click CandidateEvent href "../CandidateEvent/"
 
 
 
@@ -316,7 +316,7 @@
 </tr>
 <tr>
 <td><a href="../source_event_id/">source_event_id</a></td>
-<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>0..1 <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -346,7 +346,7 @@
 </tr>
 <tr>
 <td><a href="../harmonized_event_id/">harmonized_event_id</a></td>
-<td>0..1 <br/> <a href="../MinEvent/">MinEvent</a></td>
+<td>0..1 <br/> <a href="../CandidateEvent/">CandidateEvent</a></td>
 <td></td>
 <td>direct</td>
 </tr>
@@ -411,7 +411,7 @@ attributes:
     identifier: true
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -460,7 +460,7 @@ attributes:
     rank: 1000
     domain_of:
     - HarmonizedEvent
-    range: MinEvent
+    range: CandidateEvent
     inlined: true
   source_event_id_text:
     name: source_event_id_text
@@ -492,7 +492,7 @@ attributes:
     rank: 1000
     domain_of:
     - HarmonizedEvent
-    range: MinEvent
+    range: CandidateEvent
     inlined: true
   raw_mapping_value:
     name: raw_mapping_value
@@ -529,7 +529,7 @@ attributes:
     owner: HarmonizedEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -580,7 +580,7 @@ attributes:
     owner: HarmonizedEvent
     domain_of:
     - HarmonizedEvent
-    range: MinEvent
+    range: CandidateEvent
     inlined: true
   source_event_id_text:
     name: source_event_id_text
@@ -626,7 +626,7 @@ attributes:
     owner: HarmonizedEvent
     domain_of:
     - HarmonizedEvent
-    range: MinEvent
+    range: CandidateEvent
     inlined: true
   raw_mapping_value:
     name: raw_mapping_value
@@ -655,7 +655,7 @@ attributes:
     owner: HarmonizedEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation
@@ -704,7 +704,7 @@ attributes:
     owner: HarmonizedEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation

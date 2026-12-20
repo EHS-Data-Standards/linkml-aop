@@ -391,9 +391,14 @@
 </thead>
 <tbody>
 <tr>
+<td>BELOW_MINIMAL</td>
+<td>None</td>
+<td>The record does not meet the minimal requirements (for an Event, those of Min...</td>
+</tr>
+<tr>
 <td>MINIMAL</td>
 <td>None</td>
-<td>The record meets the minimal requirements to be stored (for an Event, those o...</td>
+<td>The record meets the minimal requirements (for an Event, those of MinEvent) b...</td>
 </tr>
 <tr>
 <td>EMOD</td>
@@ -413,7 +418,7 @@
 <tbody>
 <tr>
 <td><a href="../level_reached/">level_reached</a></td>
-<td>The highest level whose requirements the record met</td>
+<td>The highest level whose requirements the record met, or BELOW_MINIMAL when it...</td>
 </tr>
 </tbody>
 </table>
@@ -429,10 +434,15 @@
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 permissible_values:
+  BELOW_MINIMAL:
+    text: BELOW_MINIMAL
+    description: The record does not meet the minimal requirements (for an Event,
+      those of MinEvent). It is held as a candidate (for an Event, as a CandidateEvent),
+      to be supplemented or corrected.
   MINIMAL:
     text: MINIMAL
-    description: The record meets the minimal requirements to be stored (for an Event,
-      those of MinEvent) but not those of the EMOD level.
+    description: The record meets the minimal requirements (for an Event, those of
+      MinEvent) but not those of the EMOD level.
   EMOD:
     text: EMOD
     description: The record meets the requirements of the EMOD level (for an Event,

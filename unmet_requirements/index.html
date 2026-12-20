@@ -418,7 +418,7 @@
 
 
 <h1 id="slot-unmet_requirements">Slot: unmet_requirements</h1>
-<p><em>The requirements of the EMOD level that the record did not meet, one per entry. Empty when level_reached is EMOD.</em></p>
+<p><em>The requirements of the next level up that the record did not meet, one per entry: those of the minimal level when level_reached is BELOW_MINIMAL, those of the EMOD level when it is MINIMAL. Empty when level_reached is EMOD.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/unmet_requirements">http://example.org/aopwiki-emod/unmet_requirements</a>
 Alias: unmet_requirements</p>
 <!-- no inheritance hierarchy -->
@@ -521,8 +521,9 @@ Alias: unmet_requirements</p>
 <details>
 
 <pre><code class="language-yaml">name: unmet_requirements
-description: The requirements of the EMOD level that the record did not meet, one
-  per entry. Empty when level_reached is EMOD.
+description: 'The requirements of the next level up that the record did not meet,
+  one per entry: those of the minimal level when level_reached is BELOW_MINIMAL, those
+  of the EMOD level when it is MINIMAL. Empty when level_reached is EMOD.'
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: unmet_requirements

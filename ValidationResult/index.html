@@ -285,13 +285,13 @@
 <tr>
 <td><a href="../level_reached/">level_reached</a></td>
 <td>1 <br/> <a href="../ValidationLevelEnum/">ValidationLevelEnum</a></td>
-<td>The highest level whose requirements the record met</td>
+<td>The highest level whose requirements the record met, or BELOW_MINIMAL when it...</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../unmet_requirements/">unmet_requirements</a></td>
 <td>* <br/> <a href="../String/">String</a></td>
-<td>The requirements of the EMOD level that the record did not meet, one per entr...</td>
+<td>The requirements of the next level up that the record did not meet, one per e...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -319,6 +319,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td><a href="../validation/">validation</a></td>
+<td>range</td>
+<td><a href="./">ValidationResult</a></td>
+</tr>
 <tr>
 <td><a href="../MinEvent/">MinEvent</a></td>
 <td><a href="../validation/">validation</a></td>
@@ -369,7 +375,8 @@ from_schema: http://example.org/aopwiki-emod
 attributes:
   level_reached:
     name: level_reached
-    description: The highest level whose requirements the record met.
+    description: The highest level whose requirements the record met, or BELOW_MINIMAL
+      when it met none.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
@@ -378,8 +385,9 @@ attributes:
     required: true
   unmet_requirements:
     name: unmet_requirements
-    description: The requirements of the EMOD level that the record did not meet,
-      one per entry. Empty when level_reached is EMOD.
+    description: 'The requirements of the next level up that the record did not meet,
+      one per entry: those of the minimal level when level_reached is BELOW_MINIMAL,
+      those of the EMOD level when it is MINIMAL. Empty when level_reached is EMOD.'
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
@@ -415,7 +423,8 @@ from_schema: http://example.org/aopwiki-emod
 attributes:
   level_reached:
     name: level_reached
-    description: The highest level whose requirements the record met.
+    description: The highest level whose requirements the record met, or BELOW_MINIMAL
+      when it met none.
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: level_reached
@@ -426,8 +435,9 @@ attributes:
     required: true
   unmet_requirements:
     name: unmet_requirements
-    description: The requirements of the EMOD level that the record did not meet,
-      one per entry. Empty when level_reached is EMOD.
+    description: 'The requirements of the next level up that the record did not meet,
+      one per entry: those of the minimal level when level_reached is BELOW_MINIMAL,
+      those of the EMOD level when it is MINIMAL. Empty when level_reached is EMOD.'
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: unmet_requirements

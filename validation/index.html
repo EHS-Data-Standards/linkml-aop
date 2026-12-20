@@ -418,7 +418,7 @@
 
 
 <h1 id="slot-validation">Slot: validation</h1>
-<p><em>The validation marker: the result of checking this record against the two levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.</em></p>
+<p><em>The validation marker: the result of checking this record against the levels of the schema. It is written by the validation check and not by hand. A record that has not been checked has no marker.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/validation">http://example.org/aopwiki-emod/validation</a>
 Alias: validation</p>
 <!-- no inheritance hierarchy -->
@@ -434,13 +434,18 @@ Alias: validation</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../MinEvent/">MinEvent</a></td>
-<td>An Event at the minimal level: the requirements any Event must meet to be sto...</td>
+<td><a href="../Event/">Event</a></td>
+<td>An Event is a measurable biological change at a defined level of biological o...</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../Event/">Event</a></td>
-<td>An Event is a measurable biological change at a defined level of biological o...</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
+<td>An Event record with nothing required but its fields' own types: the class fo...</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MinEvent/">MinEvent</a></td>
+<td>An Event at the minimal level</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -461,7 +466,7 @@ Alias: validation</p>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 </tbody>
 </table>
@@ -490,7 +495,7 @@ Alias: validation</p>
 <tbody>
 <tr>
 <td>Owner</td>
-<td><a href="../MinEvent/">MinEvent</a></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 </tbody>
 </table>
@@ -523,14 +528,14 @@ Alias: validation</p>
 
 <pre><code class="language-yaml">name: validation
 description: 'The validation marker: the result of checking this record against the
-  two levels of the schema. It is written by the validation check and not by hand.
-  A record that has not been checked has no marker.'
+  levels of the schema. It is written by the validation check and not by hand. A record
+  that has not been checked has no marker.'
 from_schema: http://example.org/aopwiki-emod
 rank: 1000
 alias: validation
-owner: MinEvent
+owner: CandidateEvent
 domain_of:
-- MinEvent
+- CandidateEvent
 range: ValidationResult
 inlined: true
 

@@ -177,15 +177,6 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#usages">
-<span class="md-ellipsis">
-      
-        Usages
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#rules">
 <span class="md-ellipsis">
       
@@ -274,13 +265,18 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-minevent">Class: MinEvent</h1>
-<p><em>An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent carries every field of an Event but requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is below.</em></p>
+<p><em>An Event at the minimal level. It must have a title, a level of biological organization, and a method of measurement, given either as free text (measurement_method) or as at least one linked Assay. MinEvent inherits every field from CandidateEvent and requires only the minimum; Event inherits from it and adds the stricter requirements for an Event to count as validated. The full definition of an Event is on Event.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/MinEvent">http://example.org/aopwiki-emod/MinEvent</a></p>
 <div class="mermaid"> classDiagram
     class MinEvent
     click MinEvent href "../MinEvent/"
+      CandidateEvent &lt;|-- MinEvent
+        click CandidateEvent href "../CandidateEvent/"
+
+
       MinEvent &lt;|-- Event
         click Event href "../Event/"
+
 
       MinEvent : aop_count
 
@@ -517,8 +513,11 @@
 </div>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
+<li><a href="../CandidateEvent/">CandidateEvent</a><ul>
 <li><strong>MinEvent</strong><ul>
 <li><a href="../Event/">Event</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -537,320 +536,235 @@
 <td><a href="../created_at/">created_at</a></td>
 <td>0..1 <br/> <a href="../Datetime/">Datetime</a></td>
 <td>Timestamp of when the record was created</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../updated_at/">updated_at</a></td>
 <td>0..1 <br/> <a href="../Datetime/">Datetime</a></td>
 <td>Timestamp of when the record was last updated</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
 <td>1 <br/> <a href="../Integer/">Integer</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../title/">title</a></td>
 <td>1 <br/> <a href="../String/">String</a></td>
 <td>A descriptive phrase which defines a discrete biological change that can be m...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../short_name/">short_name</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>A reasonable abbreviation of the Key Event title, used in labelling throughou...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../level_of_biological_organization/">level_of_biological_organization</a></td>
 <td>1 <br/> <a href="../BiologicalOrganizationEnum/">BiologicalOrganizationEnum</a></td>
 <td>The level of biological organization at which the Key Event occurs (e</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../how_it_works/">how_it_works</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>The mechanistic basis explaining how perturbation of this Key Event leads to ...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../measurement_method/">measurement_method</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>A description of the type(s) of measurements that can be employed to evaluate...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../supporting_tax_evidence/">supporting_tax_evidence</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Evidence describing the taxonomic applicability of the Key Event, using Latin...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../evidence_for_chemical_initiation/">evidence_for_chemical_initiation</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Documentation of how specific prototypical stressors (generally chemicals) ca...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../examples_using_ao/">examples_using_ao</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Examples illustrating the regulatory significance of this Key Event when it s...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../references/">references</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Literature cited in support of this Key Event description</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../description/">description</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>A description of the biological state being observed or measured, the biologi...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../organ_term/">organ_term</a></td>
 <td>0..1 <br/> <a href="../OrganTerm/">OrganTerm</a></td>
 <td>The organ or tissue in which the Key Event takes place, as an UBERON term</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../cell_term/">cell_term</a></td>
 <td>0..1 <br/> <a href="../CellTerm/">CellTerm</a></td>
 <td>The cell type in which the Key Event takes place, as a Cell Ontology term</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../subcellular_term/">subcellular_term</a></td>
 <td>0..1 <br/> <a href="../SubcellularTerm/">SubcellularTerm</a></td>
 <td>The location inside the cell at which the Key Event takes place, as a Gene On...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../completion_score/">completion_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
 <td>Calculated metric indicating how complete the Key Event documentation is, as ...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../integration_score/">integration_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
 <td>Calculated metric for integration and priority assessment of the Key Event</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../has_method_text/">has_method_text</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>Indicates whether method text has been provided for this Key Event</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../aop_open_for_adoption_count/">aop_open_for_adoption_count</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../aop_oecd_program_count/">aop_oecd_program_count</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../aop_oecd_endorsed_count/">aop_oecd_endorsed_count</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../aop_count/">aop_count</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
 <td>The number of AOPs this Key Event is part of</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../aop_ids/">aop_ids</a></td>
 <td>* <br/> <a href="../Integer/">Integer</a></td>
 <td>The ids of the AOPs this Key Event is part of</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../summary_oecd_statuses/">summary_oecd_statuses</a></td>
 <td>0..1 <br/> <a href="../EventOecdStatusSummary/">EventOecdStatusSummary</a></td>
 <td>A summary of the OECD standing of the AOPs this Key Event is part of</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../summary_licenses/">summary_licenses</a></td>
 <td>0..1 <br/> <a href="../EventLicenseSummary/">EventLicenseSummary</a></td>
 <td>A summary of the licenses of the AOPs this Key Event is part of</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../validation/">validation</a></td>
 <td>0..1 <br/> <a href="../ValidationResult/">ValidationResult</a></td>
-<td>The validation marker: the result of checking this record against the two lev...</td>
-<td>direct</td>
+<td>The validation marker: the result of checking this record against the levels ...</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../quality_score/">quality_score</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
 <td>How well this Event meets the quality criteria, as a percentage of at most 10...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../lobo_screening/">lobo_screening</a></td>
 <td>0..1 <br/> <a href="../KeyEventLoBOScreening/">KeyEventLoBOScreening</a></td>
 <td>The result of screening this Event's level of biological organization against...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../maturity_status/">maturity_status</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
 <td>How established this Event is in the field, in free text: for example how wid...</td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../event_components/">event_components</a></td>
 <td>* <br/> <a href="../EventComponent/">EventComponent</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../assays/">assays</a></td>
 <td>* <br/> <a href="../Assay/">Assay</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../observations/">observations</a></td>
 <td>* <br/> <a href="../Observation/">Observation</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../bio_target_families/">bio_target_families</a></td>
 <td>* <br/> <a href="../BioTargetFamily/">BioTargetFamily</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../test_guidelines/">test_guidelines</a></td>
 <td>* <br/> <a href="../TestGuideline/">TestGuideline</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../aops/">aops</a></td>
 <td>* <br/> <a href="../AopToEvent/">AopToEvent</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../life_stages/">life_stages</a></td>
 <td>* <br/> <a href="../EventToLifeStage/">EventToLifeStage</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../sexes/">sexes</a></td>
 <td>* <br/> <a href="../EventToSex/">EventToSex</a></td>
 <td></td>
-<td>direct</td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 <tr>
 <td><a href="../taxons/">taxons</a></td>
 <td>* <br/> <a href="../EventToTaxon/">EventToTaxon</a></td>
 <td></td>
-<td>direct</td>
-</tr>
-</tbody>
-</table>
-<h2 id="usages">Usages</h2>
-<table>
-<thead>
-<tr>
-<th>used by</th>
-<th>used in</th>
-<th>type</th>
-<th>used</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="../KeRelationship/">KeRelationship</a></td>
-<td><a href="../upstream_event_id/">upstream_event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../KeRelationship/">KeRelationship</a></td>
-<td><a href="../downstream_event_id/">downstream_event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../Assay/">Assay</a></td>
-<td><a href="../events/">events</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../Observation/">Observation</a></td>
-<td><a href="../events/">events</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../AopToEvent/">AopToEvent</a></td>
-<td><a href="../event_id/">event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../BioTargetFamily/">BioTargetFamily</a></td>
-<td><a href="../events/">events</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../EventToLifeStage/">EventToLifeStage</a></td>
-<td><a href="../event_id/">event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../EventToSex/">EventToSex</a></td>
-<td><a href="../event_id/">event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../EventToTaxon/">EventToTaxon</a></td>
-<td><a href="../event_id/">event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../HarmonizedEvent/">HarmonizedEvent</a></td>
-<td><a href="../source_event_id/">source_event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../HarmonizedEvent/">HarmonizedEvent</a></td>
-<td><a href="../harmonized_event_id/">harmonized_event_id</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
-</tr>
-<tr>
-<td><a href="../TestGuideline/">TestGuideline</a></td>
-<td><a href="../events/">events</a></td>
-<td>range</td>
-<td><a href="./">MinEvent</a></td>
+<td><a href="../CandidateEvent/">CandidateEvent</a></td>
 </tr>
 </tbody>
 </table>
@@ -903,25 +817,66 @@
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: MinEvent
-description: 'An Event at the minimal level: the requirements any Event must meet
-  to be stored. It must have a title, a level of biological organization, and a method
-  of measurement, given either as free text (measurement_method) or as at least one
-  linked Assay. MinEvent carries every field of an Event but requires only the minimum;
-  Event inherits from it and adds the stricter requirements for an Event to count
-  as validated. The full definition of an Event is below.'
+description: An Event at the minimal level. It must have a title, a level of biological
+  organization, and a method of measurement, given either as free text (measurement_method)
+  or as at least one linked Assay. MinEvent inherits every field from CandidateEvent
+  and requires only the minimum; Event inherits from it and adds the stricter requirements
+  for an Event to count as validated. The full definition of an Event is on Event.
 from_schema: http://example.org/aopwiki-emod
-slots:
-- created_at
-- updated_at
+is_a: CandidateEvent
+slot_usage:
+  title:
+    name: title
+    required: true
+  level_of_biological_organization:
+    name: level_of_biological_organization
+    range: BiologicalOrganizationEnum
+    required: true
+rules:
+- preconditions:
+    slot_conditions:
+      measurement_method:
+        name: measurement_method
+        value_presence: ABSENT
+  postconditions:
+    slot_conditions:
+      assays:
+        name: assays
+        required: true
+  description: 'An Event must have a method of measurement: either free text in measurement_method,
+    or at least one linked Assay. If the free text is absent, an Assay is required.'
+
+</code></pre>
+</details>
+<h3 id="induced">Induced</h3>
+<details>
+<pre><code class="language-yaml">name: MinEvent
+description: An Event at the minimal level. It must have a title, a level of biological
+  organization, and a method of measurement, given either as free text (measurement_method)
+  or as at least one linked Assay. MinEvent inherits every field from CandidateEvent
+  and requires only the minimum; Event inherits from it and adds the stricter requirements
+  for an Event to count as validated. The full definition of an Event is on Event.
+from_schema: http://example.org/aopwiki-emod
+is_a: CandidateEvent
+slot_usage:
+  title:
+    name: title
+    required: true
+  level_of_biological_organization:
+    name: level_of_biological_organization
+    range: BiologicalOrganizationEnum
+    required: true
 attributes:
-  id:
-    name: id
+  created_at:
+    name: created_at
+    description: Timestamp of when the record was created
     from_schema: http://example.org/aopwiki-emod
-    identifier: true
+    rank: 1000
+    alias: created_at
+    owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
-    - OntologyTerm
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Observation
@@ -960,470 +915,56 @@ attributes:
     - EventComponent
     - TaxonTerm
     - TestGuideline
-    - User
-    range: integer
-    required: true
-  title:
-    name: title
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-    description: A descriptive phrase which defines a discrete biological change that
-      can be measured.
+    range: datetime
+  updated_at:
+    name: updated_at
+    description: Timestamp of when the record was last updated
     from_schema: http://example.org/aopwiki-emod
+    rank: 1000
+    alias: updated_at
+    owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
+    - KeRelationship
     - Assay
+    - Observation
+    - EmpiricalEvidence
+    - Stressor
     - Citation
-    required: true
-  short_name:
-    name: short_name
-    description: A reasonable abbreviation of the Key Event title, used in labelling
-      throughout AOP-Wiki.
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-  level_of_biological_organization:
-    name: level_of_biological_organization
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-    description: The level of biological organization at which the Key Event occurs
-      (e.g., molecular, cellular, tissue, organ, organism).
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: BiologicalOrganizationEnum
-    required: true
-  how_it_works:
-    name: how_it_works
-    description: The mechanistic basis explaining how perturbation of this Key Event
-      leads to downstream effects.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - KeRelationship
-  measurement_method:
-    name: measurement_method
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 2
-    description: A description of the type(s) of measurements that can be employed
-      to evaluate the Key Event and the relative level of scientific confidence in
-      those measurements.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-  supporting_tax_evidence:
-    name: supporting_tax_evidence
-    description: Evidence describing the taxonomic applicability of the Key Event,
-      using Latin or common names of species or broader taxonomic groupings.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-  evidence_for_chemical_initiation:
-    name: evidence_for_chemical_initiation
-    description: Documentation of how specific prototypical stressors (generally chemicals)
-      can trigger or perturb this Key Event.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-  examples_using_ao:
-    name: examples_using_ao
-    description: Examples illustrating the regulatory significance of this Key Event
-      when it serves as an adverse outcome.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-  references:
-    name: references
-    description: Literature cited in support of this Key Event description.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - KeRelationship
-  description:
-    name: description
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-    description: A description of the biological state being observed or measured,
-      the biological compartment in which it is measured, and its general role in
-      the biology.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - Assay
+    - BiologicalAction
+    - EventComponentBiologicalAction
     - BiologicalObject
     - BiologicalProcess
-    - Directness
-    - ExperimentSetup
-    - License
-    - OecdStatus
-  organ_term:
-    name: organ_term
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-      quality_group:
-        tag: quality_group
-        value: location
-    description: The organ or tissue in which the Key Event takes place, as an UBERON
-      term.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: OrganTerm
-    bindings:
-    - range: AnatomicalStructureEnum
-      obligation_level: REQUIRED
-      binds_value_of: id
-    inlined: true
-  cell_term:
-    name: cell_term
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-      quality_group:
-        tag: quality_group
-        value: location
-    description: The cell type in which the Key Event takes place, as a Cell Ontology
-      term.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: CellTerm
-    bindings:
-    - range: CellTypeEnum
-      obligation_level: REQUIRED
-      binds_value_of: id
-    inlined: true
-  subcellular_term:
-    name: subcellular_term
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-      quality_group:
-        tag: quality_group
-        value: location
-    description: The location inside the cell at which the Key Event takes place,
-      as a Gene Ontology cellular component term.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: SubcellularTerm
-    bindings:
-    - range: CellularComponentEnum
-      obligation_level: REQUIRED
-      binds_value_of: id
-    inlined: true
-  completion_score:
-    name: completion_score
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 3
-      quality_thresholds:
-        tag: quality_thresholds
-        value: 25=1, 50=2, 80=3
-    description: Calculated metric indicating how complete the Key Event documentation
-      is, as a percentage of the fields counted. It is worked out before the record
-      is written, from more fields than this record holds.
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    range: float
-  integration_score:
-    name: integration_score
-    description: Calculated metric for integration and priority assessment of the
-      Key Event.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: float
-  has_method_text:
-    name: has_method_text
-    description: Indicates whether method text has been provided for this Key Event.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-  aop_open_for_adoption_count:
-    name: aop_open_for_adoption_count
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: integer
-  aop_oecd_program_count:
-    name: aop_oecd_program_count
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: integer
-  aop_oecd_endorsed_count:
-    name: aop_oecd_endorsed_count
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: integer
-  aop_count:
-    name: aop_count
-    description: The number of AOPs this Key Event is part of. It is worked out from
-      the AOPs before the record is written, because a single Event record does not
-      hold its AOPs.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: integer
-    minimum_value: 0
-  aop_ids:
-    name: aop_ids
-    description: The ids of the AOPs this Key Event is part of.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: integer
-    multivalued: true
-  summary_oecd_statuses:
-    name: summary_oecd_statuses
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 3
-      quality_levels:
-        tag: quality_levels
-        value: in_oecd_aop_program=2, any_oecd_endorsed=3
-    description: A summary of the OECD standing of the AOPs this Key Event is part
-      of. It is worked out from the AOPs before the record is written.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: EventOecdStatusSummary
-    inlined: true
-  summary_licenses:
-    name: summary_licenses
-    annotations:
-      quality_penalty:
-        tag: quality_penalty
-        value: only_open_for_adoption=4
-    description: A summary of the licenses of the AOPs this Key Event is part of.
-      It is worked out from the AOPs before the record is written.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: EventLicenseSummary
-    inlined: true
-  validation:
-    name: validation
-    description: 'The validation marker: the result of checking this record against
-      the two levels of the schema. It is written by the validation check and not
-      by hand. A record that has not been checked has no marker.'
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: ValidationResult
-    inlined: true
-  quality_score:
-    name: quality_score
-    description: How well this Event meets the quality criteria, as a percentage of
-      at most 100. The criteria are the attributes of this class that carry a quality_points
-      annotation; the score is the points earned, less any penalty, over the points
-      available, so a penalty can take it below 0. It is written by the quality scoring
-      (just score-events) and not by hand. It is separate from the validation marker
-      and from the maturity status.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: float
-    maximum_value: 100
-  lobo_screening:
-    name: lobo_screening
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-      quality_when:
-        tag: quality_when
-        value: outcome=LEVEL_FITS
-    description: The result of screening this Event's level of biological organization
-      against its own description. It contributes to the quality score. An Event that
-      has not been screened has none, or one whose outcome is NOT_SCREENED.
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: KeyEventLoBOScreening
-    inlined: true
-  maturity_status:
-    name: maturity_status
-    description: 'How established this Event is in the field, in free text: for example
-      how widely it is used, and the review or endorsement status of the AOPs it belongs
-      to. Maturity rests on factors that are hard to quantify, so it is recorded as
-      text and not scored. It is separate from the quality score: an Event can be
-      regarded as mature without meeting quality criteria.'
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-  event_components:
-    name: event_components
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    range: EventComponent
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  assays:
-    name: assays
-    annotations:
-      quality_points:
-        tag: quality_points
-        value: 1
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    - Citation
+    - AopToEvent
+    - AopToLifeStage
+    - AopToKeRelationship
+    - AopToSex
+    - AopToPrototypicalStressor
+    - AopToTaxon
+    - AssignedLicense
     - BioTargetFamily
+    - ConfidenceLevel
+    - Directness
+    - EventToLifeStage
+    - EventToSex
+    - EventToTaxon
+    - ExperimentSetup
+    - ExperimentType
+    - Handbook
+    - HarmonizedAop
+    - HarmonizedEvent
+    - License
+    - LifeStageTerm
+    - OecdStatus
+    - KeRelationshipToLifeStage
+    - KeRelationshipToSex
+    - KeRelationshipToTaxon
+    - SexTerm
+    - EventComponent
+    - TaxonTerm
     - TestGuideline
-    range: Assay
-    multivalued: true
-  observations:
-    name: observations
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - Citation
-    range: Observation
-    multivalued: true
-  bio_target_families:
-    name: bio_target_families
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - Assay
-    - Citation
-    range: BioTargetFamily
-    multivalued: true
-  test_guidelines:
-    name: test_guidelines
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - Assay
-    range: TestGuideline
-    multivalued: true
-  aops:
-    name: aops
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    domain_of:
-    - MinEvent
-    - KeRelationship
-    - Assay
-    - Stressor
-    range: AopToEvent
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  life_stages:
-    name: life_stages
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    range: EventToLifeStage
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  sexes:
-    name: sexes
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    range: EventToSex
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-  taxons:
-    name: taxons
-    from_schema: http://example.org/aopwiki-emod
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    range: EventToTaxon
-    multivalued: true
-    inlined: true
-    inlined_as_list: true
-rules:
-- preconditions:
-    slot_conditions:
-      measurement_method:
-        name: measurement_method
-        value_presence: ABSENT
-  postconditions:
-    slot_conditions:
-      assays:
-        name: assays
-        required: true
-  description: 'An Event must have a method of measurement: either free text in measurement_method,
-    or at least one linked Assay. If the free text is absent, an Assay is required.'
-
-</code></pre>
-</details>
-<h3 id="induced">Induced</h3>
-<details>
-<pre><code class="language-yaml">name: MinEvent
-description: 'An Event at the minimal level: the requirements any Event must meet
-  to be stored. It must have a title, a level of biological organization, and a method
-  of measurement, given either as free text (measurement_method) or as at least one
-  linked Assay. MinEvent carries every field of an Event but requires only the minimum;
-  Event inherits from it and adds the stricter requirements for an Event to count
-  as validated. The full definition of an Event is below.'
-from_schema: http://example.org/aopwiki-emod
-attributes:
+    range: datetime
   id:
     name: id
     from_schema: http://example.org/aopwiki-emod
@@ -1432,7 +973,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - OntologyTerm
     - KeRelationship
     - Assay
@@ -1488,7 +1029,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - Assay
     - Citation
     range: string
@@ -1502,7 +1043,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     range: string
   level_of_biological_organization:
     name: level_of_biological_organization
@@ -1517,7 +1058,7 @@ attributes:
     alias: level_of_biological_organization
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: BiologicalOrganizationEnum
     required: true
   how_it_works:
@@ -1529,7 +1070,7 @@ attributes:
     alias: how_it_works
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     range: string
   measurement_method:
@@ -1546,7 +1087,7 @@ attributes:
     alias: measurement_method
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: string
   supporting_tax_evidence:
     name: supporting_tax_evidence
@@ -1557,7 +1098,7 @@ attributes:
     alias: supporting_tax_evidence
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: string
   evidence_for_chemical_initiation:
     name: evidence_for_chemical_initiation
@@ -1568,7 +1109,7 @@ attributes:
     alias: evidence_for_chemical_initiation
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: string
   examples_using_ao:
     name: examples_using_ao
@@ -1579,7 +1120,7 @@ attributes:
     alias: examples_using_ao
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: string
   references:
     name: references
@@ -1589,7 +1130,7 @@ attributes:
     alias: references
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     range: string
   description:
@@ -1606,7 +1147,7 @@ attributes:
     alias: description
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - Assay
     - BiologicalObject
     - BiologicalProcess
@@ -1631,7 +1172,7 @@ attributes:
     alias: organ_term
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: OrganTerm
     bindings:
     - range: AnatomicalStructureEnum
@@ -1654,7 +1195,7 @@ attributes:
     alias: cell_term
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: CellTerm
     bindings:
     - range: CellTypeEnum
@@ -1677,7 +1218,7 @@ attributes:
     alias: subcellular_term
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: SubcellularTerm
     bindings:
     - range: CellularComponentEnum
@@ -1701,7 +1242,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     range: float
   integration_score:
@@ -1713,7 +1254,7 @@ attributes:
     alias: integration_score
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: float
   has_method_text:
     name: has_method_text
@@ -1723,7 +1264,7 @@ attributes:
     alias: has_method_text
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: string
   aop_open_for_adoption_count:
     name: aop_open_for_adoption_count
@@ -1732,7 +1273,7 @@ attributes:
     alias: aop_open_for_adoption_count
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: integer
   aop_oecd_program_count:
     name: aop_oecd_program_count
@@ -1741,7 +1282,7 @@ attributes:
     alias: aop_oecd_program_count
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: integer
   aop_oecd_endorsed_count:
     name: aop_oecd_endorsed_count
@@ -1750,7 +1291,7 @@ attributes:
     alias: aop_oecd_endorsed_count
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: integer
   aop_count:
     name: aop_count
@@ -1762,7 +1303,7 @@ attributes:
     alias: aop_count
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: integer
     minimum_value: 0
   aop_ids:
@@ -1773,7 +1314,7 @@ attributes:
     alias: aop_ids
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: integer
     multivalued: true
   summary_oecd_statuses:
@@ -1792,7 +1333,7 @@ attributes:
     alias: summary_oecd_statuses
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: EventOecdStatusSummary
     inlined: true
   summary_licenses:
@@ -1808,20 +1349,20 @@ attributes:
     alias: summary_licenses
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: EventLicenseSummary
     inlined: true
   validation:
     name: validation
     description: 'The validation marker: the result of checking this record against
-      the two levels of the schema. It is written by the validation check and not
-      by hand. A record that has not been checked has no marker.'
+      the levels of the schema. It is written by the validation check and not by hand.
+      A record that has not been checked has no marker.'
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: validation
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: ValidationResult
     inlined: true
   quality_score:
@@ -1837,7 +1378,7 @@ attributes:
     alias: quality_score
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: float
     maximum_value: 100
   lobo_screening:
@@ -1857,7 +1398,7 @@ attributes:
     alias: lobo_screening
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: KeyEventLoBOScreening
     inlined: true
   maturity_status:
@@ -1872,7 +1413,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     range: string
   event_components:
     name: event_components
@@ -1881,7 +1422,7 @@ attributes:
     alias: event_components
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     range: EventComponent
     multivalued: true
     inlined: true
@@ -1897,7 +1438,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Citation
     - BioTargetFamily
@@ -1911,7 +1452,7 @@ attributes:
     alias: observations
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - Citation
     range: Observation
     multivalued: true
@@ -1922,7 +1463,7 @@ attributes:
     alias: bio_target_families
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - Assay
     - Citation
     range: BioTargetFamily
@@ -1934,7 +1475,7 @@ attributes:
     alias: test_guidelines
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - Assay
     range: TestGuideline
     multivalued: true
@@ -1945,7 +1486,7 @@ attributes:
     alias: aops
     owner: MinEvent
     domain_of:
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     - Assay
     - Stressor
@@ -1960,7 +1501,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     range: EventToLifeStage
     multivalued: true
@@ -1973,7 +1514,7 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     range: EventToSex
     multivalued: true
@@ -1986,110 +1527,12 @@ attributes:
     owner: MinEvent
     domain_of:
     - Aop
-    - MinEvent
+    - CandidateEvent
     - KeRelationship
     range: EventToTaxon
     multivalued: true
     inlined: true
     inlined_as_list: true
-  created_at:
-    name: created_at
-    description: Timestamp of when the record was created
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    alias: created_at
-    owner: MinEvent
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    - Assay
-    - Observation
-    - EmpiricalEvidence
-    - Stressor
-    - Citation
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - AopToEvent
-    - AopToLifeStage
-    - AopToKeRelationship
-    - AopToSex
-    - AopToPrototypicalStressor
-    - AopToTaxon
-    - AssignedLicense
-    - BioTargetFamily
-    - ConfidenceLevel
-    - Directness
-    - EventToLifeStage
-    - EventToSex
-    - EventToTaxon
-    - ExperimentSetup
-    - ExperimentType
-    - Handbook
-    - HarmonizedAop
-    - HarmonizedEvent
-    - License
-    - LifeStageTerm
-    - OecdStatus
-    - KeRelationshipToLifeStage
-    - KeRelationshipToSex
-    - KeRelationshipToTaxon
-    - SexTerm
-    - EventComponent
-    - TaxonTerm
-    - TestGuideline
-    range: datetime
-  updated_at:
-    name: updated_at
-    description: Timestamp of when the record was last updated
-    from_schema: http://example.org/aopwiki-emod
-    rank: 1000
-    alias: updated_at
-    owner: MinEvent
-    domain_of:
-    - Aop
-    - MinEvent
-    - KeRelationship
-    - Assay
-    - Observation
-    - EmpiricalEvidence
-    - Stressor
-    - Citation
-    - BiologicalAction
-    - EventComponentBiologicalAction
-    - BiologicalObject
-    - BiologicalProcess
-    - AopToEvent
-    - AopToLifeStage
-    - AopToKeRelationship
-    - AopToSex
-    - AopToPrototypicalStressor
-    - AopToTaxon
-    - AssignedLicense
-    - BioTargetFamily
-    - ConfidenceLevel
-    - Directness
-    - EventToLifeStage
-    - EventToSex
-    - EventToTaxon
-    - ExperimentSetup
-    - ExperimentType
-    - Handbook
-    - HarmonizedAop
-    - HarmonizedEvent
-    - License
-    - LifeStageTerm
-    - OecdStatus
-    - KeRelationshipToLifeStage
-    - KeRelationshipToSex
-    - KeRelationshipToTaxon
-    - SexTerm
-    - EventComponent
-    - TaxonTerm
-    - TestGuideline
-    range: datetime
 rules:
 - preconditions:
     slot_conditions:
