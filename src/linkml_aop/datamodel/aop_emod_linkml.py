@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T06:50:14
+# Generation date: 2026-12-20T07:01:13
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -63,6 +63,7 @@ metamodel_version = "1.7.0"
 version = None
 
 # Namespaces
+BFO = CurieNamespace('BFO', 'http://purl.obolibrary.org/obo/BFO_')
 CL = CurieNamespace('CL', 'http://purl.obolibrary.org/obo/CL_')
 GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
 PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
@@ -70,7 +71,6 @@ UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
 FOAF = CurieNamespace('foaf', 'http://xmlns.com/foaf/0.1/')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
-OBO = CurieNamespace('obo', 'http://purl.obolibrary.org/obo/')
 PROV = CurieNamespace('prov', 'http://www.w3.org/ns/prov#')
 RDFS = CurieNamespace('rdfs', 'http://www.w3.org/2000/01/rdf-schema#')
 SCHEMA = CurieNamespace('schema', 'http://schema.org/')
@@ -3207,31 +3207,31 @@ class ValidationLevelEnum(EnumDefinitionImpl):
         name="ValidationLevelEnum",
     )
 
-class CellTypeTermEnum(EnumDefinitionImpl):
+class CellTypeEnum(EnumDefinitionImpl):
     """
-    Any term of the Cell Ontology.
+    Cell types in the Cell Ontology (CL), rooted at its top term, cell.
     """
     _defn = EnumDefinition(
-        name="CellTypeTermEnum",
-        description="Any term of the Cell Ontology.",
+        name="CellTypeEnum",
+        description="Cell types in the Cell Ontology (CL), rooted at its top term, cell.",
     )
 
-class AnatomicalEntityTermEnum(EnumDefinitionImpl):
+class AnatomicalStructureEnum(EnumDefinitionImpl):
     """
-    Any anatomical entity in UBERON.
+    Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.
     """
     _defn = EnumDefinition(
-        name="AnatomicalEntityTermEnum",
-        description="Any anatomical entity in UBERON.",
+        name="AnatomicalStructureEnum",
+        description="Multicellular anatomical structures in UBERON: organs and tissues alike, and their parts.",
     )
 
-class CellularComponentTermEnum(EnumDefinitionImpl):
+class CellularComponentEnum(EnumDefinitionImpl):
     """
-    Any cellular component in the Gene Ontology.
+    Locations inside or around the cell in the Gene Ontology (GO), rooted at its cellular component branch.
     """
     _defn = EnumDefinition(
-        name="CellularComponentTermEnum",
-        description="Any cellular component in the Gene Ontology.",
+        name="CellularComponentEnum",
+        description="""Locations inside or around the cell in the Gene Ontology (GO), rooted at its cellular component branch.""",
     )
 
 # Slots
