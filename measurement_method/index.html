@@ -360,6 +360,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#schema-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -495,6 +506,21 @@ Alias: measurement_method</p>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="annotations">Annotations</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quality_points</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
 <li>from schema: http://example.org/aopwiki-emod</li>
@@ -522,6 +548,10 @@ Alias: measurement_method</p>
 <details>
 
 <pre><code class="language-yaml">name: measurement_method
+annotations:
+  quality_points:
+    tag: quality_points
+    value: 2
 description: A description of the type(s) of measurements that can be employed to
   evaluate the Key Event and the relative level of scientific confidence in those
   measurements.

@@ -360,6 +360,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#schema-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -506,6 +517,25 @@ Alias: organ_term</p>
 </details>
 
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="annotations">Annotations</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quality_points</td>
+<td>1</td>
+</tr>
+<tr>
+<td>quality_group</td>
+<td>location</td>
+</tr>
+</tbody>
+</table>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
 <li>from schema: http://example.org/aopwiki-emod</li>
@@ -533,6 +563,13 @@ Alias: organ_term</p>
 <details>
 
 <pre><code class="language-yaml">name: organ_term
+annotations:
+  quality_points:
+    tag: quality_points
+    value: 1
+  quality_group:
+    tag: quality_group
+    value: location
 description: The organ or tissue in which the Key Event takes place, as an UBERON
   term.
 from_schema: http://example.org/aopwiki-emod

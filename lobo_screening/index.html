@@ -360,6 +360,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#schema-source" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -495,6 +506,25 @@ Alias: lobo_screening</p>
 </tbody>
 </table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="annotations">Annotations</h3>
+<table>
+<thead>
+<tr>
+<th>property</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quality_points</td>
+<td>1</td>
+</tr>
+<tr>
+<td>quality_when</td>
+<td>outcome=LEVEL_FITS</td>
+</tr>
+</tbody>
+</table>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
 <li>from schema: http://example.org/aopwiki-emod</li>
@@ -522,6 +552,13 @@ Alias: lobo_screening</p>
 <details>
 
 <pre><code class="language-yaml">name: lobo_screening
+annotations:
+  quality_points:
+    tag: quality_points
+    value: 1
+  quality_when:
+    tag: quality_when
+    value: outcome=LEVEL_FITS
 description: The result of screening this Event's level of biological organization
   against its own description. It contributes to the quality score. An Event that
   has not been screened has none, or one whose outcome is NOT_SCREENED.
