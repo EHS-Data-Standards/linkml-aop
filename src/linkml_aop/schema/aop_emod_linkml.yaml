@@ -291,9 +291,8 @@ classes:
         inlined: true
       quality_score:
         description: >-
-          How well this Event meets the quality criteria, as a percentage from 0 to 100. The criteria are the attributes of this class that carry a quality_points annotation; the score is the points earned over the points available. It is written by the quality scoring (just score-events) and not by hand. It is separate from the validation marker and from the maturity status.
+          How well this Event meets the quality criteria, as a percentage of at most 100. The criteria are the attributes of this class that carry a quality_points annotation; the score is the points earned, less any penalty, over the points available, so a penalty can take it below 0. It is written by the quality scoring (just score-events) and not by hand. It is separate from the validation marker and from the maturity status.
         range: float
-        minimum_value: 0
         maximum_value: 100
       lobo_screening:
         description: >-

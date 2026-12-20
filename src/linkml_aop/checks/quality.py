@@ -30,7 +30,7 @@ how much, is an edit to the schema:
   loses 4). A penalty adds nothing to the points available.
 
 The score is the points earned, less any penalty, over the points available, as
-a percentage; it does not go below 0. It is
+a percentage. A penalty can take it below 0. It is
 separate from the validation marker, which says which level of the schema a
 record reached, and from the maturity status, which is free text.
 """
@@ -153,11 +153,11 @@ def score_event(event: dict) -> dict:
     """An Event's quality score, and how it was reached.
 
     Returns ``{"event_id", "score", "earned", "available", "criteria",
-    "penalties"}``. ``score`` is a percentage from 0 to 100 rounded to one
+    "penalties"}``. ``score`` is a percentage of at most 100, rounded to one
     decimal place. ``criteria`` lists each criterion with its points, the points
     earned and whether it was met (earned anything). ``penalties`` lists each
     penalty with its points and whether it applied. ``earned`` is the total
-    after penalties, so it can be negative; the score stops at 0.
+    after penalties; it and the score can be negative.
     """
     criteria = []
     for criterion in quality_criteria():
@@ -174,7 +174,7 @@ def score_event(event: dict) -> dict:
     earned = sum(c["earned"] for c in criteria) - sum(p["points"] for p in penalties if p["applied"])
     return {
         "event_id": event.get("id"),
-        "score": round(100 * max(earned, 0) / available, 1) if available else 0.0,
+        "score": round(100 * earned / available, 1) if available else 0.0,
         "earned": earned,
         "available": available,
         "criteria": criteria,

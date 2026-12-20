@@ -14,7 +14,7 @@ while nobody has used it yet.
 
 ## Quality score
 
-`quality_score` on an Event is a percentage from 0 to 100: the points earned over
+`quality_score` on an Event is a percentage of at most 100: the points earned over
 the points available. Run it with:
 
 ```bash
@@ -39,7 +39,8 @@ or how much, is an edit to the schema.
 | Only open for adoption | minus 4 | Taken off when every one of the Event's AOPs is open for adoption. |
 
 A blank string or an empty list does not count. The total available is 14 points.
-The penalty adds nothing to that total, and the score does not go below 0.
+The penalty adds nothing to that total, so it can take the score below 0, as it
+does in the event integration score.
 
 Measurement method text, the completion score, OECD standing and the
 open-for-adoption penalty carry the same points as in the event integration

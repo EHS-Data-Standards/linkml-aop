@@ -106,9 +106,9 @@ def test_only_open_for_adoption_takes_4_points_off():
     assert other["score"] == 100.0
 
 
-def test_the_score_does_not_go_below_zero():
+def test_a_penalty_can_take_the_score_below_zero():
     result = score_event({"id": 9, "title": "t", "summary_licenses": {"only_open_for_adoption": True}})
-    assert (result["earned"], result["score"]) == (-3, 0.0)
+    assert (result["earned"], result["score"]) == (-3, -21.4)
 
 
 def test_command_names_an_applied_penalty(tmp_path, capsys):
