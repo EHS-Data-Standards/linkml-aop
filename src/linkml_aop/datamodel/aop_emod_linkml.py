@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T05:53:41
+# Generation date: 2026-12-20T06:20:28
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -384,7 +384,7 @@ class MinEvent(YAMLRoot):
     An Event at the minimal level: the requirements any Event must meet to be stored. It must have a title, a level of
     biological organization, and a method of measurement, given either as free text (measured_or_detected) or as at
     least one linked Assay. This class defines every attribute of an Event; Event inherits from it and adds the
-    stricter requirements for an Event to count as validated. See Event for what an Event is.
+    stricter requirements for an Event to count as validated. The full definition of an Event is below.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -533,8 +533,8 @@ class MinEvent(YAMLRoot):
 class Event(MinEvent):
     """
     An Event is a measurable biological change at a defined level of biological organization, described in the
-    abstract so that it can be measured and supported by evidence. An Event may be described in the AOP-Wiki before it
-    is used anywhere, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki
+    abstract so that it can be measured and supported by evidence. An Event may be recorded before it is used in an
+    AOP or a KER, and becomes a Key Event when it is incorporated into an Adverse Outcome Pathway. The AOP-Wiki
     defines a Key Event as "a change in biological or physiological state that is both measurable and essential to the
     progression of a defined biological perturbation leading to a specific adverse outcome." Within a pathway, the Key
     Events at the starting and ending positions are Molecular Initiating Events and Adverse Outcomes, and those
@@ -549,10 +549,10 @@ class Event(MinEvent):
     epidemiological and clinical studies rather than tested.
 
     An Event is a type of change rather than a particular occurrence of one, and is therefore not an exposure event in
-    an open system: the exposure of a population to a pollutant in air or water is not an Event. Such real-world
-    exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows one is not
-    usually observable at the time of the exposure event. Describing Events in the abstract keeps supporting evidence
-    separate from what is inferred.
+    an open system: the exposure of a population to a pollutant in air or water is not the same as an AOP Event. Such
+    real-world exposures can rarely be observed at the molecular level, so the Molecular Initiating Event that follows
+    one is not usually observable at the time of the exposure event. Describing Events in the abstract keeps
+    supporting evidence separate from what is inferred.
 
     This class is the EMOD level of an Event: the requirements an Event must meet to be marked validated. It inherits
     every attribute from MinEvent and tightens two of them: an Event must also have a definition and at least one

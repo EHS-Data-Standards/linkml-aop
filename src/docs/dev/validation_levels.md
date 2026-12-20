@@ -5,7 +5,7 @@ level inherits from the minimal one and only adds requirements.
 
 | Level | Meaning | Class for an Event |
 | --- | --- | --- |
-| Minimal (AOP-Wiki level) | The record can be stored. | `MinEvent` |
+| Minimal | The record can be stored. | `MinEvent` |
 | EMOD | The record counts as validated. | `Event` |
 
 ## Naming
