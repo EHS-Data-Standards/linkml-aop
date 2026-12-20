@@ -497,9 +497,9 @@ classes:
         identifier: true
         range: integer
       upstream_event_id:
-        range: MinEvent
+        range: CandidateEvent
       downstream_event_id:
-        range: MinEvent
+        range: CandidateEvent
       how_it_works:
       biological_plausibility:
         description: >-
@@ -609,7 +609,7 @@ classes:
         inlined_as_list: true
       events:
         multivalued: true
-        range: MinEvent
+        range: CandidateEvent
       bio_target_families:
         multivalued: true
         range: BioTargetFamily
@@ -657,7 +657,7 @@ classes:
       biological_object_str:
       events:
         multivalued: true
-        range: MinEvent
+        range: CandidateEvent
       citations:
         multivalued: true
         range: Citation
@@ -808,7 +808,7 @@ classes:
       aop_id:
         range: Aop
       event_id:
-        range: MinEvent
+        range: CandidateEvent
       type:
         range: KeyEventTypeEnum
       essentiality_id:
@@ -939,7 +939,7 @@ classes:
         range: Assay
       events:
         multivalued: true
-        range: MinEvent
+        range: CandidateEvent
       citations:
         multivalued: true
         range: Citation
@@ -971,7 +971,7 @@ classes:
         identifier: true
         range: integer
       event_id:
-        range: MinEvent
+        range: CandidateEvent
         inlined: true
       life_stage_term_id:
         range: LifeStageTerm
@@ -988,7 +988,7 @@ classes:
         identifier: true
         range: integer
       event_id:
-        range: MinEvent
+        range: CandidateEvent
         inlined: true
       sex_term_id:
         range: SexTerm
@@ -1005,7 +1005,7 @@ classes:
         identifier: true
         range: integer
       event_id:
-        range: MinEvent
+        range: CandidateEvent
         inlined: true
       taxon_term_id:
         range: TaxonTerm
@@ -1087,14 +1087,14 @@ classes:
         identifier: true
         range: integer
       source_event_id:
-        range: MinEvent
+        range: CandidateEvent
         inlined: true
       source_event_id_text:
       source_event_label:
       harmonized_label:
       harmonized_label_key:
       harmonized_event_id:
-        range: MinEvent
+        range: CandidateEvent
         inlined: true
       raw_mapping_value:
       mapping_status:
@@ -1258,7 +1258,7 @@ classes:
         range: Assay
       events:
         multivalued: true
-        range: MinEvent
+        range: CandidateEvent
   User:
     attributes:
       id:
