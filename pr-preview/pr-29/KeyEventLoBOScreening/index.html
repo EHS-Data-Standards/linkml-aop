@@ -246,12 +246,21 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-keyeventloboscreening">Class: KeyEventLoBOScreening</h1>
-<p><em>The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome comes either from the Event level check alone, a keyword screen, or from a reader who has reviewed the description; the method says which.</em></p>
+<p><em>The result of screening a Key Event's level of biological organization (LoBO): whether the assigned level has been checked against its own description, and what was found. The outcome comes either from the Event level check alone, an automated keyword screen, or from a person who has reviewed the description; the method says which.</em></p>
 <p>URI: <a href="http://example.org/aopwiki-emod/KeyEventLoBOScreening">http://example.org/aopwiki-emod/KeyEventLoBOScreening</a></p>
 <div class="mermaid"> classDiagram
     class KeyEventLoBOScreening
     click KeyEventLoBOScreening href "../KeyEventLoBOScreening/"
       KeyEventLoBOScreening : method
+
+
+
+
+
+        KeyEventLoBOScreening --&gt; "0..1" KeyEventLoBOScreeningMethodEnum : method
+        click KeyEventLoBOScreeningMethodEnum href "../KeyEventLoBOScreeningMethodEnum/"
+
+
 
       KeyEventLoBOScreening : note
 
@@ -296,8 +305,8 @@
 </tr>
 <tr>
 <td><a href="../method/">method</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td>How the outcome was reached, in free text: for example by a curator reading t...</td>
+<td>0..1 <br/> <a href="../KeyEventLoBOScreeningMethodEnum/">KeyEventLoBOScreeningMethodEnum</a></td>
+<td>How the outcome was reached: by the automated screen alone, or by a person's ...</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -364,9 +373,9 @@
 <pre><code class="language-yaml">name: KeyEventLoBOScreening
 description: 'The result of screening a Key Event''s level of biological organization
   (LoBO): whether the assigned level has been checked against its own description,
-  and what was found. The outcome comes either from the Event level check alone, a
-  keyword screen, or from a reader who has reviewed the description; the method says
-  which.'
+  and what was found. The outcome comes either from the Event level check alone, an
+  automated keyword screen, or from a person who has reviewed the description; the
+  method says which.'
 from_schema: http://example.org/aopwiki-emod
 attributes:
   outcome:
@@ -388,12 +397,13 @@ attributes:
     range: date
   method:
     name: method
-    description: 'How the outcome was reached, in free text: for example by a curator
-      reading the description, with or without the Event level check''s report.'
+    description: 'How the outcome was reached: by the automated screen alone, or by
+      a person''s review.'
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     domain_of:
     - KeyEventLoBOScreening
+    range: KeyEventLoBOScreeningMethodEnum
   note:
     name: note
     description: Anything a later reader needs to understand the outcome, such as
@@ -410,9 +420,9 @@ attributes:
 <pre><code class="language-yaml">name: KeyEventLoBOScreening
 description: 'The result of screening a Key Event''s level of biological organization
   (LoBO): whether the assigned level has been checked against its own description,
-  and what was found. The outcome comes either from the Event level check alone, a
-  keyword screen, or from a reader who has reviewed the description; the method says
-  which.'
+  and what was found. The outcome comes either from the Event level check alone, an
+  automated keyword screen, or from a person who has reviewed the description; the
+  method says which.'
 from_schema: http://example.org/aopwiki-emod
 attributes:
   outcome:
@@ -438,15 +448,15 @@ attributes:
     range: date
   method:
     name: method
-    description: 'How the outcome was reached, in free text: for example by a curator
-      reading the description, with or without the Event level check''s report.'
+    description: 'How the outcome was reached: by the automated screen alone, or by
+      a person''s review.'
     from_schema: http://example.org/aopwiki-emod
     rank: 1000
     alias: method
     owner: KeyEventLoBOScreening
     domain_of:
     - KeyEventLoBOScreening
-    range: string
+    range: KeyEventLoBOScreeningMethodEnum
   note:
     name: note
     description: Anything a later reader needs to understand the outcome, such as
