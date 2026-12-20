@@ -80,7 +80,7 @@ the level at which it is measured. Each finding has a severity:
 | Severity | Meaning |
 | --- | --- |
 | `flag` | The description has cue words for other levels and none for the assigned one. A person should read the Event. |
-| `note` | Weaker: the description has no cue words at all, or a cell term is attached to an Event above the tissue level. |
+| `note` | Weaker. One of three things, and the message says which: the description has no cue words at all; the cell term field holds a term that is not a cell type, such as an organ recorded in the wrong field; or a cell type is attached to an Event above the tissue level. |
 | `unchecked` | The Event has no description, so nothing was compared. |
 
 From Python: `linkml_aop.checks.event_level.check_events(events)`.

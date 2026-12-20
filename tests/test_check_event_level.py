@@ -93,7 +93,40 @@ def test_cell_term_above_the_tissue_level_is_a_note():
     found = check_level(event("Organ", ORGAN_TEXT, cell_term=cell_term))
     assert severities(found) == [NOTE]
     assert found[0]["field"] == "cell_term"
+    assert found[0]["message"] == (
+        'An Event at Organ level has a cell term, "hepatocyte" (CL:0000182). '
+        "A cell term is expected at the Tissue level and below."
+    )
     assert check_level(event("Cellular", CELL_TEXT, cell_term=cell_term)) == []
+
+
+def test_organ_term_in_the_cell_term_field_is_named_as_misplaced():
+    """An organ recorded as a cell term: the note leads with what is wrong, not with the level."""
+    cell_term = {"id": "UBERON:0001255", "label": "urinary bladder"}
+    found = check_level(event("Organ", ORGAN_TEXT, cell_term=cell_term))
+    assert severities(found) == [NOTE]
+    assert found[0]["message"] == (
+        'The cell term field holds a term that is not a cell type: "urinary bladder" (UBERON:0001255) '
+        "is from UBERON, which describes organs and tissues. It was probably meant for the organ term field."
+    )
+    assert found[0]["evidence"] == ['"urinary bladder" (UBERON:0001255)']
+
+
+def test_misplaced_cell_term_is_noted_at_any_level():
+    # Written with an underscore, as one AOP-Wiki Event has it, and at a level where a cell term is expected.
+    found = check_level(event("Cellular", CELL_TEXT, cell_term={"id": "UBERON_0004811", "label": "x"}))
+    assert severities(found) == [NOTE]
+    assert "is from UBERON" in found[0]["message"]
+    found = check_level(event("Cellular", CELL_TEXT, cell_term={"id": "GO:0005739", "label": "mitochondrion"}))
+    assert "the Gene Ontology. It was probably meant for the subcellular term field." in found[0]["message"]
+    found = check_level(event("Cellular", CELL_TEXT, cell_term={"id": "MESH:D001743", "label": "bladder"}))
+    assert found[0]["message"].endswith("is from MESH, not the Cell Ontology.")
+
+
+def test_cell_term_without_an_identifier_is_read_as_a_cell_type():
+    assert check_level(event("Cellular", CELL_TEXT, cell_term={"label": "hepatocyte"})) == []
+    found = check_level(event("Organ", ORGAN_TEXT, cell_term={"label": "hepatocyte"}))
+    assert 'has a cell term, "hepatocyte".' in found[0]["message"]
 
 
 def test_check_events_summary():

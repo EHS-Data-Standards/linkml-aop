@@ -163,13 +163,52 @@ def _finding(event: dict, severity: str, message: str, field=None, evidence=None
     }
 
 
+# Ontologies a misplaced cell term has come from, and the field such a term belongs in.
+_OTHER_ONTOLOGIES = {
+    "UBERON": ("UBERON, which describes organs and tissues", "organ term"),
+    "GO": ("the Gene Ontology", "subcellular term"),
+}
+
+
+def _cell_term_notes(event: dict, level: str) -> list[dict]:
+    """Notes on an Event's cell term: a term that is not a cell type, or a cell type above the tissue level.
+
+    The first is the more telling and is reported alone. It is seen where a term
+    was recorded in the wrong field, such as the organ "urinary bladder"
+    (UBERON:0001255) in the cell term field of an Organ-level Event.
+    """
+    cell_term = event.get("cell_term") or {}
+    term_id, label = cell_term.get("id"), cell_term.get("label")
+    if not (term_id or label):
+        return []
+    shown = f'"{label}" ({term_id})' if label and term_id else f'"{label}"' if label else str(term_id)
+
+    prefix = re.split(r"[:_]", term_id, maxsplit=1)[0].upper() if term_id else "CL"
+    if prefix != "CL":
+        source, field = _OTHER_ONTOLOGIES.get(prefix, (f"{prefix}, not the Cell Ontology", None))
+        message = f"The cell term field holds a term that is not a cell type: {shown} is from {source}."
+        if field:
+            message += f" It was probably meant for the {field} field."
+        return [_finding(event, NOTE, message, field="cell_term", evidence=[shown])]
+
+    if level in _ABOVE_TISSUE:
+        return [_finding(
+            event, NOTE,
+            f"An Event at {level} level has a cell term, {shown}. "
+            "A cell term is expected at the Tissue level and below.",
+            field="cell_term", evidence=[shown],
+        )]
+    return []
+
+
 def check_level(event: dict) -> list[dict]:
     """Compare an Event's assigned level of biological organization with its description.
 
     Flags when the description carries cue words for other levels and none for
     the assigned one. Notes when the description carries no cue words at all
-    (nothing to judge from), and when a cell term is attached to an Event above
-    the tissue level. An Event with no finding is returned as an empty list.
+    (nothing to judge from), when the cell term field holds a term that is not a
+    cell type, and when a cell type is attached to an Event above the tissue
+    level. An Event with no finding is returned as an empty list.
     """
     findings: list[dict] = []
     level = event.get(LEVEL)
@@ -213,12 +252,7 @@ def check_level(event: dict) -> list[dict]:
             definition=level_definition(level),
         ))
 
-    cell_term = (event.get("cell_term") or {}).get("label")
-    if cell_term and level in _ABOVE_TISSUE:
-        findings.append(_finding(
-            event, NOTE, f"A cell term ({cell_term}) is attached to an Event at {level} level.",
-            field="cell_term", evidence=[cell_term],
-        ))
+    findings.extend(_cell_term_notes(event, level))
     return findings
 
 
