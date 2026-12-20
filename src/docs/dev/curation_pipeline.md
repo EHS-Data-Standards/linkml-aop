@@ -63,6 +63,11 @@ just curate date="MM-DD-YYYY"    # another input
 
 or `uv run python -m linkml_aop.scripts.curate_emod_linkml <input> <output>`.
 
+After a run, review the changes in `aop_emod_linkml.yaml`. If the run added or changed the
+`meaning` of an enum value (an ontology term), also run `just refresh-term-cache`, so that
+`just test` can check the term against the labels recorded in `term_cache/`. This needs
+network access; `just test` itself runs offline.
+
 The script works on the YAML text, class block by class block, in this order:
 
 1. **Replace the header.** `SCHEMA_HEADER` supplies the schema name, description,

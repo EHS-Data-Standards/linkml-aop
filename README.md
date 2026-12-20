@@ -54,9 +54,6 @@ To generate project artefacts, run:
 * `just --list`: list all pre-defined tasks
 * `just all`: make everything
 * `just deploy`: deploys site
-* `just test`: run the tests, including an offline check of each enum value's ontology term
-* `just refresh-term-cache`: run this after adding or changing the `meaning` of an enum value
-  (an ontology term), so that `just test` can check it. This needs network access.
 
 </details>
 
