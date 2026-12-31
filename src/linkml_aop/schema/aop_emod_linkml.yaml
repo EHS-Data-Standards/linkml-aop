@@ -1272,6 +1272,7 @@ enums:
       increased:
         description: >-
           An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.
+        meaning: PATO:0102003
         related_mappings:
           - PATO:0002304
           - PATO:0002305
@@ -1346,6 +1347,7 @@ enums:
       increased:
         description: >-
           An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.
+        meaning: PATO:0102003
         related_mappings:
           - PATO:0002304
           - PATO:0002305

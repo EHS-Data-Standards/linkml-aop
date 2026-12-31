@@ -439,11 +439,11 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
   action groups. They are not PATO's own definitions.
 - *Meaning and mappings.* A PATO term with the same label as the action is the action's
   `meaning` (`abnormal`, `pathological`, `occurrence`, `disrupted`, `arrested`, `delayed`,
-  `premature`, `decreased`). The other PATO terms are `related_mappings`: the source says
+  `premature`, `decreased`, `increased`). The other PATO terms are `related_mappings`: the source says
   the actions are "derived from" these terms without stating the relation, so the weaker
   predicate was chosen. A permissible value can have only one `meaning`, so the actions
-  that group several differently-labelled terms (`increased`, `morphological change`,
-  `functional change`) have mappings only.
+  that group several differently-labelled terms and have no PATO term of their own
+  (`morphological change`, `functional change`) have mappings only.
 - *Checked against PATO.* The 30 identifiers in the source table were compared with the
   PATO release of 2026-10-01. All exist and carry the labels the table gives. Three
   entries depart from the table as a result:
@@ -457,8 +457,13 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
     "premature" ("A quality of a process which starts earlier than the natural start
     time or the reference process"), which is now the `meaning`. "acceleration" stays as
     a related mapping because the table lists it.
-- *`increased` has no `meaning`.* PATO has a matching term, PATO:0102003 "increased", but
-  the source table lists no term that leads to it, so it was not added.
+- *`increased` has a `meaning` the source table does not lead to.* The table lists six
+  PATO terms for `increased`, none of them the general one. PATO:0102003 "increased" is
+  that term, the counterpart of PATO:0102004 "decreased" (PATO relates the two as
+  opposites), and it is the action's `meaning` so that the two actions are described
+  alike. PATO notes that the term is meant to be combined with a characteristic through
+  "has modifier" (as in "increased weight"), which is how an Event component uses an
+  action: beside a biological object or process.
 - *Descriptions follow PATO where there is a `meaning`.* `pathological`, `delayed`, and
   `premature` were reworded to agree with PATO's definitions.
 - *Kept in check.* `just test` runs linkml-term-validator, which confirms that each
@@ -466,7 +471,8 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
   labels from `term_cache/`, so it needs no network; `just refresh-term-cache` looks them
   up again through the Ontology Lookup Service (see `oak_config.yaml`). The validator
   does not check mappings and does not report obsolete terms, so the mapped identifiers
-  are covered only by the one-off comparison above.
+  have a check of their own, `linkml_aop.checks.mapped_terms`, which `just test` also
+  runs: each mapped term must exist and must not be obsolete (see `checks.md`).
 
 **Source:** [doi:10.1089/aivt.2017.0017](https://doi.org/10.1089/aivt.2017.0017), table
 "List of action terms derived from PATO".
