@@ -1,0 +1,23 @@
+curie,label,obsolete,replaced_by,retrieved_at
+PATO:0000304,decreased speed,false,,2026-12-31T09:14:39.357676
+PATO:0000470,increased amount,false,,2026-12-31T09:14:39.357676
+PATO:0000498,increased duration,false,,2026-12-31T09:14:39.357676
+PATO:0000592,decreased thickness,false,,2026-12-31T09:14:39.357676
+PATO:0000646,malformed,false,,2026-12-31T09:14:39.357676
+PATO:0000760,increased behavioural activity,false,,2026-12-31T09:14:39.357676
+PATO:0000911,decreased rate,false,,2026-12-31T09:14:39.357676
+PATO:0001020,damage,false,,2026-12-31T09:14:39.357676
+PATO:0001028,acceleration,false,,2026-12-31T09:14:39.357676
+PATO:0001162,increased concentration,false,,2026-12-31T09:14:39.357676
+PATO:0001163,decreased concentration,false,,2026-12-31T09:14:39.357676
+PATO:0001511,non-functional,false,,2026-12-31T09:14:39.357676
+PATO:0001617,deformed,false,,2026-12-31T09:14:39.357676
+PATO:0001628,insufficient,false,,2026-12-31T09:14:39.357676
+PATO:0001696,decreased fecundity,false,,2026-12-31T09:14:39.357676
+PATO:0001997,decreased amount,false,,2026-12-31T09:14:39.357676
+PATO:0002269,accumulation,false,,2026-12-31T09:14:39.357676
+PATO:0002302,decreased process quality,false,,2026-12-31T09:14:39.357676
+PATO:0002303,decreased object quality,false,,2026-12-31T09:14:39.357676
+PATO:0002304,increased process quality,false,,2026-12-31T09:14:39.357676
+PATO:0002305,increased object quality,false,,2026-12-31T09:14:39.357676
+PATO:0002323,temporal distribution quality,false,,2026-12-31T09:14:39.357676

@@ -16,13 +16,14 @@ term_args := "--config oak_config.yaml --cache-dir term_cache"
 example_dir := "src/data/examples/valid"
 
 # Check ontology terms offline, against the labels and branch members recorded in
-# term_cache/, so that `just test` needs no network. Two parts: each enum value's
-# `meaning` names an existing term with the same label, and each valid example record
-# names terms that exist, carry the right label, and sit in the branch their field is
-# bound to. After adding or changing a meaning, or a term in an example, run
-# `just refresh-term-cache`.
+# term_cache/, so that `just test` needs no network. Three parts: each enum value's
+# `meaning` names an existing term with the same label; each term an enum value maps to
+# exists and is not obsolete; and each valid example record names terms that exist, carry
+# the right label, and sit in the branch their field is bound to. After adding or
+# changing a meaning, a mapping, or a term in an example, run `just refresh-term-cache`.
 _test-terms:
     {{term_validator}} validate-schema --strict --offline {{term_args}} {{source_schema_path}}
+    uv run python -m linkml_aop.checks.mapped_terms
     just _example-terms --offline
 
 # Validate the terms of every valid example record as the class its file name gives
@@ -38,6 +39,7 @@ _example-terms *flags:
 # already recorded are left as they are, so their rows and timestamps do not change.
 refresh-term-cache:
     {{term_validator}} validate-schema --strict {{term_args}} {{source_schema_path}}
+    uv run python -m linkml_aop.checks.mapped_terms --refresh
     just _example-terms
 
 # Throw term_cache/ away and look every term up again. Use this when an ontology has

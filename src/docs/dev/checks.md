@@ -43,6 +43,23 @@ check on the valid example records offline, from the lookups recorded in
 the terms that are missing and leaves the rest alone. `just rebuild-term-cache`
 looks every term up again.
 
+### Terms that enum values map to
+
+```bash
+uv run python -m linkml_aop.checks.mapped_terms
+```
+
+The term validator checks an enum value's `meaning`, but not its mappings, and it does
+not report a term that its ontology has made obsolete. This check covers the mappings:
+every term a permissible value names in `related_mappings`, `exact_mappings` and the
+other mapping slots must exist in its ontology and must not be obsolete. Today those are
+the PATO terms behind the biological actions.
+
+It runs offline in `just test`, reading `term_cache/mappings/terms.csv`.
+`just refresh-term-cache` looks up any mapped term the file does not hold yet, and
+`just rebuild-term-cache` looks every one up again, which is how a term that has become
+obsolete since it was recorded is found.
+
 ## AOP rules
 
 ```bash

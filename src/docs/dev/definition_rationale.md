@@ -471,7 +471,8 @@ Relationship against three expected patterns: dose, temporal, and incidence conc
   labels from `term_cache/`, so it needs no network; `just refresh-term-cache` looks them
   up again through the Ontology Lookup Service (see `oak_config.yaml`). The validator
   does not check mappings and does not report obsolete terms, so the mapped identifiers
-  are covered only by the one-off comparison above.
+  have a check of their own, `linkml_aop.checks.mapped_terms`, which `just test` also
+  runs: each mapped term must exist and must not be obsolete (see `checks.md`).
 
 **Source:** [doi:10.1089/aivt.2017.0017](https://doi.org/10.1089/aivt.2017.0017), table
 "List of action terms derived from PATO".
