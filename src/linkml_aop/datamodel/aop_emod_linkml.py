@@ -1,5 +1,5 @@
 # Auto generated from aop_emod_linkml.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-20T23:21:34
+# Generation date: 2026-12-31T09:12:28
 # Schema: aopwiki-emod
 #
 # id: http://example.org/aopwiki-emod
@@ -2835,7 +2835,8 @@ class BiologicalActionEnum(EnumDefinitionImpl):
 
     increased = PermissibleValue(
         text="increased",
-        description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""")
+        description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""",
+        meaning=PATO["0102003"])
     decreased = PermissibleValue(
         text="decreased",
         description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""",
@@ -2892,7 +2893,8 @@ class EventComponentBiologicalActionEnum(EnumDefinitionImpl):
 
     increased = PermissibleValue(
         text="increased",
-        description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""")
+        description="""An increase in a quality of a biological object or process, such as its amount, concentration, duration, or activity.""",
+        meaning=PATO["0102003"])
     decreased = PermissibleValue(
         text="decreased",
         description="""A decrease in a quality of a biological object or process, such as its amount, concentration, rate, speed, or thickness.""",
